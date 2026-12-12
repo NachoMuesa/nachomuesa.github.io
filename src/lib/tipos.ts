@@ -8,7 +8,8 @@ export interface Proyecto {
   estado: 'planificado' | 'publicado';
   resultado: string | null;
   // Headline number for the home page. Only real, measured values.
-  metrica: { valor: number; sufijo?: string; etiqueta: string } | null;
+  // `detalle` is the small print under the label: the denominator, the comparison or the cost of the figure.
+  metrica: { valor: number; sufijo?: string; etiqueta: string; detalle?: string } | null;
   stack: string[];
   fuenteDatos: string | null;
   demo: string | null;

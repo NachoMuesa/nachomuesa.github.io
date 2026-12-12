@@ -40,6 +40,7 @@ const altoDemo: Record<string, number> = {
             <p class="metrica">
               <span class="cifra"><span class="cifra-medida">{p.metrica.valor.toLocaleString('es-AR')}{p.metrica.sufijo ?? ''}</span></span>
               <span class="etiqueta">{p.metrica.etiqueta}</span>
+              {p.metrica.detalle && <span class="detalle">{p.metrica.detalle}</span>}
             </p>
           )}
         </div>
@@ -120,6 +121,11 @@ const altoDemo: Record<string, number> = {
   .etiqueta {
     display: block;
     margin-top: 0.5rem;
+    font-size: var(--step--1);
+  }
+  .detalle {
+    display: block;
+    margin-top: 0.35rem;
     color: var(--muted);
     font-size: var(--step--1);
   }

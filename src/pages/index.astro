@@ -39,7 +39,7 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
       ) : (
         <div class="resultados">
           {resultados.map((p) => (
-            <NumeroDestacado valor={p.metrica!.valor} sufijo={p.metrica!.sufijo} etiqueta={p.metrica!.etiqueta} fuente={p.titulo} />
+            <NumeroDestacado valor={p.metrica!.valor} sufijo={p.metrica!.sufijo} etiqueta={p.metrica!.etiqueta} detalle={p.metrica!.detalle} fuente={p.titulo} />
           ))}
         </div>
       )}

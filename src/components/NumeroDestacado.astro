@@ -5,9 +5,11 @@ interface Props {
   valor: number | null;
   sufijo?: string;
   etiqueta: string;
+  /** Small print under the label: denominator, comparison or cost of the figure. */
+  detalle?: string;
   fuente?: string;
 }
-const { valor, sufijo = '', etiqueta, fuente } = Astro.props;
+const { valor, sufijo = '', etiqueta, detalle, fuente } = Astro.props;
 ---
 <div class="numero">
   {valor === null ? (
@@ -16,6 +18,7 @@ const { valor, sufijo = '', etiqueta, fuente } = Astro.props;
     <p class="cifra"><span class="cifra-medida">{valor.toLocaleString('es-AR')}{sufijo}</span></p>
   )}
   <p class="etiqueta">{etiqueta}</p>
+  {detalle && <p class="detalle">{detalle}</p>}
   {fuente && <p class="label">Fuente: {fuente}</p>}
 </div>
 
@@ -35,5 +38,10 @@ const { valor, sufijo = '', etiqueta, fuente } = Astro.props;
   }
   .etiqueta {
     margin: 0 0 0.25rem;
+  }
+  .detalle {
+    margin: 0 0 0.5rem;
+    color: var(--muted);
+    font-size: var(--step--1);
   }
 </style>
