@@ -42,6 +42,11 @@
   --chart-4: #6a4ce2;
   --chart-5: #d1477f;
   --chart-neutral: #dfe5ee;
+
+  /* Contour lines (decorative only: never text, never borders). */
+  --contour: rgb(26 79 139 / 0.13);
+  --contour-index: rgb(26 79 139 / 0.32);
+  --contour-fill: rgb(26 79 139 / 0.09);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -68,6 +73,9 @@
     --chart-4: #9887ef;
     --chart-5: #e5609a;
     --chart-neutral: #2c3a55;
+    --contour: rgb(240 180 60 / 0.11);
+    --contour-index: rgb(240 180 60 / 0.3);
+    --contour-fill: rgb(150 164 186 / 0.12);
   }
 }
 
@@ -99,4 +107,9 @@
   --chart-4: #9887ef;
   --chart-5: #e5609a;
   --chart-neutral: #2c3a55;
+
+  /* Contour lines (decorative only: never text, never borders). */
+  --contour: rgb(240 180 60 / 0.11);
+  --contour-index: rgb(240 180 60 / 0.3);
+  --contour-fill: rgb(150 164 186 / 0.12);
 }

@@ -1,9 +1,11 @@
 ---
-import '@fontsource-variable/bricolage-grotesque/wdth.css';
 import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
+// Fraunces, Latin subset only, with the axes the titles use (opsz, wght, SOFT). One hashed URL
+// feeds both the preload and the @font-face below.
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url';
 import { token } from '../lib/tokens';
 // Theme selection script, inlined in <head> so the first paint already has the right theme.
 import temaScript from '../../public/tema.js?raw';
@@ -35,6 +37,9 @@ const nav = [
   { href: '/contacto', label: 'Contacto' },
 ];
 const current = Astro.url.pathname.replace(/\/$/, '');
+
+// Same unicode-range as the Latin face of @fontsource-variable/fraunces.
+const frauncesFace = `@font-face{font-family:'Fraunces Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${frauncesLatin}) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`;
 ---
 <!doctype html>
 <html lang="es">
@@ -46,6 +51,8 @@ const current = Astro.url.pathname.replace(/\/$/, '');
     <meta name="theme-color" data-tema="light" media="(prefers-color-scheme: light)" content={token('ink', 'light')} />
     <meta name="theme-color" data-tema="dark" media="(prefers-color-scheme: dark)" content={token('ink', 'dark')} />
     <script is:inline set:html={temaScript} />
+    <link rel="preload" as="font" type="font/woff2" href={frauncesLatin} crossorigin />
+    <style is:inline set:html={frauncesFace} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href={url('/sitemap.xml')} />
     <meta property="og:type" content={type} />
@@ -64,6 +71,8 @@ const current = Astro.url.pathname.replace(/\/$/, '');
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
   </head>
   <body>
+    {/* Reading progress: pure CSS, driven by the page scroll; absent where scroll timelines are not supported. */}
+    <div class="progreso" aria-hidden="true"></div>
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
       <div class="wrap bar">
@@ -136,6 +145,31 @@ const current = Astro.url.pathname.replace(/\/$/, '');
   }
   .skip:focus {
     left: 0.5rem;
+  }
+  .progreso {
+    display: none;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .progreso {
+        display: block;
+        animation: progreso linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+  @keyframes progreso {
+    to {
+      transform: scaleX(1);
+    }
   }
   .site-header {
     border-bottom: 1px solid var(--rule);

@@ -4,9 +4,13 @@
 
 /* Type, scale and spacing tokens of the site. */
 :root {
-  --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
   --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Resting axes of the display face: page titles and section headings. */
+  --display-rest: 'opsz' 144, 'wght' 620, 'SOFT' 0;
+  --section-rest: 'opsz' 72, 'wght' 650, 'SOFT' 0;
 
   --step--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.92rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
@@ -58,15 +62,16 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 650;
+  font-variation-settings: var(--section-rest);
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   margin: 0 0 0.5em;
   text-wrap: balance;
 }
 
 h1 {
   font-size: var(--step-3);
-  font-variation-settings: 'wdth' 85;
+  font-variation-settings: var(--display-rest);
 }
 
 h2 {

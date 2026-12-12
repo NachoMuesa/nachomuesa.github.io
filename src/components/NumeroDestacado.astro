@@ -28,10 +28,13 @@ const { valor, sufijo = '', etiqueta, detalle, fuente } = Astro.props;
     border-top: 2px solid var(--metric);
   }
   .cifra {
-    font-family: var(--font-display);
+    /* Figures are set in the mono face, like every label of the site. */
+    font-family: var(--font-mono);
     font-size: var(--step-3);
     line-height: 1;
-    font-weight: 700;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    word-spacing: -0.3em;
     margin: 0 0 0.6rem;
     font-variant-numeric: tabular-nums;
     min-height: 1.2em;
