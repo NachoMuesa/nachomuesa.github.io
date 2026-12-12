@@ -4,20 +4,11 @@ import FiltroProyectos from '../../components/FiltroProyectos.astro';
 import { proyectos } from '../../lib/datos';
 ---
 <Base title="Proyectos" description="Proyectos de análisis de datos e IA aplicada, con demo, código y caso de estudio.">
-  <section class="wrap cabeza">
+  <section class="wrap page-head">
     <h1>Proyectos</h1>
     <p class="lede">Cada proyecto usa datos reales y abiertos (o declara si son simulados), tiene una demo que se puede probar y un caso de estudio con las decisiones tomadas.</p>
   </section>
-  <section class="wrap cuerpo">
+  <section class="wrap page-body">
     <FiltroProyectos proyectos={proyectos} />
   </section>
 </Base>
-
-<style>
-  .cabeza {
-    padding-block: clamp(2.5rem, 6vw, 4rem) 1.5rem;
-  }
-  .cuerpo {
-    padding-bottom: 4rem;
-  }
-</style>
