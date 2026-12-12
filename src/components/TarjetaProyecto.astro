@@ -7,13 +7,8 @@ interface Props {
   proyecto: Proyecto;
 }
 const { proyecto: p } = Astro.props;
-// Preview images exist for published projects with a measured result (same rule as the social image).
-const conImagen = p.estado === 'publicado' && p.metrica !== null;
 ---
 <article class="tarjeta card" data-tipo={p.tipo}>
-  {conImagen && (
-    <img class="vista" src={url(`/og/${p.slug}.png`)} alt={p.titulo} width="1200" height="630" loading="lazy" decoding="async" />
-  )}
   <div class="cuerpo">
     <p class="label meta"><span class="tipo">{p.tipo}</span> · {p.estado === 'planificado' ? 'En construcción' : 'Publicado'}</p>
     <h3><a class="card-link" href={url(`/proyectos/${p.slug}`)}>{p.titulo}</a></h3>
@@ -43,21 +38,6 @@ const conImagen = p.estado === 'publicado' && p.metrica !== null;
   }
   .tarjeta[hidden] {
     display: none;
-  }
-  .vista {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1200 / 630;
-    object-fit: cover;
-    border-bottom: 1px solid var(--rule);
-    transition: transform 0.4s ease;
-  }
-  .tarjeta:hover .vista {
-    transform: scale(1.025);
-  }
-  .tarjeta:has(.vista) {
-    /* The zoom stays inside the frame. */
-    isolation: isolate;
   }
   .cuerpo {
     display: flex;
