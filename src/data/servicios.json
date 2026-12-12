@@ -1,0 +1,38 @@
+[
+  {
+    "id": "dashboards",
+    "nombre": "Dashboard de negocio",
+    "paraQuien": "Pymes, equipos comerciales y e-commerce que hoy arman reportes a mano en Excel.",
+    "incluye": ["Conexión a una o más fuentes de datos", "Indicadores definidos con el equipo", "Dashboard interactivo en Power BI, Looker Studio o Streamlit", "Sesión de entrega y guía de uso"],
+    "plazo": null,
+    "desde": null,
+    "demo": "inflacion-indec"
+  },
+  {
+    "id": "limpieza-automatizacion",
+    "nombre": "Limpieza y automatización de datos",
+    "paraQuien": "Negocios con planillas desordenadas, exportaciones de varios sistemas o reportes semanales repetidos.",
+    "incluye": ["Unificación de fuentes y reglas de limpieza documentadas", "Pipeline en Python y SQL", "Reporte que se genera solo"],
+    "plazo": null,
+    "desde": null,
+    "demo": null
+  },
+  {
+    "id": "auditoria",
+    "nombre": "Auditoría de datos y métricas",
+    "paraQuien": "Equipos que no confían en sus números.",
+    "incluye": ["Revisión de fuentes y cálculos", "Definiciones de métricas", "Informe con hallazgos y recomendaciones priorizadas"],
+    "plazo": null,
+    "desde": null,
+    "demo": null
+  },
+  {
+    "id": "asistente-ia",
+    "nombre": "Asistente de IA con los documentos de la empresa",
+    "paraQuien": "Empresas con documentos, catálogos o políticas que el equipo consulta todo el tiempo.",
+    "incluye": ["Asistente que responde citando la fuente", "Conjunto de preguntas de prueba", "Informe de evaluación con aciertos y fallos"],
+    "plazo": null,
+    "desde": null,
+    "demo": "asistente-rag-con-evaluacion"
+  }
+]
