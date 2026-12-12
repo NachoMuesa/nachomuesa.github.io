@@ -1,4 +1,4 @@
-# portfolio-site
+# nachomuesa.github.io
 
 [![Publicación](https://github.com/NachoMuesa/nachomuesa.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/NachoMuesa/nachomuesa.github.io/actions/workflows/deploy.yml)
 
@@ -32,12 +32,11 @@ Reglas de contenido:
 
 ## Publicar en GitHub Pages
 
-1. Crear el repositorio en GitHub y subir la rama `main`.
-2. En *Settings → Pages*, elegir **GitHub Actions** como fuente.
-3. Cada push a `main` ejecuta `.github/workflows/deploy.yml`.
+1. En *Settings → Pages*, elegir **GitHub Actions** como fuente.
+2. Cada push a `main` ejecuta `.github/workflows/deploy.yml`.
 
 El workflow calcula la ruta base: un repo `<usuario>.github.io` se sirve en la raíz; cualquier otro en `/<nombre-del-repo>/`.
-Para simular la ruta base localmente: `BASE_PATH=/portfolio-site npm run build && npm run preview`.
+Para simular la ruta base localmente: `BASE_PATH=/<nombre-del-repo> npm run build && npm run preview`.
 
 ## Diseño
 
