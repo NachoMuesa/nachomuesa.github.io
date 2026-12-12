@@ -48,17 +48,17 @@
   {
     "slug": "modelo-predictivo",
     "orden": 4,
-    "titulo": "Modelo predictivo con explicación y despliegue",
-    "pregunta": "Pendiente: pronóstico de demanda o abandono de clientes, a definir con la fuente.",
+    "titulo": "Pronóstico de demanda de EcoBici con datos abiertos",
+    "pregunta": "¿Cuántos viajes habrá mañana en toda la ciudad y qué los mueve más: el clima, el día de la semana o los feriados?",
     "tipo": "ML",
     "servicio": "Modelos predictivos",
-    "estado": "planificado",
-    "resultado": null,
-    "metrica": null,
-    "stack": ["Python", "FastAPI", "Streamlit"],
-    "fuenteDatos": null,
-    "demo": null,
-    "codigo": null
+    "estado": "publicado",
+    "resultado": "En 2026, un período que el modelo nunca vio, erra 802 viajes por día (9,6 %), 48 % menos que la mejor referencia simple; un feriado baja la demanda un 47 % y una lluvia de 10 mm un 31 %.",
+    "metrica": { "valor": 48, "sufijo": " %", "etiqueta": "menos error que la mejor referencia simple al pronosticar la demanda de EcoBici" },
+    "stack": ["Python (pandas, scikit-learn)", "Gradient boosting", "Plotly.js", "GitHub Pages"],
+    "fuenteDatos": "EcoBici, Buenos Aires Data (CC-BY-2.5-AR): 15.052.227 viajes del 1/1/2022 al 30/11/2026. Clima: Open-Meteo (CC BY 4.0). Feriados: calendario de Argentina.",
+    "demo": "https://nachomuesa.github.io/portfolio-demanda-ecobici/",
+    "codigo": "https://github.com/NachoMuesa/portfolio-demanda-ecobici"
   },
   {
     "slug": "automatizacion-ia-pyme",
