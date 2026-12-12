@@ -13,7 +13,7 @@ const { valor, sufijo = '', etiqueta, fuente } = Astro.props;
   {valor === null ? (
     <p class="cifra"><span class="pendiente">Resultado pendiente</span></p>
   ) : (
-    <p class="cifra">{valor.toLocaleString('es-AR')}{sufijo}</p>
+    <p class="cifra"><span class="cifra-medida">{valor.toLocaleString('es-AR')}{sufijo}</span></p>
   )}
   <p class="etiqueta">{etiqueta}</p>
   {fuente && <p class="label">Fuente: {fuente}</p>}
@@ -29,7 +29,6 @@ const { valor, sufijo = '', etiqueta, fuente } = Astro.props;
     font-size: var(--step-3);
     line-height: 1;
     font-weight: 700;
-    color: var(--metric);
     margin: 0 0 0.6rem;
     font-variant-numeric: tabular-nums;
     min-height: 1.2em;

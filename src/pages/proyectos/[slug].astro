@@ -30,7 +30,7 @@ const Content = contenido?.Content;
           </div>
           {p.metrica && (
             <p class="metrica">
-              <span class="cifra">{p.metrica.valor.toLocaleString('es-AR')}{p.metrica.sufijo ?? ''}</span>
+              <span class="cifra"><span class="cifra-medida">{p.metrica.valor.toLocaleString('es-AR')}{p.metrica.sufijo ?? ''}</span></span>
               <span class="etiqueta">{p.metrica.etiqueta}</span>
             </p>
           )}
@@ -108,7 +108,6 @@ const Content = contenido?.Content;
     font-size: clamp(3rem, 2rem + 4vw, 5rem);
     line-height: 1;
     font-weight: 700;
-    color: var(--metric);
     font-variant-numeric: tabular-nums;
   }
   .etiqueta {

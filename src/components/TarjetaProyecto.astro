@@ -16,7 +16,7 @@ const { proyecto: p, mostrarMetrica = true } = Astro.props;
     <h3><a class="card-link" href={url(`/proyectos/${p.slug}`)}>{p.titulo}</a></h3>
     {mostrarMetrica && p.metrica && (
       <p class="metrica">
-        <span class="cifra">{p.metrica.valor.toLocaleString('es-AR')}{p.metrica.sufijo ?? ''}</span>
+        <span class="cifra cifra-medida">{p.metrica.valor.toLocaleString('es-AR')}{p.metrica.sufijo ?? ''}</span>
         <span class="etiqueta">{p.metrica.etiqueta}</span>
       </p>
     )}
@@ -67,7 +67,6 @@ const { proyecto: p, mostrarMetrica = true } = Astro.props;
     font-size: var(--step-2);
     font-weight: 700;
     line-height: 1;
-    color: var(--metric);
     font-variant-numeric: tabular-nums;
   }
   .etiqueta {

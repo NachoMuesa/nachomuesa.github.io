@@ -168,5 +168,7 @@
     }
 
     new ResizeObserver(resize).observe(canvas);
+    // Colors are read from the tokens on every draw, so a theme switch only needs a repaint.
+    document.addEventListener('themechange', draw);
   }
 </script>

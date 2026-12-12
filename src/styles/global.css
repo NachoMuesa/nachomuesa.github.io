@@ -1,4 +1,5 @@
-/* Color tokens live in public/tokens.css, the single source shared with the demo pages. */
+/* Color tokens and color-scheme, for both themes, live in public/tokens.css, the single source
+   shared with the demo pages. */
 @import '../../public/tokens.css';
 
 /* Type, scale and spacing tokens of the site. */
@@ -23,8 +24,6 @@
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --measure: 68ch;
   --radius: 6px;
-
-  color-scheme: dark;
 }
 
 *,
@@ -164,6 +163,8 @@ canvas {
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   padding: var(--space-3);
+  /* Lifts white cards off the paper in the light theme; the token is transparent in dark. */
+  box-shadow: 0 1px 3px var(--shadow);
   transition: border-color 0.15s, background 0.15s;
 }
 
@@ -235,6 +236,20 @@ canvas {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
   color: var(--accent-ink);
+}
+
+/* Measured figure. In the light theme an amber highlighter hugs the number; in dark --metric-bg is
+   transparent and the number itself is amber. The negative margin keeps the digits aligned with the
+   text around them in both themes. The band is shorter than the font's content area so it stays
+   inside a line box of line-height 1. Use on an inline element. */
+.cifra-medida {
+  color: var(--metric);
+  background: linear-gradient(transparent 14%, var(--metric-bg) 14% 86%, transparent 86%);
+  padding: 0 0.18em;
+  margin-inline: -0.18em;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* Visible placeholder for content that does not exist yet. Never filled with invented data. */

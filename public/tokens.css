@@ -1,30 +1,102 @@
-/* Color tokens: the single source of the palette. Night field notebook: graphite-teal ground;
-   amber is reserved for measured figures and the primary action.
+/* Color tokens: the single source of the palette, in two themes.
+   Light, "Azul tinta": cool paper, navy text, ink blue for what can be clicked, amber as a
+   highlighter behind measured figures. Dark, "Azul noche": navy ground, amber for measured figures
+   and the primary action.
+   Which theme applies: data-theme="light|dark" on <html> wins (set by /tema.js from the visitor's
+   choice); without it the system setting decides, and light is the fallback.
    Published as-is at /tokens.css. Consumers: src/styles/global.css (@import), src/lib/tokens.ts
    (theme-color and favicon), scripts/og/plantilla.html and the demo pages of the project repos,
-   which link the absolute URL. Keep only color custom properties here. */
+   which link the absolute URL. Keep only color custom properties and color-scheme here.
+   CSS cannot share one declaration list between a selector and a media query, so the dark values
+   appear twice: keep both dark blocks identical. src/lib/tokens.ts reads the first :root block as
+   light and the :root[data-theme='dark'] block as dark. */
 :root {
-  --ink: #0f1416;
-  --surface: #172024;
+  color-scheme: light;
+  --ink: #f1f4f8;
+  --surface: #ffffff;
   /* Card hover and active filter. */
-  --surface-2: #1d282d;
+  --surface-2: #e4eaf3;
   /* Decorative separators only (below 3:1). */
-  --rule: #2a363b;
-  /* Borders of buttons, filters and fields: 3.53:1 on ink, 3.15:1 on surface. */
-  --rule-strong: #5d6f76;
+  --rule: #d3dbe7;
+  /* Borders of buttons, filters and fields: 3.80:1 on ink, 4.19:1 on surface, 3.46:1 on surface-2. */
+  --rule-strong: #6c7d96;
+  --text: #14233a;
+  --muted: #4a5a72;
+  --accent: #1a4f8b;
+  --accent-hover: #123a68;
+  --accent-ink: #ffffff;
+  /* Measured figures: navy text on the amber highlighter (9.72:1). The highlighter is a text
+     background only, never a text or border color (1.47:1 on ink). */
+  --metric: var(--text);
+  --metric-bg: #f6c453;
+  --good: #1b7350;
+  --bad: #b0352d;
+  /* Soft shadow that lifts white cards off the paper; not needed on the dark ground. */
+  --shadow: rgb(20 35 58 / 0.1);
+
+  /* Chart series, used by the demo pages (Plotly), in this fixed order. Series 4 and 5 only with
+     direct labels. The neutral is the midpoint of diverging scales. */
+  --chart-1: #1f66b5;
+  --chart-2: #e0651f;
+  --chart-3: #00947d;
+  --chart-4: #6a4ce2;
+  --chart-5: #d1477f;
+  --chart-neutral: #dfe5ee;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ink: #0b1320;
+    --surface: #121c2e;
+    --surface-2: #19263c;
+    --rule: #25344d;
+    --rule-strong: #5c7092;
+    --text: #e9e4d8;
+    --muted: #96a4ba;
+    --accent: #f0b43c;
+    --accent-hover: #f7ca6a;
+    --accent-ink: #1a1305;
+    --metric: var(--accent);
+    --metric-bg: transparent;
+    --good: #3fb68b;
+    --bad: #eb6263;
+    --shadow: transparent;
+    --chart-1: #4b9af0;
+    --chart-2: #ec7534;
+    --chart-3: #14ad92;
+    --chart-4: #9887ef;
+    --chart-5: #e5609a;
+    --chart-neutral: #2c3a55;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #0b1320;
+  --surface: #121c2e;
+  /* Card hover and active filter. */
+  --surface-2: #19263c;
+  /* Decorative separators only (below 3:1). */
+  --rule: #25344d;
+  /* Borders of buttons, filters and fields: 3.71:1 on ink, 3.40:1 on surface, 3.03:1 on surface-2. */
+  --rule-strong: #5c7092;
   --text: #e9e4d8;
-  --muted: #93a1a6;
+  --muted: #96a4ba;
   --accent: #f0b43c;
   --accent-hover: #f7ca6a;
   --accent-ink: #1a1305;
-  /* Measured figures. Alias so it can diverge from the action color later. */
+  /* Measured figures are amber text here, with no highlighter behind. */
   --metric: var(--accent);
+  --metric-bg: transparent;
   --good: #3fb68b;
   --bad: #eb6263;
+  --shadow: transparent;
 
-  /* Chart series, used by the demo pages (Plotly). The neutral is the midpoint of diverging scales. */
-  --chart-1: #338ced;
-  --chart-2: #e76624;
-  --chart-3: #00a888;
-  --chart-neutral: #383838;
+  --chart-1: #4b9af0;
+  --chart-2: #ec7534;
+  --chart-3: #14ad92;
+  --chart-4: #9887ef;
+  --chart-5: #e5609a;
+  --chart-neutral: #2c3a55;
 }

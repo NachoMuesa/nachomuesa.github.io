@@ -5,6 +5,8 @@ import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
 import { token } from '../lib/tokens';
+// Theme selection script, inlined in <head> so the first paint already has the right theme.
+import temaScript from '../../public/tema.js?raw';
 import { url } from '../lib/url';
 
 interface Props {
@@ -41,7 +43,9 @@ const current = Astro.url.pathname.replace(/\/$/, '');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content={token('ink')} />
+    <meta name="theme-color" data-tema="light" media="(prefers-color-scheme: light)" content={token('ink', 'light')} />
+    <meta name="theme-color" data-tema="dark" media="(prefers-color-scheme: dark)" content={token('ink', 'dark')} />
+    <script is:inline set:html={temaScript} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href={url('/sitemap.xml')} />
     <meta property="og:type" content={type} />
@@ -75,6 +79,17 @@ const current = Astro.url.pathname.replace(/\/$/, '');
                 </li>
               );
             })}
+            <li>
+              <button type="button" class="tema" data-tema-toggle aria-label="Cambiar entre modo claro y modo oscuro">
+                <svg class="icono-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                </svg>
+                <svg class="icono-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </button>
+            </li>
           </ul>
         </nav>
       </div>
@@ -90,6 +105,26 @@ const current = Astro.url.pathname.replace(/\/$/, '');
     </footer>
   </body>
 </html>
+
+<script>
+  // Header toggle: two states. The button names the theme it switches to.
+  const root = document.documentElement;
+  // Defined by the inline theme script in <head> (public/tema.js).
+  const { setTema } = window as unknown as { setTema: (theme: 'light' | 'dark') => void };
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-tema-toggle]');
+  const label = () => {
+    const text = root.dataset.theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+    for (const button of buttons) {
+      button.setAttribute('aria-label', text);
+      button.title = text;
+    }
+  };
+  for (const button of buttons) {
+    button.addEventListener('click', () => setTema(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+  }
+  document.addEventListener('themechange', label);
+  label();
+</script>
 
 <style>
   .skip {
@@ -127,6 +162,7 @@ const current = Astro.url.pathname.replace(/\/$/, '');
   nav ul {
     list-style: none;
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
     margin: 0;
@@ -144,6 +180,32 @@ const current = Astro.url.pathname.replace(/\/$/, '');
     text-decoration: underline;
     text-decoration-color: var(--accent);
     text-underline-offset: 0.35em;
+  }
+  .tema {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .tema:hover {
+    border-color: var(--text);
+    color: var(--text);
+    background: var(--surface-2);
+  }
+  /* The icon shows the theme the button switches to: moon in light, sun in dark. */
+  .icono-sol,
+  :global(:root[data-theme='dark']) .icono-luna {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .icono-sol {
+    display: block;
   }
   .site-footer {
     border-top: 1px solid var(--rule);
