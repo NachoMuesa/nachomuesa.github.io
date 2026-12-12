@@ -41,8 +41,23 @@ Para simular la ruta base localmente: `BASE_PATH=/<nombre-del-repo> npm run buil
 ## Diseño
 
 - Dos temas (claro 'Azul tinta' y oscuro 'Azul noche') con un solo color de acento. Los tokens de color están en `public/tokens.css` y los comparten las demos.
-- Tipografías autoalojadas con Fontsource: Bricolage Grotesque (títulos), IBM Plex Sans (texto), IBM Plex Mono (etiquetas de técnica y fuente).
-- Dos efectos: la serie "ruido → señal" de la portada (`HeroSenal`) y el conteo animado de `NumeroDestacado` (solo con cifras reales). Ambos respetan `prefers-reduced-motion`.
+- Tipografías autoalojadas con Fontsource: Fraunces variable (títulos; ejes `opsz`, `wght` y `SOFT`, solo el subconjunto latino, precargado), IBM Plex Sans (texto) e IBM Plex Mono (cifras y etiquetas de técnica y fuente). Los valores de reposo de los títulos están en `--display-rest` y `--section-rest` (`src/styles/global.css`).
+- Curvas de nivel en la portada (`TopoField`): marching squares sobre ruido con semilla (`src/lib/noise.ts`, `src/lib/contours.ts`), dibujadas en un canvas en el navegador. Son decorativas y la página lo dice: no representan datos. Solo van en la portada, con una máscara que las apaga bajo el texto. El canvas se pausa fuera de pantalla y con la pestaña oculta, dibuja a 30 fps como máximo y usa los colores `--contour*` de `tokens.css`.
+- Movimiento, sin frameworks (CSS, Web Animations, View Transitions y scripts de Astro):
+  - `TituloCinetico`: el título entra de liviano y blando a su peso final y, con mouse, las letras cercanas al cursor ganan peso. Cada palabra reserva su ancho final, así que las líneas no se mueven.
+  - `EnlaceMagnetico`: los botones de la portada se inclinan unos píxeles hacia el cursor (solo con mouse).
+  - `NumeroDestacado`: la cifra sube desde una máscara al entrar en pantalla, siempre con su valor final. Nunca se cuenta ni se muestra un valor intermedio.
+  - `FiltroProyectos`: las tarjetas se reacomodan con View Transitions al filtrar.
+  - `PerfilEcobici`: el gráfico de 2026 del caso de EcoBici es un SVG generado en el servidor y sus líneas se dibujan al entrar en pantalla.
+  - Barra de progreso de lectura en CSS puro (`animation-timeline: scroll()`); donde no hay soporte, no aparece.
+- Reglas de movimiento:
+  - El HTML muestra siempre el estado final: sin JavaScript no falta ningún texto ni cifra. Las entradas se arman solo para lo que todavía está debajo del pliegue cuando corre el script.
+  - Con `prefers-reduced-motion: reduce` las curvas se dibujan en un solo cuadro y no hay entradas, proximidad, efecto magnético ni View Transitions.
+  - Las entradas duran menos de 0,9 s y no se repiten. No hay scroll suave ni se reemplaza el cursor.
+
+## Datos del gráfico de EcoBici
+
+`src/data/ecobici-2026.json` se genera con `node scripts/datos-ecobici.mjs`, que lee `reportes/predicciones.csv` de `portfolio-demanda-ecobici` desde una URL fija a un commit (o desde una copia local: `node scripts/datos-ecobici.mjs <ruta>`). El script falla si los datos no dan 334 días, 25 días con 10 mm de lluvia o más y un error absoluto medio de 801,6 viajes.
 
 ## Imágenes para compartir
 
