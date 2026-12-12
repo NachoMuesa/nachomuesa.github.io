@@ -1,0 +1,146 @@
+---
+// Page title with variable-font motion. Screen readers get the sentence once, from a visually
+// hidden copy; the visible letters are aria-hidden spans rendered on the server.
+// Each word reserves its final width with an invisible copy at the resting weight, and the letters
+// are laid over it, so a change of weight never moves a line (no layout shift).
+// The script only adds motion: the entrance (light and soft to the resting weight) and, with a
+// mouse, extra weight on the letters near the pointer. Without JavaScript the title is already final.
+interface Props {
+  text: string;
+  /** Closing words of `text` to set apart, for example "cuánto aciertan.". */
+  resaltado?: string;
+  class?: string;
+  [attribute: `data-${string}`]: unknown;
+}
+const { text, resaltado, class: className, ...rest } = Astro.props;
+
+const words = text.trim().split(/\s+/);
+const highlighted = resaltado && text.trim().endsWith(resaltado.trim()) ? resaltado.trim().split(/\s+/).length : 0;
+---
+<h1 class:list={['titulo', className]} data-titulo {...rest}>
+  <span class="visually-hidden">{text}</span>
+  <span class="visible" aria-hidden="true">
+    {words.map((word, i) => (
+      <Fragment>
+        <span class:list={['palabra', { resaltada: i >= words.length - highlighted }]}><span class="reserva">{word}</span><span class="letras" data-letras>{[...word].map((letter) => <span>{letter}</span>)}</span></span>{i < words.length - 1 ? ' ' : ''}
+      </Fragment>
+    ))}
+  </span>
+</h1>
+
+<style>
+  .titulo {
+    /* The hidden copy is absolutely positioned: keep it inside the title. */
+    position: relative;
+  }
+  .palabra {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .resaltada {
+    color: var(--accent);
+    font-variation-settings: var(--display-rest), 'SOFT' 100, 'WONK' 1;
+  }
+  .reserva {
+    visibility: hidden;
+    user-select: none;
+  }
+  /* Centered over the reserved width, so a heavier letter grows evenly to both sides. */
+  .letras {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  /* Set by the script once the pointer comes near; never during the entrance, which the letters inherit. */
+  .proximidad .letras span {
+    transition: font-variation-settings 0.25s ease-out;
+  }
+</style>
+
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  // Replaces the value of one axis in a computed font-variation-settings list.
+  const withAxis = (settings: string, axis: string, value: number) =>
+    settings.replace(new RegExp(`(["']${axis}["'])\\s+[\\d.]+`), `$1 ${value}`);
+  const axisValue = (settings: string, axis: string) =>
+    Number(settings.match(new RegExp(`["']${axis}["']\\s+([\\d.]+)`))?.[1] ?? NaN);
+
+  for (const title of document.querySelectorAll<HTMLElement>('[data-titulo]')) {
+    if (reduced.matches) continue;
+    const rows = [...title.querySelectorAll<HTMLElement>('[data-letras]')];
+
+    // Entrance: each word settles from light and soft to its resting axes. The text is readable
+    // from the first frame; nothing is hidden. Lasts under 0.9 s in total and runs once.
+    const stagger = Math.min(40, 300 / rows.length);
+    rows.forEach((row, i) => {
+      const rest = getComputedStyle(row).fontVariationSettings;
+      if (!rest.includes('wght')) return;
+      row.animate(
+        { fontVariationSettings: [withAxis(withAxis(rest, 'wght', 300), 'SOFT', 100), rest] },
+        { duration: 560, delay: i * stagger, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fill: 'backwards' },
+      );
+    });
+
+    if (!mouse.matches) continue;
+
+    // Proximity: letters within RADIUS px of the pointer gain up to BOOST of weight.
+    const RADIUS = 130;
+    const BOOST = 230;
+    type Letter = { el: HTMLElement; x: number; y: number; rest: string; weight: number; lit: boolean };
+    let letters: Letter[] | null = null;
+    let raf = 0;
+    let px = 0;
+    let py = 0;
+
+    // Letter centers relative to the title, measured lazily and again after any resize.
+    const measure = () => {
+      const box = title.getBoundingClientRect();
+      letters = rows.flatMap((row) => {
+        const rest = getComputedStyle(row).fontVariationSettings;
+        const weight = axisValue(rest, 'wght');
+        if (Number.isNaN(weight)) return [];
+        return [...row.querySelectorAll<HTMLElement>('span')].map((el) => {
+          const r = el.getBoundingClientRect();
+          return { el, x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top, rest, weight, lit: false };
+        });
+      });
+    };
+    new ResizeObserver(() => {
+      letters = null;
+    }).observe(title);
+
+    const update = () => {
+      raf = 0;
+      if (!letters) measure();
+      title.classList.add('proximidad');
+      const box = title.getBoundingClientRect();
+      for (const letter of letters!) {
+        const distance = Math.hypot(px - box.left - letter.x, py - box.top - letter.y);
+        if (distance < RADIUS) {
+          const gain = (1 - distance / RADIUS) ** 2;
+          letter.el.style.fontVariationSettings = withAxis(letter.rest, 'wght', Math.round(Math.min(900, letter.weight + BOOST * gain)));
+          letter.lit = true;
+        } else if (letter.lit) {
+          letter.el.style.fontVariationSettings = '';
+          letter.lit = false;
+        }
+      }
+    };
+
+    document.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      const box = title.getBoundingClientRect();
+      const near =
+        event.clientX > box.left - RADIUS && event.clientX < box.right + RADIUS && event.clientY > box.top - RADIUS && event.clientY < box.bottom + RADIUS;
+      // Outside the title's surroundings there is nothing to do, unless letters are still lit.
+      if (!near && !letters?.some((letter) => letter.lit)) return;
+      px = event.clientX;
+      py = event.clientY;
+      if (!raf) raf = requestAnimationFrame(update);
+    });
+  }
+</script>

@@ -1,0 +1,161 @@
+---
+// Animated contour lines: marching squares over seeded noise, drawn in the visitor's browser.
+// Decorative only (aria-hidden); the page that uses it declares it as an illustration. Without
+// JavaScript the canvas stays empty and nothing else depends on it.
+---
+<canvas class="topo" data-topo aria-hidden="true"></canvas>
+
+<style>
+  .topo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+</style>
+
+<script>
+  import { traceBand, traceContour } from '../lib/contours';
+  import { createNoise3D } from '../lib/noise';
+
+  const CELL = 16; // px between samples with a mouse; touch screens use a coarser grid
+  const FRAME = 1000 / 30; // 30 fps cap
+  const LEVELS = 11;
+  const INDEX_EVERY = 4; // every fourth line is an index contour
+  const FILL_LEVEL = 0.68;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const touch = window.matchMedia('(pointer: coarse)').matches;
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>('[data-topo]')) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) continue;
+
+    const noise = createNoise3D(2026);
+    const cell = touch ? CELL * 1.35 : CELL;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let cols = 0;
+    let rows = 0;
+    let field = new Float32Array(0);
+    let colors = { line: '', index: '', fill: '' };
+    let time = 0;
+    let last = 0;
+    let raf = 0;
+    let onScreen = false;
+    // Pointer position in canvas px; the field rises gently around it. Off-canvas when unused.
+    const pointer = { x: -9999, y: -9999, strength: 0, target: 0 };
+
+    const readColors = () => {
+      const css = getComputedStyle(document.documentElement);
+      colors = {
+        line: css.getPropertyValue('--contour').trim(),
+        index: css.getPropertyValue('--contour-index').trim(),
+        fill: css.getPropertyValue('--contour-fill').trim(),
+      };
+    };
+
+    function draw() {
+      // Two octaves of noise drifting along the third axis.
+      const scale = 0.0052 * cell;
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          let value = 0.72 * noise(x * scale, y * scale, time) + 0.28 * noise(x * scale * 2.3 + 40, y * scale * 2.3 + 40, time * 1.6);
+          if (pointer.strength > 0.01) {
+            const dx = x * cell - pointer.x;
+            const dy = y * cell - pointer.y;
+            value += pointer.strength * 0.16 * Math.exp(-(dx * dx + dy * dy) / 26000);
+          }
+          field[y * cols + x] = value;
+        }
+      }
+
+      ctx!.setTransform(dpr * cell, 0, 0, dpr * cell, 0, 0);
+      ctx!.clearRect(0, 0, cols, rows);
+
+      ctx!.beginPath();
+      traceBand(field, cols, rows, FILL_LEVEL, ctx!);
+      ctx!.fillStyle = colors.fill;
+      ctx!.fill();
+
+      const plain = new Path2D();
+      const index = new Path2D();
+      for (let l = 0; l < LEVELS; l++) {
+        traceContour(field, cols, rows, 0.2 + (l * 0.6) / (LEVELS - 1), l % INDEX_EVERY === 1 ? index : plain);
+      }
+      ctx!.lineWidth = 1 / cell;
+      ctx!.strokeStyle = colors.line;
+      ctx!.stroke(plain);
+      ctx!.lineWidth = 1.5 / cell;
+      ctx!.strokeStyle = colors.index;
+      ctx!.stroke(index);
+    }
+
+    const animated = () => !reduced.matches && !saveData;
+    const shouldRun = () => animated() && onScreen && !document.hidden;
+
+    function frame(now: number) {
+      raf = 0;
+      if (!shouldRun()) return;
+      raf = requestAnimationFrame(frame);
+      if (now - last < FRAME - 1) return;
+      const elapsed = Math.min(now - last, 100);
+      last = now;
+      time += elapsed * 0.00004;
+      pointer.strength += (pointer.target - pointer.strength) * 0.12;
+      draw();
+    }
+
+    // Starts the loop when it may run; otherwise leaves the last frame in place.
+    const sync = () => {
+      if (shouldRun() && !raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+    };
+
+    const resize = () => {
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      if (!width || !height) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      cols = Math.ceil(width / cell) + 1;
+      rows = Math.ceil(height / cell) + 1;
+      field = new Float32Array(cols * rows);
+      draw();
+    };
+
+    readColors();
+    new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      sync();
+    }).observe(canvas);
+    document.addEventListener('visibilitychange', sync);
+    reduced.addEventListener('change', sync);
+    // public/tema.js fires this after it switches the theme: repaint with the new token colors.
+    document.addEventListener('themechange', () => {
+      readColors();
+      draw();
+    });
+
+    if (!touch && animated()) {
+      // The canvas sits behind the text, so the pointer is tracked on the section around it.
+      const area = canvas.closest<HTMLElement>('[data-topo-area]') ?? canvas;
+      area.addEventListener('pointermove', (event) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = event.clientX - rect.left;
+        pointer.y = event.clientY - rect.top;
+        pointer.target = 1;
+      });
+      area.addEventListener('pointerleave', () => {
+        pointer.target = 0;
+      });
+    }
+  }
+</script>

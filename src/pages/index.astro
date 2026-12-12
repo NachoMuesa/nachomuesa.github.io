@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroSenal from '../components/HeroSenal.astro';
+import EnlaceMagnetico from '../components/EnlaceMagnetico.astro';
 import NumeroDestacado from '../components/NumeroDestacado.astro';
 import TarjetaProyecto from '../components/TarjetaProyecto.astro';
+import TituloCinetico from '../components/TituloCinetico.astro';
+import TopoField from '../components/TopoField.astro';
 import { proyectos, servicios } from '../lib/datos';
 import { url } from '../lib/url';
 
@@ -16,19 +18,21 @@ const destacados = proyectos.slice(0, 3);
 const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?? null;
 ---
 <Base title="Inicio">
-  <section class="hero wrap">
-    <div class="hero-texto">
+  {/* Contour lines run full bleed behind the text; the mask fades them out under it. */}
+  <section class="hero" data-topo-area>
+    <div class="hero-fondo">
+      <TopoField />
+    </div>
+    <div class="wrap hero-texto">
       <p class="label">Ignacio · Data Analyst</p>
-      <h1>Analizo datos públicos argentinos y construyo modelos y buscadores que muestran cuánto aciertan.</h1>
+      <TituloCinetico class="hero-titulo" text="Analizo datos públicos argentinos y construyo modelos y buscadores que muestran cuánto aciertan." resaltado="cuánto aciertan." />
       <p class="lede">Tres proyectos con datos del INDEC, InfoLEG y EcoBici: la pregunta, el método, la métrica y dónde falla cada uno.</p>
       <div class="acciones">
-        <a class="btn btn--primary" href={url('/proyectos')}>Ver proyectos</a>
-        <a class="btn" href={url('/contacto')}>Contactarme</a>
+        <EnlaceMagnetico><a class="btn btn--primary" href={url('/proyectos')}>Ver proyectos</a></EnlaceMagnetico>
+        <EnlaceMagnetico><a class="btn" href={url('/contacto')}>Contactarme</a></EnlaceMagnetico>
       </div>
     </div>
-    <div class="hero-senal">
-      <HeroSenal />
-    </div>
+    <p class="wrap hero-pie"><span class="label">Ilustración: curvas de nivel generadas en tu navegador a partir de ruido, no de datos.</span></p>
   </section>
 
   <section class="band">
@@ -86,18 +90,48 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
 
 <style>
   .hero {
-    display: grid;
-    gap: var(--space-4);
-    align-items: center;
-    padding-block: var(--space-5);
+    position: relative;
+    /* Own stacking context, so the canvas can sit below the text without leaving the section. */
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .hero-fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Phones: the text takes the full width, so the lines only show in the strip below it. */
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.1) 62%, #000 96%);
+  }
+  .hero-texto {
+    padding-block: var(--space-5) var(--space-4);
+  }
+  .hero-pie {
+    margin-block: 0;
+    padding-block: var(--space-4) var(--space-2);
+  }
+  /* Paper under the caption, so small text never sits on the lines. */
+  .hero-pie .label {
+    background: var(--ink);
+    padding: 0.15em 0.4em;
+    margin-inline: -0.4em;
+    border-radius: 3px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
   @media (min-width: 64rem) {
-    .hero {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: var(--space-5);
+    /* Wide: text on the left, lines at full strength on the right. */
+    .hero-fondo {
+      mask-image: linear-gradient(to right, rgb(0 0 0 / 0.1) 52%, #000 84%);
+    }
+    .hero-texto {
+      padding-block: calc(var(--space-5) + var(--space-3)) var(--space-4);
+    }
+    .hero-pie {
+      text-align: right;
+      padding-top: var(--space-3);
     }
   }
-  .hero h1 {
+  .hero-titulo {
     margin-top: 0.75rem;
     /* The headline is a full sentence: one step smaller than the page title so it stays within five lines. */
     font-size: clamp(2rem, 1.5rem + 2vw, 3.2rem);
@@ -109,12 +143,6 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: var(--space-3);
-  }
-  .hero-senal {
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
-    padding: var(--space-2);
   }
   .band {
     background: var(--surface);
