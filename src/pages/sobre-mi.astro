@@ -11,6 +11,9 @@ const herramientas = ['Python', 'pandas', 'scikit-learn', 'Plotly', 'Streamlit',
 const queHagoHoy: string[] = [];
 // TODO(Ignacio): herramientas que estás aprendiendo y quieres mencionar (por ejemplo Power BI o SQL, solo si lo confirmas); se muestran en una lista aparte.
 const aprendiendo: string[] = [];
+// TODO(Ignacio): sección "Cómo construí este portfolio" (uso de IA). No se publica hasta que confirmes: qué hizo el asistente de código,
+// qué decidiste y escribiste tú, qué verificaste a mano y en qué período se construyeron los proyectos. Una línea por párrafo.
+const comoLoConstrui: string[] = [];
 // TODO(Ignacio): experiencia como Data Analyst, sector y logros con resultados medibles (uno por línea).
 const recorrido: string[] = [];
 // TODO(Ignacio): modalidad de trabajo y zona horaria.
@@ -36,6 +39,13 @@ const cv = null as string | null;
 
     <h2>Por qué estos proyectos</h2>
     <p>Armé tres proyectos con datos públicos argentinos para mostrar cómo trabajo: con la pregunta primero, la fuente declarada, una métrica medida y los fallos a la vista. En el asistente de ley laboral, por ejemplo, encontré artículos derogados que habrían hecho responder con una ley que ya no rige; lo cuento en la nota <a href={url('/laboratorio/ley-derogada')}>Cómo casi publico un asistente que responde con una ley derogada</a>.</p>
+
+    {comoLoConstrui.length > 0 && (
+      <Fragment>
+        <h2>Cómo construí este portfolio</h2>
+        {comoLoConstrui.map((c) => <p>{c}</p>)}
+      </Fragment>
+    )}
 
     {recorrido.length > 0 && (
       <Fragment>
