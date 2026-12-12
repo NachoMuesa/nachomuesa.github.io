@@ -1,6 +1,8 @@
 ---
-// Highlighted result. Renders the real, measured value statically (no count-up, so no intermediate
-// figure is ever shown); without a value it shows a visible placeholder.
+// Highlighted result. The real, measured value is complete in the HTML from the start (no count-up,
+// so no intermediate figure is ever shown); without a value it shows a visible placeholder.
+// Motion: a figure that is still below the fold when the script runs rises from behind a mask the
+// first time it scrolls into view. Without JavaScript, or with prefers-reduced-motion, nothing is hidden.
 interface Props {
   valor: number | null;
   sufijo?: string;
@@ -15,7 +17,7 @@ const { valor, sufijo = '', etiqueta, detalle, fuente } = Astro.props;
   {valor === null ? (
     <p class="cifra"><span class="pendiente">Resultado pendiente</span></p>
   ) : (
-    <p class="cifra"><span class="cifra-medida">{valor.toLocaleString('es-AR')}{sufijo}</span></p>
+    <p class="cifra" data-cifra><span class="sube"><span class="cifra-medida">{valor.toLocaleString('es-AR')}{sufijo}</span></span></p>
   )}
   <p class="etiqueta">{etiqueta}</p>
   {detalle && <p class="detalle">{detalle}</p>}
@@ -39,6 +41,24 @@ const { valor, sufijo = '', etiqueta, detalle, fuente } = Astro.props;
     font-variant-numeric: tabular-nums;
     min-height: 1.2em;
   }
+  /* The paragraph is the mask: it clips above and below, not sideways, so the highlighter keeps its width. */
+  .cifra[data-cifra] {
+    clip-path: inset(0 -1em);
+  }
+  .sube {
+    display: block;
+  }
+  .espera .sube {
+    transform: translateY(110%);
+  }
+  .entra .sube {
+    animation: cifra-sube 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes cifra-sube {
+    from {
+      transform: translateY(110%);
+    }
+  }
   .etiqueta {
     margin: 0 0 0.25rem;
   }
@@ -48,3 +68,24 @@ const { valor, sufijo = '', etiqueta, detalle, fuente } = Astro.props;
     font-size: var(--step--1);
   }
 </style>
+
+<script>
+  // Arms the reveal only for figures still below the fold, so nothing visible is ever hidden.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.replace('espera', 'entra');
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    for (const figure of document.querySelectorAll<HTMLElement>('[data-cifra]')) {
+      if (figure.getBoundingClientRect().top < window.innerHeight) continue;
+      figure.classList.add('espera');
+      observer.observe(figure);
+    }
+  }
+</script>
