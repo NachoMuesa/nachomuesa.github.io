@@ -40,7 +40,7 @@ Para simular la ruta base localmente: `BASE_PATH=/<nombre-del-repo> npm run buil
 
 ## Diseño
 
-- Modo oscuro con un solo color de acento (`--accent`, ámbar). Tokens en `src/styles/global.css`.
+- Dos temas (claro 'Azul tinta' y oscuro 'Azul noche') con un solo color de acento. Los tokens de color están en `public/tokens.css` y los comparten las demos.
 - Tipografías autoalojadas con Fontsource: Bricolage Grotesque (títulos), IBM Plex Sans (texto), IBM Plex Mono (etiquetas de técnica y fuente).
 - Dos efectos: la serie "ruido → señal" de la portada (`HeroSenal`) y el conteo animado de `NumeroDestacado` (solo con cifras reales). Ambos respetan `prefers-reduced-motion`.
 

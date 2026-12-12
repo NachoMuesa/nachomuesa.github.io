@@ -18,7 +18,7 @@
     "slug": "asistente-rag-con-evaluacion",
     "orden": 2,
     "titulo": "Asistente de ley laboral argentina, con citas y evaluación",
-    "pregunta": "¿Se puede responder sobre la ley laboral citando el artículo exacto, sin inventar nada, y mostrar cuánto acierta?",
+    "pregunta": "¿Se puede responder sobre la ley laboral citando el artículo exacto con el texto literal de la ley y mostrar cuánto acierta?",
     "tipo": "IA",
     "servicio": "Asistente de IA con los documentos de la empresa",
     "estado": "publicado",

@@ -8,7 +8,7 @@ slug: modelo-predictivo
 
 Un sistema de bicis compartidas necesita saber cuántos viajes habrá mañana para repartir bicis y personal. La pregunta: cuántos viajes habrá en toda la ciudad y qué los mueve más, el clima, el día de la semana o los feriados.
 
-La métrica es el error absoluto medio en viajes por día: se lee directo ("le erra por unas 800 bicis") y es la unidad en la que se planifica. El porcentaje se informa sobre el total de viajes (WAPE) y no día por día, porque en un día de lluvia con pocos viajes un error chico parece enorme en porcentaje. El éxito se mide contra referencias simples: si el modelo no les gana, no sirve.
+La métrica es el error absoluto medio en viajes por día: se lee directo ("le erra por unos 800 viajes") y es la unidad en la que se planifica. El porcentaje se informa sobre el total de viajes (WAPE) y no día por día, porque en un día de lluvia con pocos viajes un error chico parece enorme en porcentaje. El éxito se mide contra referencias simples: si el modelo no les gana, no sirve.
 
 ## 15 millones de viajes, clima y feriados
 
@@ -47,7 +47,7 @@ Para operar el sistema, el modelo alcanza para planificar el día siguiente; el 
 ## No mezclar pasado y futuro
 
 - **No mezclar pasado y futuro.** Todas las variables miran solo días anteriores (hay un test que lo verifica) y 2026 se usó una sola vez.
-- **Escenarios honestos.** Se descartó mostrar "qué pasa si fuera sábado": cambiaría el día pero dejaría la demanda previa de otro día de la semana, un caso que no puede pasar.
+- **Escenarios que sí pueden ocurrir.** Se descartó mostrar "qué pasa si fuera sábado": cambiaría el día pero dejaría la demanda previa de otro día de la semana, un caso que no puede pasar.
 - **Demo sin servidor.** El pronóstico de cada día de 2026 se precalculó para cada combinación de lluvia, temperatura y feriado; la página interpola, así que se puede probar sin instalar nada.
 
 ## Qué haría distinto

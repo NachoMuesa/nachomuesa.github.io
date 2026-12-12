@@ -46,7 +46,7 @@ Sirve como buscador con citas, no como asesor: hay que leer el artículo. Para u
 - **El navegador no calcula igual que Python.** El modelo cuantizado en WebAssembly da vectores con coseno 0,97 respecto de los de Python sobre la misma pregunta. Por eso la evaluación publicada se corre dentro de un navegador headless con las 54 preguntas, y no se toma la de Python.
 - **La primera versión se colgaba.** Al responder, la página convertía en vectores todas las oraciones de los 3 artículos encontrados, y eso bloqueaba el navegador unos 7 segundos. Ahora las oraciones se indexan una vez, al generar el sitio, con el modelo completo: cada pregunta tarda unos 0,2 segundos y la oración correcta subió del 83 % al 89 %.
 - **Sin LLM, a propósito.** La demo tenía que ser gratis, pública y sin claves de API. La respuesta extractiva cumple las tres cosas y evita que el texto mostrado sea inventado, a cambio de no redactar; el riesgo que queda es mostrar un artículo equivocado.
-- **Ejemplos honestos.** Los botones de ejemplo son preguntas que la evaluación respondió bien, más una fuera de alcance que rechaza; los fallos están listados en la página de evaluación, no escondidos.
+- **Ejemplos elegidos.** Los botones de ejemplo son preguntas que la evaluación respondió bien, más una fuera de alcance que rechaza; los fallos están listados en la página de evaluación, no escondidos.
 
 ## Qué haría distinto
 
