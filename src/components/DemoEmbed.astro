@@ -5,11 +5,21 @@ interface Props {
   titulo: string;
   fuente: string | null;
   tecnica?: string;
+  // Heavy demos (for example a model downloaded in the browser) load only when the visitor asks.
+  aviso?: string;
 }
-const { src, titulo, fuente, tecnica } = Astro.props;
+const { src, titulo, fuente, tecnica, aviso } = Astro.props;
 ---
 <figure class="demo">
-  {src ? (
+  {src && aviso ? (
+    <div class="vacio" data-demo-diferida data-src={src} data-titulo={titulo}>
+      <p>{aviso}</p>
+      <p class="acciones">
+        <button type="button" class="btn btn--primary" data-cargar>Cargar la demo aquí</button>
+        <a class="btn" href={src}>Abrir en otra pestaña</a>
+      </p>
+    </div>
+  ) : src ? (
     <iframe src={src} title={titulo} loading="lazy" allowfullscreen></iframe>
   ) : (
     <div class="vacio">
@@ -22,6 +32,19 @@ const { src, titulo, fuente, tecnica } = Astro.props;
     Fuente de datos: {fuente ?? 'pendiente'}
   </figcaption>
 </figure>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-demo-diferida]')) {
+    box.querySelector('[data-cargar]')?.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = box.dataset.src!;
+      frame.title = box.dataset.titulo!;
+      frame.allowFullscreen = true;
+      box.replaceWith(frame);
+      frame.focus();
+    });
+  }
+</script>
 
 <style>
   .demo {
@@ -45,6 +68,16 @@ const { src, titulo, fuente, tecnica } = Astro.props;
     place-content: center;
     text-align: center;
     padding: 1rem;
+  }
+  .vacio[data-demo-diferida] {
+    aspect-ratio: auto;
+    padding: 2.5rem 1.25rem;
+  }
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
   }
   figcaption {
     margin-top: 0.5rem;

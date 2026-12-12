@@ -17,17 +17,18 @@
   {
     "slug": "asistente-rag-con-evaluacion",
     "orden": 2,
-    "titulo": "Asistente de preguntas sobre documentos, con evaluación",
-    "pregunta": "¿Cuántas respuestas acierta el asistente, con qué fuentes y dónde falla?",
+    "titulo": "Asistente de ley laboral argentina, con citas y evaluación",
+    "pregunta": "¿Se puede responder sobre la ley laboral citando el artículo exacto, sin inventar nada, y mostrar cuánto acierta?",
     "tipo": "IA",
     "servicio": "Asistentes de IA con datos de la empresa",
-    "estado": "planificado",
-    "resultado": null,
-    "metrica": null,
-    "stack": ["Python", "API de LLM", "Base vectorial", "Streamlit"],
-    "fuenteDatos": null,
-    "demo": null,
-    "codigo": null
+    "estado": "publicado",
+    "resultado": "Corre entero en el navegador, sin servidor ni claves: en 47 preguntas de prueba encuentra el artículo correcto entre los 3 que muestra en el 74 % de los casos, resalta la oración que responde y publica cada caso en que falla.",
+    "metrica": { "valor": 74, "sufijo": " %", "etiqueta": "de las preguntas de prueba con el artículo correcto entre los 3 que muestra" },
+    "stack": ["Python (NumPy, onnxruntime)", "Embeddings jina-v2-base-es", "transformers.js", "BM25 (comparación)", "GitHub Pages"],
+    "fuenteDatos": "InfoLEG: Ley 20.744 de Contrato de Trabajo, Ley 24.013 y Ley 11.544, textos actualizados (403 artículos vigentes, descargados el 12/12/2026). Reproducción permitida citando la fuente.",
+    "demo": "https://nachomuesa.github.io/portfolio-rag-laboral/",
+    "avisoDemo": "La demo descarga un modelo de búsqueda de 162 MB la primera vez y lo deja en caché. Todo corre en tu navegador: tus preguntas no salen de tu computadora.",
+    "codigo": "https://github.com/NachoMuesa/portfolio-rag-laboral"
   },
   {
     "slug": "analista-de-datos-con-ia",

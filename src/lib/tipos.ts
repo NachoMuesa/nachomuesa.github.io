@@ -12,6 +12,8 @@ export interface Proyecto {
   stack: string[];
   fuenteDatos: string | null;
   demo: string | null;
+  // When set, the demo is not embedded on page load: the visitor reads this notice and loads it on demand.
+  avisoDemo?: string;
   codigo: string | null;
 }
 

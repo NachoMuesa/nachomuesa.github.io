@@ -31,7 +31,7 @@ const Content = contenido?.Content;
       <div><dt class="label">Datos</dt><dd>{p.fuenteDatos ?? <span class="pendiente">pendiente</span>}</dd></div>
     </dl>
 
-    <DemoEmbed src={p.demo} titulo={`Demo: ${p.titulo}`} fuente={p.fuenteDatos} />
+    <DemoEmbed src={p.demo} titulo={`Demo: ${p.titulo}`} fuente={p.fuenteDatos} aviso={p.avisoDemo} />
 
     <div class="prose">
       {Content ? <Content /> : <p><span class="pendiente">Caso de estudio pendiente</span></p>}
