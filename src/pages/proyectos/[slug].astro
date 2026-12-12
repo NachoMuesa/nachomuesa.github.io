@@ -16,6 +16,14 @@ export async function getStaticPaths() {
 const { proyecto: p, caso } = Astro.props;
 const contenido = caso ? await render(caso) : null;
 const Content = contenido?.Content;
+
+// Frame height per demo, in px: measured on each demo at the full content width (about 1056 px) so that
+// the first chart is complete and the cut falls between two blocks. Measure again if a demo changes its layout.
+const altoDemo: Record<string, number> = {
+  'inflacion-indec': 1144,
+  'modelo-predictivo': 1096,
+  'asistente-rag-con-evaluacion': 1004,
+};
 ---
 <Base title={p.titulo} description={p.resultado ?? p.pregunta} image={p.estado === 'publicado' && p.metrica ? `/og/${p.slug}.png` : undefined} type="article">
   <article class="caso">
@@ -39,18 +47,8 @@ const Content = contenido?.Content;
     </header>
 
     <div class="wrap cuerpo-caso">
-      <div class="principal">
-        <DemoEmbed src={p.demo} titulo={`Demo: ${p.titulo}`} fuente={p.fuenteDatos} aviso={p.avisoDemo} />
-
-        <div class="prose">
-          {Content ? <Content /> : <p><span class="pendiente">Caso de estudio pendiente</span></p>}
-        </div>
-
-        <p class="links">
-          {p.demo ? <a class="btn btn--primary" href={p.demo}>Probar la demo</a> : <span class="pendiente">Demo pendiente</span>}
-          {p.codigo ? <a class="btn" href={p.codigo}>Ver el código</a> : <span class="pendiente">Código pendiente</span>}
-        </p>
-      </div>
+      {/* One column in source order: the demo takes the full content width and the fact sheet follows it. */}
+      <DemoEmbed src={p.demo} titulo={`Demo: ${p.titulo}`} fuente={p.fuenteDatos} aviso={p.avisoDemo} alto={altoDemo[p.slug]} />
 
       <aside class="ficha-caso" aria-label="Ficha del proyecto">
         <dl class="ficha">
@@ -60,6 +58,15 @@ const Content = contenido?.Content;
           <div><dt class="label">Datos</dt><dd>{p.fuenteDatos ?? <span class="pendiente">pendiente</span>}</dd></div>
         </dl>
       </aside>
+
+      <div class="prose">
+        {Content ? <Content /> : <p><span class="pendiente">Caso de estudio pendiente</span></p>}
+      </div>
+
+      <p class="links">
+        {p.demo ? <a class="btn btn--primary" href={p.demo}>Probar la demo</a> : <span class="pendiente">Demo pendiente</span>}
+        {p.codigo ? <a class="btn" href={p.codigo}>Ver el código</a> : <span class="pendiente">Código pendiente</span>}
+      </p>
     </div>
   </article>
 </Base>
@@ -117,41 +124,17 @@ const Content = contenido?.Content;
     font-size: var(--step--1);
   }
   .cuerpo-caso {
-    display: grid;
-    gap: var(--space-4) var(--space-5);
     padding-block: var(--space-4) var(--space-5);
   }
-  @media (min-width: 64rem) {
-    .cuerpo-caso {
-      grid-template-columns: minmax(0, 1fr) 17rem;
-      align-items: start;
-    }
-    .ficha-caso {
-      order: 2;
-      position: sticky;
-      top: var(--space-3);
-    }
-  }
-  .principal {
-    min-width: 0;
-  }
-  .principal > :global(*:not(.prose)) {
-    max-width: 52rem;
-  }
-  .principal > :global(.prose) {
+  .ficha-caso,
+  .cuerpo-caso > :global(.prose) {
     margin-top: var(--space-4);
-  }
-  .ficha-caso {
-    order: -1;
-  }
-  @media (min-width: 64rem) {
-    .ficha-caso {
-      order: 2;
-    }
   }
   .ficha {
     display: grid;
-    gap: var(--space-2);
+    /* One column on phones, two on tablets, the four fields in a row at full width. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--space-2) var(--space-3);
     margin: 0;
     padding: var(--space-3);
     background: var(--surface);

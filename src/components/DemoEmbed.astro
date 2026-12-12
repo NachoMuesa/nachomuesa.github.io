@@ -7,12 +7,14 @@ interface Props {
   tecnica?: string;
   // Heavy demos (for example a model downloaded in the browser) load only when the visitor asks.
   aviso?: string;
+  // Frame height in px, measured on the demo itself so the cut falls between two of its blocks.
+  alto?: number;
 }
-const { src, titulo, fuente, tecnica, aviso } = Astro.props;
+const { src, titulo, fuente, tecnica, aviso, alto } = Astro.props;
 ---
-<figure class="demo">
+<figure class="demo" style={alto ? `--alto: ${alto}px` : undefined}>
   {src && aviso ? (
-    <div class="vacio" data-demo-diferida data-src={src} data-titulo={titulo}>
+    <div class="vacio ancha" data-demo-diferida data-src={src} data-titulo={titulo}>
       <p>{aviso}</p>
       <p class="acciones">
         <button type="button" class="btn btn--primary" data-cargar>Cargar la demo aquí</button>
@@ -20,11 +22,21 @@ const { src, titulo, fuente, tecnica, aviso } = Astro.props;
       </p>
     </div>
   ) : src ? (
-    <iframe src={src} title={titulo} loading="lazy" allowfullscreen></iframe>
+    <iframe class="ancha" data-src={src} title={titulo} loading="lazy" allowfullscreen></iframe>
   ) : (
     <div class="vacio">
       <p><span class="pendiente">Demo pendiente</span></p>
       <p class="label">La demo se publica cuando el proyecto esté terminado.</p>
+    </div>
+  )}
+  {/* Narrow screens: the demos reflow into a long column and any frame height cuts a card, so link out instead.
+      This card is also what shows without JavaScript, at any width. */}
+  {src && (
+    <div class="vacio angosta">
+      <p>{aviso ?? 'La demo se abre en otra pestaña para que la veas completa.'}</p>
+      <p class="acciones">
+        <a class="btn btn--primary" href={src}>Abrir la demo</a>
+      </p>
     </div>
   )}
   <figcaption class="label">
@@ -34,12 +46,27 @@ const { src, titulo, fuente, tecnica, aviso } = Astro.props;
 </figure>
 
 <script>
+  // A hidden iframe still downloads its page, so the embedded demo gets its src only once the screen is wide enough.
+  const ancha = window.matchMedia('(min-width: 56rem)');
+  const activar = () => {
+    if (!ancha.matches) return;
+    for (const frame of document.querySelectorAll<HTMLIFrameElement>('.demo iframe[data-src]')) {
+      frame.src = frame.dataset.src!;
+      frame.removeAttribute('data-src');
+      frame.closest('.demo')?.classList.add('lista');
+    }
+  };
+  activar();
+  ancha.addEventListener('change', activar);
+
   for (const box of document.querySelectorAll<HTMLElement>('[data-demo-diferida]')) {
     box.querySelector('[data-cargar]')?.addEventListener('click', () => {
       const frame = document.createElement('iframe');
+      frame.className = 'ancha';
       frame.src = box.dataset.src!;
       frame.title = box.dataset.titulo!;
       frame.allowFullscreen = true;
+      box.closest('.demo')?.classList.add('lista');
       box.replaceWith(frame);
       frame.focus();
     });
@@ -50,17 +77,18 @@ const { src, titulo, fuente, tecnica, aviso } = Astro.props;
   .demo {
     margin: 0;
   }
-  iframe,
+  /* :global because the deferred demo creates its iframe from the script, without the scoped attribute. */
+  .demo :global(iframe),
   .vacio {
     width: 100%;
     border: 1px solid var(--rule);
     border-radius: var(--radius);
     background: var(--surface);
   }
-  iframe {
+  .demo :global(iframe) {
     display: block;
-    /* The demos are long pages: give them most of the viewport instead of a fixed ratio. */
-    height: min(80vh, 900px);
+    /* The demos are long pages: without a measured height, give them most of the viewport. */
+    height: var(--alto, min(80vh, 900px));
   }
   .vacio {
     aspect-ratio: 16 / 10;
@@ -69,15 +97,35 @@ const { src, titulo, fuente, tecnica, aviso } = Astro.props;
     text-align: center;
     padding: 1rem;
   }
-  .vacio[data-demo-diferida] {
+  .vacio[data-demo-diferida],
+  .vacio.angosta {
     aspect-ratio: auto;
     padding: 2.5rem 1.25rem;
+  }
+  .vacio p {
+    max-width: 60ch;
   }
   .acciones {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
     justify-content: center;
+  }
+  /* Below 56rem the frame is under ~800 px and the demos switch to their one-column layout. */
+  .demo :global(.ancha) {
+    display: none;
+  }
+  @media (min-width: 56rem) {
+    .demo:global(.lista) :global(iframe.ancha) {
+      display: block;
+    }
+    .demo .vacio.ancha {
+      display: grid;
+    }
+    .demo:global(.lista) .angosta,
+    .vacio.ancha ~ .angosta {
+      display: none;
+    }
   }
   figcaption {
     margin-top: 0.5rem;
