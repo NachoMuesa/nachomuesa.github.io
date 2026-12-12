@@ -1,0 +1,308 @@
+---
+// Daily profile of EcoBici in 2026: real trips, the model's forecast and the days of heavy rain.
+// The chart is an SVG built on the server from src/data/ecobici-2026.json (see
+// scripts/datos-ecobici.mjs), so it is complete without JavaScript. The script only adds the
+// day-by-day readout (pointer and left/right arrows) and arms the draw-on when the chart is still
+// below the fold. Every figure in the text alternative is computed from the same data.
+import serie from '../data/ecobici-2026.json';
+import { fechaCorta, numero } from '../lib/format';
+
+interface Props {
+  /** Short notes shown under the chart, verbatim from the case study. */
+  notas?: string[];
+  tituloNotas?: string;
+}
+const { notas = [], tituloNotas } = Astro.props;
+
+// [fecha, viajes, pronóstico, lluvia_mm, feriado]
+type Dia = [string, number, number, number, number];
+const dias = serie as Dia[];
+const LLUVIA_FUERTE = 10;
+
+const ultimo = dias.length - 1;
+const techo = Math.ceil(Math.max(...dias.map((d) => Math.max(d[1], d[2]))) / 5000) * 5000;
+// The plot is a 0-100 box stretched to the container; strokes keep their width (non-scaling).
+const x = (i: number) => ((i / ultimo) * 100).toFixed(2);
+const y = (viajes: number) => (100 - (viajes / techo) * 100).toFixed(2);
+const linea = (columna: 1 | 2) => dias.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)} ${y(d[columna])}`).join('');
+
+const escalas = Array.from({ length: techo / 5000 }, (_, i) => (i + 1) * 5000);
+const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const inicios = dias.flatMap((d, i) => (d[0].endsWith('-01') ? [{ i, mes: meses[Number(d[0].slice(5, 7)) - 1] }] : []));
+const lluvias = dias.flatMap((d, i) => (d[3] >= LLUVIA_FUERTE ? [i] : []));
+
+// Text alternative: mean absolute error, and total error as a share of trips with and without heavy rain.
+const error = (d: Dia) => Math.abs(d[1] - d[2]);
+const suma = (lista: Dia[], valor: (d: Dia) => number) => lista.reduce((total, d) => total + valor(d), 0);
+const errorTotal = (lista: Dia[]) => numero((suma(lista, error) / suma(lista, (d) => d[1])) * 100, 1);
+const conLluvia = dias.filter((d) => d[3] >= LLUVIA_FUERTE);
+const sinLluvia = dias.filter((d) => d[3] < LLUVIA_FUERTE);
+const conclusion =
+  `Viajes por día de EcoBici en 2026 y pronóstico del modelo, del ${fechaCorta(dias[0][0])} al ${fechaCorta(dias[ultimo][0])}. ` +
+  `El modelo erra en promedio ${numero(suma(dias, error) / dias.length)} viajes por día. ` +
+  `En los ${conLluvia.length} días con ${LLUVIA_FUERTE} mm de lluvia o más, el error total es ${errorTotal(conLluvia)} % de los viajes, contra ${errorTotal(sinLluvia)} % en el resto de los días.`;
+---
+<figure class="perfil" data-perfil data-serie={JSON.stringify(dias)} data-techo={techo}>
+  <ul class="leyenda label">
+    <li><span class="muestra real" aria-hidden="true"></span>Viajes reales</li>
+    <li><span class="muestra pronostico" aria-hidden="true"></span>Pronóstico del modelo</li>
+    <li><span class="muestra lluvia" aria-hidden="true"></span>Día con {LLUVIA_FUERTE} mm de lluvia o más</li>
+  </ul>
+  <div class="lienzo" role="img" aria-label={conclusion} tabindex="0" data-lienzo>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      {escalas.map((valor) => <line class="escala" x1="0" x2="100" y1={y(valor)} y2={y(valor)} />)}
+      {lluvias.map((i) => <line class="marca" x1={x(i)} x2={x(i)} y1="0" y2="100" />)}
+      <line class="base" x1="0" x2="100" y1="100" y2="100" />
+      <path class="linea real" d={linea(1)} data-columna="1" />
+      <path class="linea pronostico" d={linea(2)} data-columna="2" />
+    </svg>
+    {escalas.map((valor) => <span class="rotulo label" style={`top:${y(valor)}%`} aria-hidden="true">{numero(valor)}</span>)}
+    <span class="cursor" data-cursor hidden></span>
+  </div>
+  <div class="meses label" aria-hidden="true">
+    {inicios.map(({ i, mes }) => <span style={`left:${x(i)}%`}>{mes}</span>)}
+  </div>
+  <p class="globo label" aria-live="polite" data-globo>Pasa el cursor por el gráfico o usa las flechas izquierda y derecha para ver cada día.</p>
+  <figcaption class="label">Fuente: viajes de EcoBici (Buenos Aires Data) y clima de Open-Meteo; pronóstico del modelo para los {dias.length} días de 2026.</figcaption>
+  {notas.length > 0 && (
+    <div class="notas">
+      {tituloNotas && <p class="label">{tituloNotas}</p>}
+      <ul>
+        {notas.map((nota) => <li>{nota}</li>)}
+      </ul>
+    </div>
+  )}
+</figure>
+
+<style>
+  .perfil {
+    margin: 0 0 var(--space-4);
+    /* Gutter for the scale labels, left of the plot. */
+    --eje: 3.9em;
+  }
+  .leyenda {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0 0 var(--space-2);
+    padding: 0;
+  }
+  .leyenda li {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .muestra {
+    width: 1.25rem;
+    height: 2px;
+    background: currentColor;
+  }
+  .muestra.real {
+    color: var(--text);
+  }
+  .muestra.pronostico {
+    color: var(--chart-2);
+  }
+  .muestra.lluvia {
+    width: 1px;
+    height: 1em;
+    color: var(--muted);
+  }
+  .lienzo {
+    position: relative;
+    margin-left: var(--eje);
+    height: clamp(11rem, 30vw, 19rem);
+    touch-action: pan-y;
+    cursor: crosshair;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  line,
+  path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+  .escala {
+    stroke: var(--rule);
+  }
+  .base {
+    stroke: var(--rule-strong);
+  }
+  .marca {
+    stroke: var(--muted);
+    opacity: 0.3;
+  }
+  .linea {
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  .linea.real {
+    stroke: var(--text);
+  }
+  .linea.pronostico {
+    stroke: var(--chart-2);
+  }
+  /* Draw-on, armed by the script only while the chart is below the fold. The script measures each
+     line on screen (--largo, in px: non-scaling strokes are dashed in screen space). The dashes
+     exist only during the animation, so the resting chart never depends on them. */
+  .espera .linea {
+    visibility: hidden;
+  }
+  .dibuja .linea {
+    animation: trazo 0.8s ease-out backwards;
+  }
+  .dibuja .linea.pronostico {
+    animation-delay: 0.1s;
+  }
+  @keyframes trazo {
+    from {
+      stroke-dasharray: var(--largo);
+      stroke-dashoffset: var(--largo);
+    }
+    to {
+      stroke-dasharray: var(--largo);
+      stroke-dashoffset: 0;
+    }
+  }
+  /* Scale labels: in the gutter, centered on their grid line. */
+  .rotulo {
+    position: absolute;
+    right: 100%;
+    transform: translateY(-50%);
+    padding-right: 0.5em;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .cursor {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--accent);
+    pointer-events: none;
+  }
+  .meses {
+    position: relative;
+    margin-left: var(--eje);
+    height: 1.6em;
+    margin-top: 0.35rem;
+  }
+  .meses span {
+    position: absolute;
+    top: 0;
+    padding-left: 0.3em;
+    border-left: 1px solid var(--rule-strong);
+    line-height: 1.3;
+  }
+  /* Narrow screens: every other month keeps its tick and drops its name. */
+  @media (max-width: 39.99rem) {
+    .meses span {
+      font-size: 0.72rem;
+      padding-left: 0.2em;
+    }
+    .meses span:nth-child(even) {
+      color: transparent;
+    }
+  }
+  .globo {
+    max-width: none;
+    margin: var(--space-1) 0 0;
+    min-height: 3.2em;
+    color: var(--text);
+  }
+  figcaption {
+    margin-top: 0.25rem;
+  }
+  .notas {
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--rule);
+  }
+  .notas .label {
+    margin: 0 0 var(--space-1);
+  }
+  .notas ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+    padding: 0;
+  }
+  .notas li {
+    font-size: var(--step--1);
+    line-height: 1.55;
+  }
+</style>
+
+<script>
+  import { fechaCorta, numero } from '../lib/format';
+
+  type Dia = [string, number, number, number, number];
+
+  for (const figure of document.querySelectorAll<HTMLElement>('[data-perfil]')) {
+    const dias: Dia[] = JSON.parse(figure.dataset.serie ?? '[]');
+    const lienzo = figure.querySelector<HTMLElement>('[data-lienzo]')!;
+    const cursor = figure.querySelector<HTMLElement>('[data-cursor]')!;
+    const globo = figure.querySelector<HTMLElement>('[data-globo]')!;
+    const ultimo = dias.length - 1;
+    let actual = -1;
+
+    const mostrar = (indice: number) => {
+      actual = Math.max(0, Math.min(ultimo, indice));
+      const [fecha, viajes, pronostico, lluvia, feriado] = dias[actual];
+      cursor.hidden = false;
+      cursor.style.left = `${(actual / ultimo) * 100}%`;
+      const partes = [fechaCorta(fecha), `${numero(viajes)} viajes reales`, `pronóstico ${numero(pronostico)}`, lluvia > 0 ? `lluvia ${numero(lluvia, 1)} mm` : 'sin lluvia'];
+      if (feriado) partes.push('feriado');
+      globo.textContent = partes.join(' · ');
+    };
+
+    const desdePuntero = (event: PointerEvent) => {
+      const rect = lienzo.getBoundingClientRect();
+      mostrar(Math.round(((event.clientX - rect.left) / rect.width) * ultimo));
+    };
+    lienzo.addEventListener('pointermove', desdePuntero);
+    lienzo.addEventListener('pointerdown', desdePuntero);
+    lienzo.addEventListener('keydown', (event) => {
+      const paso = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      if (!paso) return;
+      event.preventDefault();
+      // The first key press starts from the last day when moving left, the first when moving right.
+      mostrar(actual === -1 ? (paso === 1 ? 0 : ultimo) : actual + paso);
+    });
+
+    // Draw the lines the first time the chart scrolls into view, if it starts below the fold.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && lienzo.getBoundingClientRect().top >= window.innerHeight) {
+      // Length of each line as drawn, in px: the plot is a 0-100 box stretched to the container.
+      const techo = Number(figure.dataset.techo);
+      const medir = () => {
+        const { width, height } = lienzo.getBoundingClientRect();
+        for (const path of lienzo.querySelectorAll<SVGPathElement>('[data-columna]')) {
+          const columna = Number(path.dataset.columna) as 1 | 2;
+          let largo = 0;
+          for (let i = 1; i < dias.length; i++) {
+            largo += Math.hypot(width / ultimo, ((dias[i][columna] - dias[i - 1][columna]) / techo) * height);
+          }
+          path.style.setProperty('--largo', String(Math.ceil(largo)));
+        }
+      };
+      lienzo.classList.add('espera');
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          medir();
+          lienzo.classList.replace('espera', 'dibuja');
+          observer.disconnect();
+        },
+        { threshold: 0.35 },
+      );
+      observer.observe(lienzo);
+    }
+  }
+</script>
