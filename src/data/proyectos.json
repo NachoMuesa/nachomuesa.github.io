@@ -53,7 +53,7 @@
     "tipo": "ML",
     "servicio": "Pronóstico de demanda",
     "estado": "publicado",
-    "resultado": "En 2026, un período que el modelo nunca vio, erra 9,6 % por día: 48 % menos que la mejor referencia simple. Según el modelo, un feriado baja el pronóstico 47 %; en los datos de 2026, los feriados tuvieron en promedio 44 % menos viajes que un día no feriado del mismo día de la semana.",
+    "resultado": "En 2026, un período que el modelo nunca vio, erra 802 viajes por día (9,6 % del total): 48 % menos que la mejor referencia simple. Según el modelo, un feriado baja el pronóstico 47 %; en los datos de 2026, los feriados tuvieron en promedio 44 % menos viajes que un día no feriado del mismo día de la semana.",
     "metrica": { "valor": 48, "sufijo": " %", "etiqueta": "menos error que la mejor referencia simple en 2026 (802 contra 1.545 viajes por día)", "detalle": "En 103 de 334 días la referencia tuvo menos error. Con lluvia de 10 mm o más, el error sube a 29 % de los viajes." },
     "stack": ["Python (pandas, scikit-learn)", "Gradient boosting", "Plotly.js", "GitHub Pages"],
     "fuenteDatos": "EcoBici, Buenos Aires Data (CC-BY-2.5-AR): 15.052.227 viajes del 1/1/2022 al 30/11/2026. Clima: Open-Meteo (CC BY 4.0). Feriados: calendario de Argentina.",

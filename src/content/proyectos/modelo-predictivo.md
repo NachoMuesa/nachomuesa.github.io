@@ -31,7 +31,7 @@ Corte en el tiempo: entrenamiento hasta junio de 2025, validación en el segundo
 
 ## 802 viajes de error por día; peor con lluvia fuerte
 
-En 2026 el modelo erra 802 viajes por día (9,6 %), 48 % menos que la mejor referencia. Lo que más pesa es la demanda de las semanas anteriores en el mismo día de la semana, que ya trae el patrón semanal y la temporada; sobre esa base, el clima y los feriados explican cuánto se aparta cada día. Según el modelo, un feriado baja el pronóstico 47 %, 10 mm de lluvia lo bajan 31 % (30 mm, 40 %) y una máxima de 12 °C o de 35 °C, 15 %. En los datos de 2026, los 25 días con 10 mm o más tuvieron 29 % menos viajes que los días secos del mismo día de la semana, y los feriados tuvieron en promedio 44 % menos viajes que un día no feriado del mismo día de la semana. Estas dos comparaciones son descriptivas: no controlan otras variables.
+En 2026 el modelo erra 802 viajes por día (9,6 % del total), 48 % menos que la mejor referencia. Lo que más pesa es la demanda de las semanas anteriores en el mismo día de la semana, que ya trae el patrón semanal y la temporada; sobre esa base, el clima y los feriados explican cuánto se aparta cada día. Según el modelo, un feriado baja el pronóstico 47 %, 10 mm de lluvia lo bajan 31 % (30 mm, 40 %) y una máxima de 12 °C o de 35 °C, 15 %. En los datos de 2026, los 25 días con 10 mm o más tuvieron 29 % menos viajes que los días secos del mismo día de la semana, y los feriados tuvieron en promedio 44 % menos viajes que un día no feriado del mismo día de la semana. Estas dos comparaciones son descriptivas: no controlan otras variables.
 
 Para operar el sistema, el modelo alcanza para planificar el día siguiente; el paso siguiente sería pronosticar por estación para reponer bicis.
 
