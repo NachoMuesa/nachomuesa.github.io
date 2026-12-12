@@ -7,9 +7,9 @@
     "tipo": "BI",
     "servicio": "Dashboards de negocio",
     "estado": "publicado",
-    "resultado": "Alimentos y bebidas explica el 29 % de la inflación acumulada 2016-2026; los precios regulados, 35 % atrasados frente a la núcleo en dic. 2023, recuperaron todo el atraso entre 2024 y 2026.",
+    "resultado": "Alimentos y bebidas explica el 29 % de la inflación acumulada 2016-2026; los precios regulados llegaron a estar 35 % por debajo de su nivel relativo frente a la inflación núcleo de dic. 2016 (en dic. 2023) y lo recuperaron entre 2024 y 2026.",
     "metrica": { "valor": 29, "sufijo": " %", "etiqueta": "de la inflación acumulada 2016-2026 la explica alimentos y bebidas" },
-    "stack": ["Python (pandas, NumPy)", "Plotly.js", "Streamlit", "Deneb (Vega-Lite)", "Power BI (en preparación)"],
+    "stack": ["Python (pandas, NumPy)", "Plotly.js", "Streamlit", "Deneb (Vega-Lite)"],
     "fuenteDatos": "INDEC, Índice de precios al consumidor (base dic. 2016), series por región y división, dic. 2016 a oct. 2026. Reproducción permitida citando la fuente.",
     "demo": "https://nachomuesa.github.io/portfolio-inflacion-indec/",
     "codigo": "https://github.com/NachoMuesa/portfolio-inflacion-indec"
