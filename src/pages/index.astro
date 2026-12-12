@@ -10,6 +10,8 @@ import { url } from '../lib/url';
 const medidos = proyectos.filter((p) => p.metrica);
 const resultados = medidos.slice(0, 3);
 const destacados = proyectos.slice(0, 3);
+// Published demo project of a service, if it has one.
+const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?? null;
 ---
 <Base title="Inicio">
   <section class="hero wrap">
@@ -62,12 +64,19 @@ const destacados = proyectos.slice(0, 3);
         <a href={url('/servicios')}>Ver los servicios</a>
       </div>
       <ul class="servicios">
-        {servicios.map((s) => (
-          <li class="card card--accent">
-            <h3>{s.nombre}</h3>
-            <p>{s.paraQuien}</p>
-          </li>
-        ))}
+        {servicios.map((s) => {
+          const demo = demoDe(s.demo);
+          return (
+            <li class="card card--accent">
+              <h3>{s.nombre}</h3>
+              <p>{s.paraQuien}</p>
+              <p class="links">
+                <a href={url(`/servicios#${s.id}`)} aria-label={`Ver qué incluye: ${s.nombre}`}>Ver qué incluye</a>
+                {demo && <a href={url(`/proyectos/${demo.slug}`)} aria-label={`Ver el proyecto de demostración: ${demo.titulo}`}>Ver el proyecto de demostración</a>}
+              </p>
+            </li>
+          );
+        })}
       </ul>
     </div>
   </section>
@@ -120,12 +129,26 @@ const destacados = proyectos.slice(0, 3);
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     gap: var(--space-3);
   }
+  .servicios .card {
+    padding: var(--space-2) var(--space-3);
+  }
   .servicios h3 {
     font-size: var(--step-1);
+    margin-bottom: 0.5rem;
   }
   .servicios p {
     color: var(--muted);
     font-size: var(--step--1);
     margin: 0;
+  }
+  /* Same link row as the project cards (TarjetaProyecto). */
+  .servicios .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: auto 0 0;
+    padding-top: 0.75rem;
+    font-size: var(--step-0);
+    font-weight: 600;
   }
 </style>
