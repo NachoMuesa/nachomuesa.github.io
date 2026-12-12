@@ -28,7 +28,7 @@ Se compararon seis formas de buscar el artículo (tabla completa en la [página 
 - La versión cuantizada (162 MB) pierde bastante (Recall@3 0,64). Indexar los artículos con el modelo completo y convertir solo la pregunta con el cuantizado recupera parte (0,69) sin ajustar ningún parámetro.
 - Combinar BM25 con embeddings (RRF) empeoró el primer lugar: BM25 mete artículos equivocados arriba.
 
-La respuesta es extractiva, sin LLM: de cada artículo encontrado se resalta la oración más parecida a la pregunta. Como todo lo que se muestra es texto literal de la ley, no hay forma de que invente un contenido.
+La respuesta es extractiva, sin LLM: de cada artículo encontrado se resalta la oración más parecida a la pregunta. Como todo lo que se muestra es texto literal de la ley, no inventa contenido. Eso no garantiza que sea el artículo correcto: lo acierta en el 74 % de las 47 preguntas de prueba entre los 3 que muestra.
 
 ## Resultado y recomendación
 
@@ -37,7 +37,7 @@ Medido dentro de un navegador real, con el mismo motor que la demo:
 - Artículo correcto en 1.er lugar: 53 % (25 de 47).
 - Artículo correcto entre los 3 que muestra: 74 % (35 de 47).
 - Oración correcta cuando el artículo es el correcto: 89 %.
-- Preguntas fuera de alcance rechazadas: 5 de 7, a costa de rechazar 10 que sí tenían respuesta.
+- Preguntas fuera de alcance rechazadas: 5 de 7. El costo: también deja sin respuesta 10 de las 47 preguntas que sí la tenían.
 
 Sirve como buscador con citas, no como asesor: hay que leer el artículo. Para un uso real con clientes, el paso siguiente es un servidor con el modelo completo (Recall@3 0,81) y un LLM que redacte la respuesta solo con los artículos encontrados y con cita obligatoria.
 
@@ -45,7 +45,7 @@ Sirve como buscador con citas, no como asesor: hay que leer el artículo. Para u
 
 - **El navegador no calcula igual que Python.** El modelo cuantizado en WebAssembly da vectores con coseno 0,97 respecto de los de Python sobre la misma pregunta. Por eso la evaluación publicada se corre dentro de un navegador headless con las 54 preguntas, y no se toma la de Python.
 - **La primera versión se colgaba.** Al responder, la página convertía en vectores todas las oraciones de los 3 artículos encontrados, y eso bloqueaba el navegador unos 7 segundos. Ahora las oraciones se indexan una vez, al generar el sitio, con el modelo completo: cada pregunta tarda unos 0,2 segundos y la oración correcta subió del 83 % al 89 %.
-- **Sin LLM, a propósito.** La demo tenía que ser gratis, pública y sin claves de API. La respuesta extractiva cumple las tres cosas y hace imposible la alucinación, a cambio de no redactar.
+- **Sin LLM, a propósito.** La demo tenía que ser gratis, pública y sin claves de API. La respuesta extractiva cumple las tres cosas y evita que el texto mostrado sea inventado, a cambio de no redactar; el riesgo que queda es mostrar un artículo equivocado.
 - **Ejemplos honestos.** Los botones de ejemplo son preguntas que la evaluación respondió bien, más una fuera de alcance que rechaza; los fallos están listados en la página de evaluación, no escondidos.
 
 ## Qué haría distinto
