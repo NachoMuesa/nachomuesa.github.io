@@ -4,13 +4,13 @@
 
 /* Type, scale and spacing tokens of the site. */
 :root {
-  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-display: 'Anybody Variable', 'Arial Narrow', sans-serif;
   --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
   /* Resting axes of the display face: page titles and section headings. */
-  --display-rest: 'opsz' 144, 'wght' 620, 'SOFT' 0;
-  --section-rest: 'opsz' 72, 'wght' 650, 'SOFT' 0;
+  --display-rest: 'wght' 720, 'wdth' 82;
+  --section-rest: 'wght' 800, 'wdth' 68;
 
   --step--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.92rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
@@ -64,7 +64,7 @@ h3 {
   font-weight: 650;
   font-variation-settings: var(--section-rest);
   line-height: 1.1;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
   margin: 0 0 0.5em;
   text-wrap: balance;
 }

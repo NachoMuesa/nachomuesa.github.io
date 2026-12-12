@@ -41,10 +41,10 @@ Para simular la ruta base localmente: `BASE_PATH=/<nombre-del-repo> npm run buil
 ## Diseño
 
 - Dos temas (claro 'Azul tinta' y oscuro 'Azul noche') con un solo color de acento. Los tokens de color están en `public/tokens.css` y los comparten las demos.
-- Tipografías autoalojadas con Fontsource: Fraunces variable (títulos; ejes `opsz`, `wght` y `SOFT`, solo el subconjunto latino, precargado), IBM Plex Sans (texto) e IBM Plex Mono (cifras y etiquetas de técnica y fuente). Los valores de reposo de los títulos están en `--display-rest` y `--section-rest` (`src/styles/global.css`).
+- Tipografías autoalojadas con Fontsource: Anybody variable (títulos; ejes `wdth` y `wght`, precargada), IBM Plex Sans (texto) y JetBrains Mono variable (cifras y etiquetas de técnica y fuente). De las dos variables se carga solo el subconjunto latino. Los valores de reposo de los títulos están en `--display-rest` y `--section-rest` (`src/styles/global.css`).
 - Curvas de nivel en la portada (`TopoField`): marching squares sobre ruido con semilla (`src/lib/noise.ts`, `src/lib/contours.ts`), dibujadas en un canvas en el navegador. Son decorativas y la página lo dice: no representan datos. Solo van en la portada, con una máscara que las apaga bajo el texto. El canvas se pausa fuera de pantalla y con la pestaña oculta, dibuja a 30 fps como máximo y usa los colores `--contour*` de `tokens.css`.
 - Movimiento, sin frameworks (CSS, Web Animations, View Transitions y scripts de Astro):
-  - `TituloCinetico`: el título entra de liviano y blando a su peso final y, con mouse, las letras cercanas al cursor ganan peso. Cada palabra reserva su ancho final, así que las líneas no se mueven.
+  - `TituloCinetico`: el título entra de condensado y liviano a sus valores de reposo y, con mouse, las letras cercanas al cursor se ensanchan y ganan peso. Cada palabra reserva su ancho final, así que las líneas no se mueven.
   - `EnlaceMagnetico`: los botones de la portada se inclinan unos píxeles hacia el cursor (solo con mouse).
   - `NumeroDestacado`: la cifra sube desde una máscara al entrar en pantalla, siempre con su valor final. Nunca se cuenta ni se muestra un valor intermedio.
   - `FiltroProyectos`: las tarjetas se reacomodan con View Transitions al filtrar.

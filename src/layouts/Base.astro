@@ -1,11 +1,11 @@
 ---
 import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/600.css';
-import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
-// Fraunces, Latin subset only, with the axes the titles use (opsz, wght, SOFT). One hashed URL
-// feeds both the preload and the @font-face below.
-import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url';
+// Variable faces, Latin subset only: Anybody (wdth and wght) for titles, JetBrains Mono (wght) for
+// figures and labels. One hashed URL each feeds the @font-face below; Anybody is also preloaded.
+import anybodyLatin from '@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url';
+import jetbrainsLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import { token } from '../lib/tokens';
 // Theme selection script, inlined in <head> so the first paint already has the right theme.
 import temaScript from '../../public/tema.js?raw';
@@ -38,8 +38,11 @@ const nav = [
 ];
 const current = Astro.url.pathname.replace(/\/$/, '');
 
-// Same unicode-range as the Latin face of @fontsource-variable/fraunces.
-const frauncesFace = `@font-face{font-family:'Fraunces Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${frauncesLatin}) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`;
+// Same descriptors and unicode-range as the Latin faces of the two Fontsource packages.
+const latin = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
+const variableFaces =
+  `@font-face{font-family:'Anybody Variable';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:50% 150%;src:url(${anybodyLatin}) format('woff2-variations');unicode-range:${latin}}` +
+  `@font-face{font-family:'JetBrains Mono Variable';font-style:normal;font-display:swap;font-weight:100 800;src:url(${jetbrainsLatin}) format('woff2-variations');unicode-range:${latin}}`;
 ---
 <!doctype html>
 <html lang="es">
@@ -51,8 +54,8 @@ const frauncesFace = `@font-face{font-family:'Fraunces Variable';font-style:norm
     <meta name="theme-color" data-tema="light" media="(prefers-color-scheme: light)" content={token('ink', 'light')} />
     <meta name="theme-color" data-tema="dark" media="(prefers-color-scheme: dark)" content={token('ink', 'dark')} />
     <script is:inline set:html={temaScript} />
-    <link rel="preload" as="font" type="font/woff2" href={frauncesLatin} crossorigin />
-    <style is:inline set:html={frauncesFace} />
+    <link rel="preload" as="font" type="font/woff2" href={anybodyLatin} crossorigin />
+    <style is:inline set:html={variableFaces} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href={url('/sitemap.xml')} />
     <meta property="og:type" content={type} />
@@ -185,6 +188,7 @@ const frauncesFace = `@font-face{font-family:'Fraunces Variable';font-style:norm
   .brand {
     font-family: var(--font-display);
     font-weight: 700;
+    font-variation-settings: var(--section-rest);
     font-size: var(--step-1);
     text-decoration: none;
   }
