@@ -13,17 +13,21 @@ const destacados = proyectos.slice(0, 3);
 ---
 <Base title="Inicio">
   <section class="hero wrap">
-    <p class="label">Ignacio · Data Analyst · Python e IA aplicada</p>
-    <h1>Convierto datos en decisiones y automatizo tareas con IA.</h1>
-    <p class="lede">Dashboards que responden una pregunta concreta, procesos de limpieza documentados y asistentes de IA que muestran cuánto aciertan.</p>
-    <div class="acciones">
-      <a class="btn btn--primary" href={url('/proyectos')}>Ver proyectos</a>
-      <a class="btn" href={url('/contacto')}>Contactarme</a>
+    <div class="hero-texto">
+      <p class="label">Ignacio · Data Analyst · Python e IA aplicada</p>
+      <h1>Convierto datos en decisiones y automatizo tareas con IA.</h1>
+      <p class="lede">Dashboards que responden una pregunta concreta, procesos de limpieza documentados y asistentes de IA que muestran cuánto aciertan.</p>
+      <div class="acciones">
+        <a class="btn btn--primary" href={url('/proyectos')}>Ver proyectos</a>
+        <a class="btn" href={url('/contacto')}>Contactarme</a>
+      </div>
     </div>
-    <HeroSenal />
+    <div class="hero-senal">
+      <HeroSenal />
+    </div>
   </section>
 
-  <section class="section">
+  <section class="band">
     <div class="wrap">
       <h2 class="visually-hidden">Resultados</h2>
       {resultados.length === 0 ? (
@@ -40,11 +44,11 @@ const destacados = proyectos.slice(0, 3);
 
   <section class="section">
     <div class="wrap">
-      <div class="encabezado">
+      <div class="section-head">
         <h2>Proyectos</h2>
         <a href={url('/proyectos')}>Ver todos los proyectos</a>
       </div>
-      <div class="grilla">
+      <div class="grid">
         {destacados.map((p) => <TarjetaProyecto proyecto={p} />)}
       </div>
     </div>
@@ -52,13 +56,13 @@ const destacados = proyectos.slice(0, 3);
 
   <section class="section">
     <div class="wrap">
-      <div class="encabezado">
+      <div class="section-head">
         <h2>Servicios</h2>
         <a href={url('/servicios')}>Ver los servicios</a>
       </div>
       <ul class="servicios">
         {servicios.map((s) => (
-          <li>
+          <li class="card card--accent">
             <h3>{s.nombre}</h3>
             <p>{s.paraQuien}</p>
           </li>
@@ -70,53 +74,57 @@ const destacados = proyectos.slice(0, 3);
 
 <style>
   .hero {
-    padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem);
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+    padding-block: var(--space-5);
+  }
+  @media (min-width: 64rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-5);
+    }
   }
   .hero h1 {
-    max-width: 16ch;
     margin-top: 0.75rem;
+    max-width: 15ch;
   }
   .acciones {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin: 1.75rem 0 2.5rem;
+    margin-top: var(--space-3);
+  }
+  .hero-senal {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: var(--space-2);
+  }
+  .band {
+    background: var(--surface);
+    border-block: 1px solid var(--rule);
+    padding-block: var(--space-4);
   }
   .resultados {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: 1.5rem;
-  }
-  .encabezado {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    margin-bottom: 1.5rem;
-  }
-  .encabezado h2 {
-    margin: 0;
-  }
-  .grilla {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: 1rem;
+    gap: var(--space-3);
   }
   .servicios {
     list-style: none;
-    padding: 0;
     margin: 0;
+    padding: 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: 1.5rem;
+    gap: var(--space-3);
   }
-  .servicios li {
-    border-top: 2px solid var(--accent);
-    padding-top: 1rem;
+  .servicios h3 {
+    font-size: var(--step-1);
   }
   .servicios p {
     color: var(--muted);
     font-size: var(--step--1);
+    margin: 0;
   }
 </style>

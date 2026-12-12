@@ -21,14 +21,15 @@ const { valor, sufijo = '', etiqueta, fuente } = Astro.props;
 <style>
   .numero {
     padding-top: 1rem;
-    border-top: 2px solid var(--rule);
+    border-top: 2px solid var(--accent);
   }
   .cifra {
     font-family: var(--font-display);
-    font-size: var(--step-2);
+    font-size: var(--step-3);
+    line-height: 1;
     font-weight: 700;
     color: var(--accent);
-    margin: 0 0 0.25rem;
+    margin: 0 0 0.6rem;
     font-variant-numeric: tabular-nums;
     min-height: 1.2em;
   }

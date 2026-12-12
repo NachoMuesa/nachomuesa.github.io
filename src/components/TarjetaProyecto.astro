@@ -7,38 +7,64 @@ interface Props {
   proyecto: Proyecto;
 }
 const { proyecto: p } = Astro.props;
+// Preview images exist for published projects with a measured result (same rule as the social image).
+const conImagen = p.estado === 'publicado' && p.metrica !== null;
 ---
-<article class="tarjeta" data-tipo={p.tipo}>
-  <p class="label meta"><span class="tipo">{p.tipo}</span> · {p.estado === 'planificado' ? 'En construcción' : 'Publicado'}</p>
-  <h3><a href={url(`/proyectos/${p.slug}`)}>{p.titulo}</a></h3>
-  <p class="resultado">
-    {p.resultado ?? <span class="pendiente">Resultado pendiente</span>}
-  </p>
-  <p class="pregunta">{p.pregunta}</p>
-  <p class="label">{p.stack.join(' · ')}</p>
-  <p class="links">
-    {p.demo ? <a href={p.demo}>Probar la demo</a> : <span class="pendiente">Demo pendiente</span>}
-    {p.codigo ? <a href={p.codigo}>Ver el código</a> : <span class="pendiente">Código pendiente</span>}
-  </p>
+<article class="tarjeta card" data-tipo={p.tipo}>
+  {conImagen && (
+    <img class="vista" src={url(`/og/${p.slug}.png`)} alt={p.titulo} width="1200" height="630" loading="lazy" decoding="async" />
+  )}
+  <div class="cuerpo">
+    <p class="label meta"><span class="tipo">{p.tipo}</span> · {p.estado === 'planificado' ? 'En construcción' : 'Publicado'}</p>
+    <h3><a class="card-link" href={url(`/proyectos/${p.slug}`)}>{p.titulo}</a></h3>
+    {p.metrica && (
+      <p class="metrica">
+        <span class="cifra">{p.metrica.valor.toLocaleString('es-AR')}{p.metrica.sufijo ?? ''}</span>
+        <span class="etiqueta">{p.metrica.etiqueta}</span>
+      </p>
+    )}
+    <p class="resultado">
+      {p.resultado ?? <span class="pendiente">Resultado pendiente</span>}
+    </p>
+    <p class="pregunta">{p.pregunta}</p>
+    <p class="label">{p.stack.join(' · ')}</p>
+    <p class="links">
+      {p.demo ? <a href={p.demo}>Probar la demo</a> : <span class="pendiente">Demo pendiente</span>}
+      {p.codigo ? <a href={p.codigo}>Ver el código</a> : <span class="pendiente">Código pendiente</span>}
+    </p>
+  </div>
 </article>
 
 <style>
   .tarjeta {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 1.5rem;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
-    transition: border-color 0.15s;
+    padding: 0;
+    overflow: hidden;
   }
   .tarjeta[hidden] {
     display: none;
   }
-  .tarjeta:hover {
-    border-color: var(--muted);
+  .vista {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+    border-bottom: 1px solid var(--rule);
+    transition: transform 0.4s ease;
+  }
+  .tarjeta:hover .vista {
+    transform: scale(1.025);
+  }
+  .tarjeta:has(.vista) {
+    /* The zoom stays inside the frame. */
+    isolation: isolate;
+  }
+  .cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: var(--space-3);
   }
   .tipo {
     color: var(--accent);
@@ -46,14 +72,39 @@ const { proyecto: p } = Astro.props;
   h3 {
     margin: 0.25rem 0 0.5rem;
   }
-  h3 a {
-    text-decoration: none;
+  .metrica {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 0.6rem;
+    margin: 0 0 0.5rem;
+    padding-block: 0.5rem;
+    border-block: 1px solid var(--rule);
+  }
+  .cifra {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .etiqueta {
+    font-size: var(--step--1);
+    color: var(--muted);
+    flex: 1 1 10rem;
+  }
+  .resultado {
+    font-size: var(--step--1);
+    line-height: 1.55;
   }
   .pregunta {
     color: var(--muted);
     font-size: var(--step--1);
   }
   .links {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1rem;

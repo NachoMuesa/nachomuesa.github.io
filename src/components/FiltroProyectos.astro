@@ -18,7 +18,7 @@ const tipos = ['BI', 'IA', 'Automatización', 'ML'].filter((t) => proyectos.some
     ))}
   </div>
   <p class="label estado" aria-live="polite" data-estado></p>
-  <div class="grilla">
+  <div class="grid">
     {proyectos.map((p) => <TarjetaProyecto proyecto={p} />)}
   </div>
 </div>
@@ -36,11 +36,6 @@ const tipos = ['BI', 'IA', 'Automatización', 'ML'].filter((t) => proyectos.some
   .btn[aria-pressed='true'] {
     border-color: var(--accent);
     color: var(--accent);
-  }
-  .grilla {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: 1rem;
   }
 </style>
 
