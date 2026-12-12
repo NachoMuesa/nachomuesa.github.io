@@ -7,7 +7,8 @@ interface Props {
   proyectos: Proyecto[];
 }
 const { proyectos } = Astro.props;
-const tipos = ['BI', 'IA', 'Automatización', 'ML'];
+// Only the types that have a visible project, so no button filters down to nothing.
+const tipos = ['BI', 'IA', 'Automatización', 'ML'].filter((t) => proyectos.some((p) => p.tipo === t));
 ---
 <div class="filtro" data-filtro>
   <div class="botones" role="group" aria-label="Filtrar por tipo" hidden>
