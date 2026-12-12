@@ -1,5 +1,5 @@
 ---
-// Embeds a live demo (Streamlit, Power BI public embed, Looker Studio) with a declared data source.
+// Embeds a live demo (static dashboard, Streamlit, Power BI public embed, Looker Studio) with a declared data source.
 interface Props {
   src: string | null;
   titulo: string;
@@ -30,12 +30,17 @@ const { src, titulo, fuente, tecnica } = Astro.props;
   iframe,
   .vacio {
     width: 100%;
-    aspect-ratio: 16 / 10;
     border: 1px solid var(--rule);
     border-radius: var(--radius);
     background: var(--surface);
   }
+  iframe {
+    display: block;
+    /* The demos are long pages: give them most of the viewport instead of a fixed ratio. */
+    height: min(80vh, 900px);
+  }
   .vacio {
+    aspect-ratio: 16 / 10;
     display: grid;
     place-content: center;
     text-align: center;
