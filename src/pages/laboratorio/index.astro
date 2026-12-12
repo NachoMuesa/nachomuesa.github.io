@@ -6,7 +6,7 @@ import { url } from '../../lib/url';
 const notas = (await getCollection('laboratorio')).toSorted((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
 const fecha = new Intl.DateTimeFormat('es-AR', { dateStyle: 'medium' });
 ---
-<Base title="Laboratorio" description="Notas cortas sobre lo que aprendo: una visualización o técnica por semana.">
+<Base title="Laboratorio" description="Notas cortas sobre lo que aprendo construyendo estos proyectos.">
   <section class="wrap pagina">
     <h1>Laboratorio</h1>
     <p class="lede">Notas cortas: una visualización, una técnica o un error que vale la pena contar.</p>
