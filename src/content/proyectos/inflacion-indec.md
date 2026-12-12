@@ -24,7 +24,7 @@ Métrica de éxito: que la suma de los aportes por rubro reproduzca la inflació
 
 ## Análisis
 
-**Recuperar las ponderaciones.** El IPC base dic. 2016 es un índice de canasta fija: en cada región, el nivel general es la suma ponderada de sus rubros. Con 119 meses y 12 rubros, mínimos cuadrados recupera esas ponderaciones. En las seis regiones el ajuste es exacto (error menor a 0,01 %, salvo Patagonia con 0,08 %). El total nacional lo construye el INDEC agregando regiones, así que ahí las ponderaciones son una aproximación (error máximo 0,2 % sobre el nivel general) y el dashboard lo avisa.
+**Recuperar las ponderaciones.** El IPC base dic. 2016 es un índice de canasta fija: en cada región, el nivel general es la suma ponderada de sus rubros. Con 119 meses y 12 rubros, mínimos cuadrados recupera esas ponderaciones. En las seis regiones el ajuste es casi exacto (error menor a 0,01 %, salvo Patagonia con 0,08 %). El total nacional lo construye el INDEC agregando regiones, así que ahí las ponderaciones son una aproximación (error máximo 0,2 % sobre el nivel general) y el dashboard lo avisa.
 
 **Incidencia.** Con las ponderaciones, el aporte de cada rubro entre dos meses es `ponderación × (índice final − índice inicial) / nivel general inicial`. En las regiones, la suma de los aportes reproduce la inflación oficial con un error máximo de 0,0001 puntos. Por ejemplo, la inflación nacional de 2023 da 211,4 %, igual al dato publicado.
 
@@ -33,7 +33,7 @@ Métrica de éxito: que la suma de los aportes por rubro reproduzca la inflació
 ## Resultado y recomendación
 
 - **Rubros:** alimentos y bebidas es el primer aporte todos los años y explica el 29,0 % de la inflación acumulada (pesa cerca del 27 % de la canasta nacional). Le siguen transporte (11,8 %), vivienda y servicios públicos (11,1 %) y restaurantes y hoteles (10,9 %).
-- **Regulados frente a núcleo:** los regulados estaban un 21 % por encima en abr. 2018, cayeron hasta un 35 % por debajo en dic. 2023 y se dispararon en 2024 (+205,9 % frente a +105,5 % de la núcleo). En oct. 2026 están un 6 % por encima del nivel de 2016. Su parte en la inflación anual pasó de 9,5 % en 2020 a 25,3 % en 2024 y 27,8 % en 2026 (enero a octubre).
+- **Regulados frente a núcleo:** medidos contra su nivel relativo de dic. 2016, los regulados estaban un 21 % por encima en abr. 2018, cayeron hasta un 35 % por debajo en dic. 2023 y se dispararon en 2024 (+205,9 % frente a +105,5 % de la núcleo). En oct. 2026 están un 6 % por encima del nivel de 2016. Su parte en la inflación anual pasó de 9,5 % en 2020 a 25,3 % en 2024 y 27,8 % en 2026 (enero a octubre).
 - **Regiones:** en el acumulado de casi diez años las regiones terminan cerca (entre 12.645 % y 12.782 %), pero en un año puntual se separan: en 2024 Patagonia tuvo 124,7 % y Noreste 103,9 %, casi 21 puntos de diferencia.
 
 **Recomendación (inferencia a partir de los datos, no de una evaluación de casos reales):** quien actualiza precios o contratos con el IPC nacional debería mirar también la región y separar núcleo de regulados. Un atraso grande de los regulados, como el de 2023, anticipa saltos bruscos cuando se corrigen, y en años de ajuste el índice nacional puede quedar lejos de la región propia.
