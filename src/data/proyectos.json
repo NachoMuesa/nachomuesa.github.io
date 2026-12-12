@@ -53,7 +53,7 @@
     "tipo": "ML",
     "servicio": "Modelos predictivos",
     "estado": "publicado",
-    "resultado": "En 2026, un período que el modelo nunca vio, erra 9,6 % por día: 48 % menos que la mejor referencia simple. Un feriado baja la demanda 47 %.",
+    "resultado": "En 2026, un período que el modelo nunca vio, erra 9,6 % por día: 48 % menos que la mejor referencia simple. Según el modelo, un feriado baja el pronóstico 47 %; en los datos de 2026, los feriados tuvieron en promedio 44 % menos viajes que un día no feriado del mismo día de la semana.",
     "metrica": { "valor": 48, "sufijo": " %", "etiqueta": "menos error que la mejor referencia simple al pronosticar la demanda de EcoBici" },
     "stack": ["Python (pandas, scikit-learn)", "Gradient boosting", "Plotly.js", "GitHub Pages"],
     "fuenteDatos": "EcoBici, Buenos Aires Data (CC-BY-2.5-AR): 15.052.227 viajes del 1/1/2022 al 30/11/2026. Clima: Open-Meteo (CC BY 4.0). Feriados: calendario de Argentina.",

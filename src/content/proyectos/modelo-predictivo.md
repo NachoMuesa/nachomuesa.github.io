@@ -1,5 +1,7 @@
 ---
 slug: modelo-predictivo
+# TODO(Ignacio): causa del error del 10/11/2026 (real 5.604, pronóstico 11.371), si la conoces; la sección "Dónde falla" hoy solo dice que el clima y los feriados no lo explican.
+# TODO(Ignacio): hipótesis de por qué la lluvia fuerte le pega tanto al modelo. "Pocos días de lluvia fuerte en el entrenamiento" no se sostiene: hubo 106 de 1.249 días (8,5 %) contra 7,5 % en 2026.
 ---
 
 ## Problema y métrica de éxito
@@ -29,9 +31,18 @@ Corte en el tiempo: entrenamiento hasta junio de 2025, validación en el segundo
 
 ## Resultado y recomendación
 
-En 2026 el modelo erra 802 viajes por día (9,6 %), 48 % menos que la mejor referencia. Lo que más pesa es la demanda de las semanas anteriores en el mismo día de la semana, que ya trae el patrón semanal y la temporada; sobre esa base, los feriados (−47 %), la lluvia (−31 % con 10 mm, −40 % con 30 mm) y la temperatura (−15 % tanto con 12 °C como con 35 °C) explican cuánto se aparta cada día.
+En 2026 el modelo erra 802 viajes por día (9,6 %), 48 % menos que la mejor referencia. Lo que más pesa es la demanda de las semanas anteriores en el mismo día de la semana, que ya trae el patrón semanal y la temporada; sobre esa base, el clima y los feriados explican cuánto se aparta cada día. Según el modelo, un feriado baja el pronóstico 47 %, 10 mm de lluvia lo bajan 31 % (30 mm, 40 %) y una máxima de 12 °C o de 35 °C, 15 %. En los datos de 2026, los 25 días con 10 mm o más tuvieron 29 % menos viajes que los días secos del mismo día de la semana, y los feriados tuvieron en promedio 44 % menos viajes que un día no feriado del mismo día de la semana. Estas dos comparaciones son descriptivas: no controlan otras variables.
 
 Para operar el sistema, el modelo alcanza para planificar el día siguiente; el paso siguiente sería pronosticar por estación para reponer bicis.
+
+## Dónde falla
+
+- En 2026 el modelo erra más cuando llueve fuerte: en los 25 días con 10 mm o más, el error total es 29,0 % de los viajes, contra 8,4 % en el resto de los días. Cinco de los seis mayores errores del año caen en esos días.
+- El promedio esconde diferencias entre días: en 103 de 334 días (31 %) la referencia de las 4 semanas anteriores tuvo menos error que el modelo. Aun así, el modelo tiene menos error promedio que esa referencia en los 11 meses.
+- El error total por mes va de 6,8 % (enero) a 14,3 % (julio).
+- El mayor error sin lluvia ni feriado fue el 10/11/2026 (real 5.604 viajes, pronóstico 11.371). El clima y los feriados, que son los datos del proyecto, no lo explican.
+- Usa el clima observado del día. En uso real se le daría el pronóstico del tiempo, que agrega su propio error.
+- Se pronostican viajes realizados, no la demanda que no se pudo atender por falta de bicis.
 
 ## Desafíos y decisiones
 
