@@ -3,6 +3,14 @@ import Base from '../layouts/Base.astro';
 import { url } from '../lib/url';
 
 const herramientas = ['Python', 'pandas', 'scikit-learn', 'Plotly', 'Streamlit', 'Embeddings y búsqueda semántica (transformers.js)', 'Astro', 'GitHub Actions'];
+
+// TODO(Ignacio): experiencia como Data Analyst, sector y logros con resultados medibles (uno por línea).
+const recorrido: string[] = [];
+// TODO(Ignacio): modalidad de trabajo y zona horaria.
+const modalidad = null as string | null;
+const zonaHoraria = null as string | null;
+// TODO(Ignacio): subir el CV a public/cv.pdf y poner aquí '/cv.pdf'.
+const cv = null as string | null;
 ---
 <Base title="Sobre mí">
   <section class="wrap page-head">
@@ -11,22 +19,33 @@ const herramientas = ['Python', 'pandas', 'scikit-learn', 'Plotly', 'Streamlit',
   </section>
   <section class="wrap page-body pagina">
 
-    <h2>Recorrido</h2>
-    <p><span class="pendiente">Pendiente: experiencia como Data Analyst, sector y logros con resultados medibles.</span></p>
+    {/* Sections without real data stay hidden until the constants above are filled. */}
+    {recorrido.length > 0 && (
+      <Fragment>
+        <h2>Recorrido</h2>
+        {recorrido.map((r) => <p>{r}</p>)}
+      </Fragment>
+    )}
 
     <h2>Herramientas</h2>
     <ul class="chips">
       {herramientas.map((h) => <li class="label">{h}</li>)}
     </ul>
 
-    <h2>Disponibilidad</h2>
-    <dl>
-      <div><dt class="label">Modalidad</dt><dd><span class="pendiente">pendiente</span></dd></div>
-      <div><dt class="label">Zona horaria</dt><dd><span class="pendiente">pendiente</span></dd></div>
-    </dl>
+    {(modalidad || zonaHoraria) && (
+      <Fragment>
+        <h2>Disponibilidad</h2>
+        <dl>
+          {modalidad && <div><dt class="label">Modalidad</dt><dd>{modalidad}</dd></div>}
+          {zonaHoraria && <div><dt class="label">Zona horaria</dt><dd>{zonaHoraria}</dd></div>}
+        </dl>
+      </Fragment>
+    )}
 
-    <p><span class="pendiente">CV en PDF pendiente (public/cv.pdf)</span></p>
-    <a class="btn btn--primary" href={url('/contacto')}>Contactarme</a>
+    <p class="acciones">
+      <a class="btn btn--primary" href={url('/contacto')}>Contactarme</a>
+      {cv && <a class="btn" href={url(cv)}>Descargar el CV en PDF</a>}
+    </p>
   </section>
 </Base>
 
@@ -63,5 +82,11 @@ const herramientas = ['Python', 'pandas', 'scikit-learn', 'Plotly', 'Streamlit',
   }
   dd {
     margin: 0.25rem 0 0;
+  }
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: var(--space-4) 0 0;
   }
 </style>
