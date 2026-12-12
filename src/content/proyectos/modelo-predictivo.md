@@ -25,7 +25,7 @@ La métrica es el error absoluto medio en viajes por día: se lee directo ("le e
 Corte en el tiempo: entrenamiento hasta junio de 2025, validación en el segundo semestre de 2025 y prueba en 2026, medida una sola vez al final.
 
 - Referencias: repetir el mismo día de la semana anterior (error de 1.768 viajes en 2026) y promediar las 4 semanas anteriores (1.545).
-- El gradient boosting sobre la cantidad de viajes perdió en validación contra una regresión lineal (1.670 contra 1.123 viajes de error). La hipótesis: los árboles no extrapolan a niveles de demanda que no vieron, y 2024-2025 tuvo más viajes que los años de entrenamiento. Al pronosticar la relación entre el día y su nivel reciente, el error bajó a 876 y ganó la validación.
+- El gradient boosting sobre la cantidad de viajes perdió en validación contra una regresión lineal (ridge) con las primeras variables (día anterior, mismo día de la semana pasada y promedio de 7 días): 1.670 contra 1.123 viajes de error por día. Al sumar el mismo día de la semana de 2, 3 y 4 semanas atrás, esa regresión bajó a 1.016. La hipótesis: los árboles no extrapolan a niveles de demanda que no vieron, y 2024-2025 tuvo más viajes que los años de entrenamiento. Al pronosticar la relación entre el día y su nivel reciente, el error del gradient boosting bajó a 876 y ganó la validación, también frente a la regresión con su configuración final (1.016).
 
 ## Resultado y recomendación
 
