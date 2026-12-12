@@ -5,14 +5,16 @@ import type { Proyecto } from '../lib/tipos';
 
 interface Props {
   proyecto: Proyecto;
+  /** Show the measured figure block. Pages that already show the figures elsewhere turn it off. */
+  mostrarMetrica?: boolean;
 }
-const { proyecto: p } = Astro.props;
+const { proyecto: p, mostrarMetrica = true } = Astro.props;
 ---
 <article class="tarjeta card" data-tipo={p.tipo}>
   <div class="cuerpo">
     <p class="label meta"><span class="tipo">{p.tipo}</span> · {p.estado === 'planificado' ? 'En construcción' : 'Publicado'}</p>
     <h3><a class="card-link" href={url(`/proyectos/${p.slug}`)}>{p.titulo}</a></h3>
-    {p.metrica && (
+    {mostrarMetrica && p.metrica && (
       <p class="metrica">
         <span class="cifra">{p.metrica.valor.toLocaleString('es-AR')}{p.metrica.sufijo ?? ''}</span>
         <span class="etiqueta">{p.metrica.etiqueta}</span>
@@ -21,8 +23,7 @@ const { proyecto: p } = Astro.props;
     <p class="resultado">
       {p.resultado ?? <span class="pendiente">Resultado pendiente</span>}
     </p>
-    <p class="pregunta">{p.pregunta}</p>
-    <p class="label">{p.stack.join(' · ')}</p>
+    <p class="secundaria">{p.pregunta} <span class="label stack">· {p.stack.join(' · ')}</span></p>
     <p class="links">
       {p.demo ? <a href={p.demo}>Probar la demo</a> : <span class="pendiente">Demo pendiente</span>}
       {p.codigo ? <a href={p.codigo}>Ver el código</a> : <span class="pendiente">Código pendiente</span>}
@@ -75,10 +76,11 @@ const { proyecto: p } = Astro.props;
     flex: 1 1 10rem;
   }
   .resultado {
-    font-size: var(--step--1);
-    line-height: 1.55;
+    font-size: var(--step-0);
+    line-height: 1.5;
   }
-  .pregunta {
+  /* Question and stack share one secondary block instead of two small paragraphs. */
+  .secundaria {
     color: var(--muted);
     font-size: var(--step--1);
   }

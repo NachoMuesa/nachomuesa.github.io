@@ -49,7 +49,8 @@ const destacados = proyectos.slice(0, 3);
         <a href={url('/proyectos')}>Ver todos los proyectos</a>
       </div>
       <div class="grid">
-        {destacados.map((p) => <TarjetaProyecto proyecto={p} />)}
+        {/* The band above already shows the figures, so the cards skip them here. */}
+        {destacados.map((p) => <TarjetaProyecto proyecto={p} mostrarMetrica={false} />)}
       </div>
     </div>
   </section>
