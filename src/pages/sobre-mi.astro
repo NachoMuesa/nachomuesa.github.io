@@ -2,12 +2,15 @@
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/url';
 
+// Only tools used in a published project.
 const herramientas = ['Python', 'pandas', 'scikit-learn', 'Plotly', 'Streamlit', 'Embeddings y búsqueda semántica (transformers.js)', 'Astro', 'GitHub Actions'];
 
 // TODO(Ignacio): nombre y apellido, sector o empresa (o "independiente") y ciudad, para la primera frase:
 // "Soy <nombre y apellido>, Data Analyst en <sector, empresa o independiente>, en <ciudad>."
 // TODO(Ignacio): "Qué hago hoy": 2 o 3 líneas con tareas y un resultado real de tu trabajo, solo si lo puedes contar (una por línea).
 const queHagoHoy: string[] = [];
+// TODO(Ignacio): herramientas que estás aprendiendo y quieres mencionar (por ejemplo Power BI o SQL, solo si lo confirmas); se muestran en una lista aparte.
+const aprendiendo: string[] = [];
 // TODO(Ignacio): experiencia como Data Analyst, sector y logros con resultados medibles (uno por línea).
 const recorrido: string[] = [];
 // TODO(Ignacio): modalidad de trabajo y zona horaria.
@@ -45,6 +48,15 @@ const cv = null as string | null;
     <ul class="chips">
       {herramientas.map((h) => <li class="label">{h}</li>)}
     </ul>
+
+    {aprendiendo.length > 0 && (
+      <Fragment>
+        <h2>Aprendiendo</h2>
+        <ul class="chips">
+          {aprendiendo.map((h) => <li class="label">{h}</li>)}
+        </ul>
+      </Fragment>
+    )}
 
     {(modalidad || zonaHoraria) && (
       <Fragment>

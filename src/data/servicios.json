@@ -3,16 +3,25 @@
     "id": "dashboards",
     "nombre": "Dashboard de negocio",
     "paraQuien": "Pymes, equipos comerciales y e-commerce que hoy arman reportes a mano en Excel.",
-    "incluye": ["Conexión a una o más fuentes de datos", "Indicadores definidos con el equipo", "Dashboard interactivo en Power BI, Looker Studio o Streamlit", "Sesión de entrega y guía de uso"],
+    "incluye": ["Conexión a una o más fuentes de datos", "Indicadores definidos con el equipo", "Dashboard interactivo en Streamlit o web con Plotly", "Sesión de entrega y guía de uso"],
     "plazo": null,
     "desde": null,
     "demo": "inflacion-indec"
   },
   {
+    "id": "pronostico-demanda",
+    "nombre": "Pronóstico de demanda",
+    "paraQuien": "Negocios que necesitan anticipar cuánta demanda tendrán al día siguiente para repartir stock o personal.",
+    "incluye": ["Pronóstico diario comparado contra una referencia simple", "Error medido en un período que el modelo no vio", "Informe de dónde falla el modelo"],
+    "plazo": null,
+    "desde": null,
+    "demo": "modelo-predictivo"
+  },
+  {
     "id": "limpieza-automatizacion",
     "nombre": "Limpieza y automatización de datos",
     "paraQuien": "Negocios con planillas desordenadas, exportaciones de varios sistemas o reportes semanales repetidos.",
-    "incluye": ["Unificación de fuentes y reglas de limpieza documentadas", "Pipeline en Python y SQL", "Reporte que se genera solo"],
+    "incluye": ["Unificación de fuentes", "Reglas de limpieza documentadas en Python"],
     "plazo": null,
     "desde": null,
     "demo": null

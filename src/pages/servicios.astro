@@ -4,11 +4,11 @@ import { proyectos, servicios } from '../lib/datos';
 import { url } from '../lib/url';
 
 // TODO(Ignacio): definir plazo y precio "desde" de cada servicio en src/data/servicios.json; mientras sean null, esas filas no se muestran.
-// TODO(Ignacio): "Dashboard de negocio" ofrece Power BI en servicios.json, pero ningún proyecto publicado lo usa: decide si lo ofreces.
-// TODO(Ignacio): "Limpieza y automatización" y "Auditoría" no tienen proyecto de demostración (demo: null en servicios.json).
+// TODO(Ignacio): Power BI salió de "Dashboard de negocio" porque ningún proyecto publicado lo usa. Si confirmas experiencia, puede volver como "aprendiendo" en Sobre mí, no como herramienta de un proyecto.
+// TODO(Ignacio): "Limpieza y automatización" y "Auditoría" no tienen proyecto de demostración (demo: null en servicios.json): decide si se quedan, se renombran o salen.
 const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?? null;
 ---
-<Base title="Servicios" description="Dashboards, limpieza y automatización de datos, auditoría de métricas y asistentes de IA.">
+<Base title="Servicios" description="Dashboards, pronóstico de demanda, limpieza y automatización de datos, auditoría de métricas y asistentes de IA.">
   <section class="wrap page-head">
     <h1>Servicios</h1>
     <p class="lede">Pocos servicios, bien definidos. Algunos tienen un proyecto de demostración publicado para ver el resultado antes de empezar.</p>
