@@ -79,19 +79,17 @@ const current = Astro.url.pathname.replace(/\/$/, '');
                 </li>
               );
             })}
-            <li>
-              <button type="button" class="tema" data-tema-toggle aria-label="Cambiar entre modo claro y modo oscuro">
-                <svg class="icono-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                  <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-                </svg>
-                <svg class="icono-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                  <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
-                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                </svg>
-              </button>
-            </li>
           </ul>
         </nav>
+        <button type="button" class="tema" data-tema-toggle aria-label="Cambiar entre modo claro y modo oscuro">
+          <svg class="icono-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+          <svg class="icono-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
       </div>
     </header>
     <main id="contenido">
@@ -159,6 +157,10 @@ const current = Astro.url.pathname.replace(/\/$/, '');
   .brand span {
     color: var(--accent);
   }
+  /* Wide: brand on the left, then the links and the theme button together on the right. */
+  nav {
+    margin-left: auto;
+  }
   nav ul {
     list-style: none;
     display: flex;
@@ -193,6 +195,8 @@ const current = Astro.url.pathname.replace(/\/$/, '');
     color: var(--muted);
     cursor: pointer;
     transition: border-color 0.15s, color 0.15s, background 0.15s;
+    /* With the bar gap this keeps the same distance as between two links. */
+    margin-left: 0.25rem;
   }
   .tema:hover {
     border-color: var(--text);
@@ -206,6 +210,45 @@ const current = Astro.url.pathname.replace(/\/$/, '');
   }
   :global(:root[data-theme='dark']) .icono-sol {
     display: block;
+  }
+  /* Narrow: brand and theme button share the first row, the links take one row below. */
+  @media (max-width: 39.99rem) {
+    .site-header .bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        'brand tema'
+        'nav nav';
+      gap: 0.25rem 1rem;
+      padding-block: 0.75rem 0.25rem;
+    }
+    .brand {
+      grid-area: brand;
+      justify-self: start;
+    }
+    .tema {
+      grid-area: tema;
+      margin-left: 0;
+    }
+    nav {
+      grid-area: nav;
+      margin-left: 0;
+    }
+    /* The vertical padding gives each link a taller touch target; rows need no extra gap. */
+    nav ul {
+      row-gap: 0;
+    }
+    nav a {
+      display: block;
+      padding-block: 0.5rem;
+    }
+  }
+  /* Phones: a tighter gap fits the five links on one line from about 387px up; narrower
+     screens wrap to a second line, so no link is ever hidden or scrolled out of view. */
+  @media (max-width: 27.49rem) {
+    nav ul {
+      column-gap: 0.5rem;
+    }
   }
   .site-footer {
     border-top: 1px solid var(--rule);
