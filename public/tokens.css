@@ -1,0 +1,30 @@
+/* Color tokens: the single source of the palette. Night field notebook: graphite-teal ground;
+   amber is reserved for measured figures and the primary action.
+   Published as-is at /tokens.css. Consumers: src/styles/global.css (@import), src/lib/tokens.ts
+   (theme-color and favicon), scripts/og/plantilla.html and the demo pages of the project repos,
+   which link the absolute URL. Keep only color custom properties here. */
+:root {
+  --ink: #0f1416;
+  --surface: #172024;
+  /* Card hover and active filter. */
+  --surface-2: #1d282d;
+  /* Decorative separators only (below 3:1). */
+  --rule: #2a363b;
+  /* Borders of buttons, filters and fields: 3.53:1 on ink, 3.15:1 on surface. */
+  --rule-strong: #5d6f76;
+  --text: #e9e4d8;
+  --muted: #93a1a6;
+  --accent: #f0b43c;
+  --accent-hover: #f7ca6a;
+  --accent-ink: #1a1305;
+  /* Measured figures. Alias so it can diverge from the action color later. */
+  --metric: var(--accent);
+  --good: #3fb68b;
+  --bad: #eb6263;
+
+  /* Chart series, used by the demo pages (Plotly). The neutral is the midpoint of diverging scales. */
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: #00a888;
+  --chart-neutral: #383838;
+}

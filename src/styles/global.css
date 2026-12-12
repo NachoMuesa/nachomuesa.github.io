@@ -1,23 +1,8 @@
-/* Tokens: night field notebook. Graphite-teal ground; amber is reserved for measured figures and the primary action. */
-:root {
-  --ink: #0f1416;
-  --surface: #172024;
-  /* Card hover and active filter. */
-  --surface-2: #1d282d;
-  /* Decorative separators only (below 3:1). */
-  --rule: #2a363b;
-  /* Borders of buttons, filters and fields: 3.53:1 on ink, 3.15:1 on surface. */
-  --rule-strong: #5d6f76;
-  --text: #e9e4d8;
-  --muted: #93a1a6;
-  --accent: #f0b43c;
-  --accent-hover: #f7ca6a;
-  --accent-ink: #1a1305;
-  /* Measured figures. Alias so it can diverge from the action color later. */
-  --metric: var(--accent);
-  --good: #3fb68b;
-  --bad: #eb6263;
+/* Color tokens live in public/tokens.css, the single source shared with the demo pages. */
+@import '../../public/tokens.css';
 
+/* Type, scale and spacing tokens of the site. */
+:root {
   --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', sans-serif;
   --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
