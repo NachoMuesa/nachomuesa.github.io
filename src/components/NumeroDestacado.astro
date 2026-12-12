@@ -1,5 +1,6 @@
 ---
-// Highlighted result. Animates only when a real, measured value exists; otherwise shows a visible placeholder.
+// Highlighted result. Renders the real, measured value statically (no count-up, so no intermediate
+// figure is ever shown); without a value it shows a visible placeholder.
 interface Props {
   valor: number | null;
   sufijo?: string;
@@ -12,7 +13,7 @@ const { valor, sufijo = '', etiqueta, fuente } = Astro.props;
   {valor === null ? (
     <p class="cifra"><span class="pendiente">Resultado pendiente</span></p>
   ) : (
-    <p class="cifra" data-contar={valor} data-sufijo={sufijo}>{valor.toLocaleString('es-AR')}{sufijo}</p>
+    <p class="cifra">{valor.toLocaleString('es-AR')}{sufijo}</p>
   )}
   <p class="etiqueta">{etiqueta}</p>
   {fuente && <p class="label">Fuente: {fuente}</p>}
@@ -21,14 +22,14 @@ const { valor, sufijo = '', etiqueta, fuente } = Astro.props;
 <style>
   .numero {
     padding-top: 1rem;
-    border-top: 2px solid var(--accent);
+    border-top: 2px solid var(--metric);
   }
   .cifra {
     font-family: var(--font-display);
     font-size: var(--step-3);
     line-height: 1;
     font-weight: 700;
-    color: var(--accent);
+    color: var(--metric);
     margin: 0 0 0.6rem;
     font-variant-numeric: tabular-nums;
     min-height: 1.2em;
@@ -37,28 +38,3 @@ const { valor, sufijo = '', etiqueta, fuente } = Astro.props;
     margin: 0 0 0.25rem;
   }
 </style>
-
-<script>
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const els = document.querySelectorAll<HTMLElement>('[data-contar]');
-  if (!reduce && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        io.unobserve(entry.target);
-        const el = entry.target as HTMLElement;
-        const final = Number(el.dataset.contar);
-        const suffix = el.dataset.sufijo ?? '';
-        const start = performance.now();
-        const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / 900);
-          const eased = 1 - Math.pow(1 - t, 3);
-          el.textContent = `${Math.round(final * eased).toLocaleString('es-AR')}${suffix}`;
-          if (t < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }
-    });
-    els.forEach((el) => io.observe(el));
-  }
-</script>
