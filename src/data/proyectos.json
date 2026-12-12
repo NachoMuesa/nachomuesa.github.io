@@ -7,7 +7,7 @@
     "tipo": "BI",
     "servicio": "Dashboards de negocio",
     "estado": "publicado",
-    "resultado": "Alimentos y bebidas explica el 29 % de la inflación 2016-2026; los precios regulados llegaron a 35 % de atraso frente a la núcleo y lo recuperaron entre 2024 y 2026.",
+    "resultado": "Alimentos y bebidas explica el 29 % de la inflación 2016-2026; los precios regulados llegaron a 35 % de atraso frente a la núcleo (medido contra dic. 2016) y lo recuperaron entre 2024 y 2026.",
     "metrica": { "valor": 29, "sufijo": " %", "etiqueta": "de la inflación acumulada 2016-2026 la explica alimentos y bebidas" },
     "stack": ["Python (pandas, NumPy)", "Plotly.js", "Streamlit", "Deneb (Vega-Lite)"],
     "fuenteDatos": "INDEC, Índice de precios al consumidor (base dic. 2016), series por región y división, dic. 2016 a oct. 2026. Reproducción permitida citando la fuente.",
