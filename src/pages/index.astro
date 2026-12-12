@@ -6,6 +6,8 @@ import TarjetaProyecto from '../components/TarjetaProyecto.astro';
 import { proyectos, servicios } from '../lib/datos';
 import { url } from '../lib/url';
 
+// TODO(Ignacio): apellido y ciudad para la etiqueta de la portada ("Ignacio <apellido> · Data Analyst · <ciudad>").
+
 // Up to three measured results, taken from published projects only. Empty slots stay visibly pending.
 const medidos = proyectos.filter((p) => p.metrica);
 const resultados = medidos.slice(0, 3);
@@ -16,9 +18,9 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
 <Base title="Inicio">
   <section class="hero wrap">
     <div class="hero-texto">
-      <p class="label">Ignacio · Data Analyst · Python e IA aplicada</p>
-      <h1>Convierto datos en decisiones y automatizo tareas con IA.</h1>
-      <p class="lede">Dashboards que responden una pregunta concreta, procesos de limpieza documentados y asistentes de IA que muestran cuánto aciertan.</p>
+      <p class="label">Ignacio · Data Analyst</p>
+      <h1>Analizo datos públicos argentinos y construyo modelos y buscadores que muestran cuánto aciertan.</h1>
+      <p class="lede">Tres proyectos con datos del INDEC, InfoLEG y EcoBici: la pregunta, el método, la métrica y dónde falla cada uno.</p>
       <div class="acciones">
         <a class="btn btn--primary" href={url('/proyectos')}>Ver proyectos</a>
         <a class="btn" href={url('/contacto')}>Contactarme</a>
@@ -97,7 +99,10 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
   }
   .hero h1 {
     margin-top: 0.75rem;
-    max-width: 15ch;
+    /* The headline is a full sentence: one step smaller than the page title so it stays within five lines. */
+    font-size: clamp(2rem, 1.5rem + 2vw, 3.2rem);
+    max-width: 21ch;
+    text-wrap: balance;
   }
   .acciones {
     display: flex;

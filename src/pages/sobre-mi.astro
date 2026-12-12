@@ -4,6 +4,10 @@ import { url } from '../lib/url';
 
 const herramientas = ['Python', 'pandas', 'scikit-learn', 'Plotly', 'Streamlit', 'Embeddings y búsqueda semántica (transformers.js)', 'Astro', 'GitHub Actions'];
 
+// TODO(Ignacio): nombre y apellido, sector o empresa (o "independiente") y ciudad, para la primera frase:
+// "Soy <nombre y apellido>, Data Analyst en <sector, empresa o independiente>, en <ciudad>."
+// TODO(Ignacio): "Qué hago hoy": 2 o 3 líneas con tareas y un resultado real de tu trabajo, solo si lo puedes contar (una por línea).
+const queHagoHoy: string[] = [];
 // TODO(Ignacio): experiencia como Data Analyst, sector y logros con resultados medibles (uno por línea).
 const recorrido: string[] = [];
 // TODO(Ignacio): modalidad de trabajo y zona horaria.
@@ -15,11 +19,21 @@ const cv = null as string | null;
 <Base title="Sobre mí">
   <section class="wrap page-head">
     <h1>Sobre mí</h1>
-    <p class="lede">Data Analyst. Trabajo con Python y aplico IA donde ahorra tiempo o mejora una decisión.</p>
+    <p class="lede">Soy Ignacio, Data Analyst. Trabajo con Python y estoy sumando IA aplicada a mi trabajo con datos.</p>
   </section>
   <section class="wrap page-body pagina">
 
     {/* Sections without real data stay hidden until the constants above are filled. */}
+    {queHagoHoy.length > 0 && (
+      <Fragment>
+        <h2>Qué hago hoy</h2>
+        {queHagoHoy.map((q) => <p>{q}</p>)}
+      </Fragment>
+    )}
+
+    <h2>Por qué estos proyectos</h2>
+    <p>Armé tres proyectos con datos públicos argentinos para mostrar cómo trabajo: con la pregunta primero, la fuente declarada, una métrica medida y los fallos a la vista. En el asistente de ley laboral, por ejemplo, encontré artículos derogados que habrían hecho responder con una ley que ya no rige; lo cuento en la nota <a href={url('/laboratorio/ley-derogada')}>Cómo casi publico un asistente que responde con una ley derogada</a>.</p>
+
     {recorrido.length > 0 && (
       <Fragment>
         <h2>Recorrido</h2>
