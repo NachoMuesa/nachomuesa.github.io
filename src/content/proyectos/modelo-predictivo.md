@@ -44,7 +44,7 @@ Para operar el sistema, el modelo alcanza para planificar el día siguiente; el 
 - Usa el clima observado del día. En uso real se le daría el pronóstico del tiempo, que agrega su propio error.
 - Se pronostican viajes realizados, no la demanda que no se pudo atender por falta de bicis.
 
-## No mezclar pasado y futuro
+## 2026 se usó una sola vez; la demo no necesita servidor
 
 - **No mezclar pasado y futuro.** Todas las variables miran solo días anteriores (hay un test que lo verifica) y 2026 se usó una sola vez.
 - **Escenarios que sí pueden ocurrir.** Se descartó mostrar "qué pasa si fuera sábado": cambiaría el día pero dejaría la demanda previa de otro día de la semana, un caso que no puede pasar.
