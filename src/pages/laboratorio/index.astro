@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const notas = (await getCollection('laboratorio')).toSorted((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+const fecha = new Intl.DateTimeFormat('es-AR', { dateStyle: 'medium' });
+---
+<Base title="Laboratorio" description="Notas cortas sobre lo que aprendo: una visualización o técnica por semana.">
+  <section class="wrap pagina">
+    <h1>Laboratorio</h1>
+    <p class="lede">Notas cortas: una visualización, una técnica o un error que vale la pena contar.</p>
+    {notas.length === 0 ? (
+      <p><span class="pendiente">Todavía no hay notas publicadas</span></p>
+    ) : (
+      <ul class="notas">
+        {notas.map((n) => (
+          <li>
+            <p class="label">{fecha.format(n.data.fecha)}{n.data.tecnica && ` · ${n.data.tecnica}`}</p>
+            <h2><a href={url(`/laboratorio/${n.id}`)}>{n.data.titulo}</a></h2>
+            <p>{n.data.resumen}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Base>
+
+<style>
+  .pagina {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+  }
+  .notas {
+    list-style: none;
+    padding: 0;
+  }
+  .notas li {
+    border-top: 1px solid var(--rule);
+    padding-block: 1.25rem;
+  }
+  .notas h2 {
+    font-size: var(--step-1);
+  }
+  .notas a {
+    text-decoration: none;
+  }
+</style>

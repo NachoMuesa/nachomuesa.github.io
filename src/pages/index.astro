@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroSenal from '../components/HeroSenal.astro';
+import NumeroDestacado from '../components/NumeroDestacado.astro';
+import TarjetaProyecto from '../components/TarjetaProyecto.astro';
+import { proyectos, servicios } from '../lib/datos';
+import { url } from '../lib/url';
+
+// Up to three measured results, taken from published projects only. Empty slots stay visibly pending.
+const medidos = proyectos.filter((p) => p.metrica);
+const resultados = medidos.slice(0, 3);
+const destacados = proyectos.slice(0, 3);
+---
+<Base title="Inicio">
+  <section class="hero wrap">
+    <p class="label">Ignacio · Data Analyst · Python, SQL, Power BI e IA aplicada</p>
+    <h1>Convierto datos en decisiones y automatizo tareas con IA.</h1>
+    <p class="lede">Dashboards que responden una pregunta concreta, datos limpios que se actualizan solos y asistentes de IA que muestran cuánto aciertan.</p>
+    <div class="acciones">
+      <a class="btn btn--primary" href={url('/proyectos')}>Ver proyectos</a>
+      <a class="btn" href={url('/contacto')}>Contactarme</a>
+    </div>
+    <HeroSenal />
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="visually-hidden">Resultados</h2>
+      {resultados.length === 0 ? (
+        <p class="label"><span class="pendiente">Resultados pendientes</span> Las cifras medidas aparecen aquí cuando se publique el primer proyecto.</p>
+      ) : (
+        <div class="resultados">
+          {resultados.map((p) => (
+            <NumeroDestacado valor={p.metrica!.valor} sufijo={p.metrica!.sufijo} etiqueta={p.metrica!.etiqueta} fuente={p.titulo} />
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="encabezado">
+        <h2>Proyectos</h2>
+        <a href={url('/proyectos')}>Ver todos los proyectos</a>
+      </div>
+      <div class="grilla">
+        {destacados.map((p) => <TarjetaProyecto proyecto={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="encabezado">
+        <h2>Servicios</h2>
+        <a href={url('/servicios')}>Ver los servicios</a>
+      </div>
+      <ul class="servicios">
+        {servicios.map((s) => (
+          <li>
+            <h3>{s.nombre}</h3>
+            <p>{s.paraQuien}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem);
+  }
+  .hero h1 {
+    max-width: 16ch;
+    margin-top: 0.75rem;
+  }
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.75rem 0 2.5rem;
+  }
+  .resultados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.5rem;
+  }
+  .encabezado {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .encabezado h2 {
+    margin: 0;
+  }
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+  }
+  .servicios {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.5rem;
+  }
+  .servicios li {
+    border-top: 2px solid var(--accent);
+    padding-top: 1rem;
+  }
+  .servicios p {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+</style>

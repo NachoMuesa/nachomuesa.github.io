@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+
+const herramientas = ['Python', 'SQL', 'Power BI', 'Deneb', 'Streamlit', 'APIs de LLM', 'n8n'];
+---
+<Base title="Sobre mí">
+  <section class="wrap pagina">
+    <h1>Sobre mí</h1>
+    <p class="lede">Data Analyst. Trabajo con Python, SQL y Power BI, y aplico IA donde ahorra tiempo o mejora una decisión.</p>
+
+    <h2>Recorrido</h2>
+    <p><span class="pendiente">Pendiente: experiencia como Data Analyst, sector y logros con resultados medibles.</span></p>
+
+    <h2>Herramientas</h2>
+    <ul class="chips">
+      {herramientas.map((h) => <li class="label">{h}</li>)}
+    </ul>
+
+    <h2>Disponibilidad</h2>
+    <dl>
+      <div><dt class="label">Modalidad</dt><dd><span class="pendiente">pendiente</span></dd></div>
+      <div><dt class="label">Zona horaria</dt><dd><span class="pendiente">pendiente</span></dd></div>
+    </dl>
+
+    <p><span class="pendiente">CV en PDF pendiente (public/cv.pdf)</span></p>
+    <a class="btn btn--primary" href={url('/contacto')}>Contactarme</a>
+  </section>
+</Base>
+
+<style>
+  .pagina {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    max-width: 52rem;
+  }
+  h2 {
+    font-size: var(--step-1);
+    margin-top: 2rem;
+  }
+  .chips {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chips li {
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.25em 0.8em;
+    color: var(--text);
+  }
+  dl {
+    display: flex;
+    gap: 2rem;
+  }
+  dd {
+    margin: 0.25rem 0 0;
+  }
+</style>

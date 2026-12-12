@@ -1,0 +1,47 @@
+---
+// Embeds a live demo (Streamlit, Power BI public embed, Looker Studio) with a declared data source.
+interface Props {
+  src: string | null;
+  titulo: string;
+  fuente: string | null;
+  tecnica?: string;
+}
+const { src, titulo, fuente, tecnica } = Astro.props;
+---
+<figure class="demo">
+  {src ? (
+    <iframe src={src} title={titulo} loading="lazy" allowfullscreen></iframe>
+  ) : (
+    <div class="vacio">
+      <p><span class="pendiente">Demo pendiente</span></p>
+      <p class="label">La demo se publica cuando el proyecto esté terminado.</p>
+    </div>
+  )}
+  <figcaption class="label">
+    {tecnica && <span>Técnica: {tecnica} · </span>}
+    Fuente de datos: {fuente ?? 'pendiente'}
+  </figcaption>
+</figure>
+
+<style>
+  .demo {
+    margin: 0;
+  }
+  iframe,
+  .vacio {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .vacio {
+    display: grid;
+    place-content: center;
+    text-align: center;
+    padding: 1rem;
+  }
+  figcaption {
+    margin-top: 0.5rem;
+  }
+</style>

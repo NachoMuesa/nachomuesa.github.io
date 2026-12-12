@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DemoEmbed from '../../components/DemoEmbed.astro';
+import { proyectos } from '../../lib/datos';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const casos = await getCollection('proyectos');
+  return proyectos.map((proyecto) => ({
+    params: { slug: proyecto.slug },
+    props: { proyecto, caso: casos.find((c) => c.data.slug === proyecto.slug) ?? null },
+  }));
+}
+
+const { proyecto: p, caso } = Astro.props;
+const contenido = caso ? await render(caso) : null;
+const Content = contenido?.Content;
+---
+<Base title={p.titulo} description={p.pregunta}>
+  <article class="wrap caso">
+    <p class="label"><a href={url('/proyectos')}>Proyectos</a> / {p.tipo}</p>
+    <h1>{p.titulo}</h1>
+    <p class="resultado">
+      <strong>Resultado en una frase:</strong> {p.resultado ?? <span class="pendiente">pendiente</span>}
+    </p>
+    <dl class="ficha">
+      <div><dt class="label">Pregunta</dt><dd>{p.pregunta}</dd></div>
+      <div><dt class="label">Servicio que demuestra</dt><dd>{p.servicio}</dd></div>
+      <div><dt class="label">Stack</dt><dd>{p.stack.join(' · ')}</dd></div>
+      <div><dt class="label">Datos</dt><dd>{p.fuenteDatos ?? <span class="pendiente">pendiente</span>}</dd></div>
+    </dl>
+
+    <DemoEmbed src={p.demo} titulo={`Demo: ${p.titulo}`} fuente={p.fuenteDatos} />
+
+    <div class="prose">
+      {Content ? <Content /> : <p><span class="pendiente">Caso de estudio pendiente</span></p>}
+    </div>
+
+    <p class="links">
+      {p.demo ? <a class="btn btn--primary" href={p.demo}>Probar la demo</a> : <span class="pendiente">Demo pendiente</span>}
+      {p.codigo ? <a class="btn" href={p.codigo}>Ver el código</a> : <span class="pendiente">Código pendiente</span>}
+    </p>
+  </article>
+</Base>
+
+<style>
+  .caso {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    max-width: 52rem;
+  }
+  .caso h1 {
+    font-size: var(--step-2);
+    margin-top: 0.5rem;
+  }
+  .resultado {
+    font-size: var(--step-1);
+  }
+  .ficha {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem 2rem;
+    margin: 2rem 0;
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--rule);
+  }
+  dd {
+    margin: 0.25rem 0 0;
+  }
+  .links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+  }
+</style>

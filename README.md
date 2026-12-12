@@ -1,0 +1,44 @@
+# portfolio-site
+
+Sitio personal de análisis de datos e IA aplicada. Astro (estático) publicado en GitHub Pages.
+
+## Correr localmente
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # genera dist/
+npm run check    # chequeo de tipos
+```
+
+## Dónde se edita el contenido
+
+| Qué | Archivo |
+|---|---|
+| Tarjetas de proyectos (título, tipo, resultado, métrica, links) | `src/data/proyectos.json` |
+| Caso de estudio de cada proyecto | `src/content/proyectos/<slug>.md` |
+| Paquetes de servicios | `src/data/servicios.json` |
+| Notas del laboratorio | `src/content/laboratorio/<nota>.md` (frontmatter: `titulo`, `fecha`, `resumen`, `tecnica?`, `fuente?`) |
+| CV | `public/cv.pdf` |
+
+Reglas de contenido:
+
+- Nunca cargar resultados, clientes, testimonios ni cifras inventadas. Lo que falta se muestra como **pendiente**.
+- `metrica` en `proyectos.json` alimenta los números de la portada: solo valores medidos, por ejemplo
+  `{ "valor": 87, "sufijo": "%", "etiqueta": "de preguntas de prueba respondidas con la fuente correcta" }`.
+- Cada proyecto declara su fuente de datos (`fuenteDatos`) y si es pública, sintética o simulada.
+
+## Publicar en GitHub Pages
+
+1. Crear el repositorio en GitHub y subir la rama `main`.
+2. En *Settings → Pages*, elegir **GitHub Actions** como fuente.
+3. Cada push a `main` ejecuta `.github/workflows/deploy.yml`.
+
+El workflow calcula la ruta base: un repo `<usuario>.github.io` se sirve en la raíz; cualquier otro en `/<nombre-del-repo>/`.
+Para simular la ruta base localmente: `BASE_PATH=/portfolio-site npm run build && npm run preview`.
+
+## Diseño
+
+- Modo oscuro con un solo color de acento (`--accent`, ámbar). Tokens en `src/styles/global.css`.
+- Tipografías autoalojadas con Fontsource: Bricolage Grotesque (títulos), IBM Plex Sans (texto), IBM Plex Mono (etiquetas de técnica y fuente).
+- Dos efectos: la serie "ruido → señal" de la portada (`HeroSenal`) y el conteo animado de `NumeroDestacado` (solo con cifras reales). Ambos respetan `prefers-reduced-motion`.

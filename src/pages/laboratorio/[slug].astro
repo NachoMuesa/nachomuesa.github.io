@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const notas = await getCollection('laboratorio');
+  return notas.map((nota) => ({ params: { slug: nota.id }, props: { nota } }));
+}
+
+const { nota } = Astro.props;
+const { Content } = await render(nota);
+const fecha = new Intl.DateTimeFormat('es-AR', { dateStyle: 'long' }).format(nota.data.fecha);
+---
+<Base title={nota.data.titulo} description={nota.data.resumen}>
+  <article class="wrap nota">
+    <p class="label"><a href={url('/laboratorio')}>Laboratorio</a> · {fecha}</p>
+    <h1>{nota.data.titulo}</h1>
+    {(nota.data.tecnica || nota.data.fuente) && (
+      <p class="label">
+        {nota.data.tecnica && `Técnica: ${nota.data.tecnica}`}
+        {nota.data.tecnica && nota.data.fuente && ' · '}
+        {nota.data.fuente && `Fuente: ${nota.data.fuente}`}
+      </p>
+    )}
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  .nota {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    max-width: 48rem;
+  }
+  .nota h1 {
+    font-size: var(--step-2);
+  }
+</style>

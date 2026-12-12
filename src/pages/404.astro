@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base title="Página no encontrada">
+  <section class="wrap pagina">
+    <p class="label">Error 404</p>
+    <h1>Esta página no existe.</h1>
+    <p>Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+    <a class="btn btn--primary" href={url('/')}>Volver al inicio</a>
+  </section>
+</Base>
+
+<style>
+  .pagina {
+    padding-block: clamp(3rem, 10vw, 7rem);
+  }
+</style>

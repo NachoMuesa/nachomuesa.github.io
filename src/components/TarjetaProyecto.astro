@@ -1,0 +1,64 @@
+---
+import { url } from '../lib/url';
+
+import type { Proyecto } from '../lib/tipos';
+
+interface Props {
+  proyecto: Proyecto;
+}
+const { proyecto: p } = Astro.props;
+---
+<article class="tarjeta" data-tipo={p.tipo}>
+  <p class="label meta"><span class="tipo">{p.tipo}</span> · {p.estado === 'planificado' ? 'En construcción' : 'Publicado'}</p>
+  <h3><a href={url(`/proyectos/${p.slug}`)}>{p.titulo}</a></h3>
+  <p class="resultado">
+    {p.resultado ?? <span class="pendiente">Resultado pendiente</span>}
+  </p>
+  <p class="pregunta">{p.pregunta}</p>
+  <p class="label">{p.stack.join(' · ')}</p>
+  <p class="links">
+    {p.demo ? <a href={p.demo}>Probar la demo</a> : <span class="pendiente">Demo pendiente</span>}
+    {p.codigo ? <a href={p.codigo}>Ver el código</a> : <span class="pendiente">Código pendiente</span>}
+  </p>
+</article>
+
+<style>
+  .tarjeta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    transition: border-color 0.15s;
+  }
+  .tarjeta[hidden] {
+    display: none;
+  }
+  .tarjeta:hover {
+    border-color: var(--muted);
+  }
+  .tipo {
+    color: var(--accent);
+  }
+  h3 {
+    margin: 0.25rem 0 0.5rem;
+  }
+  h3 a {
+    text-decoration: none;
+  }
+  .pregunta {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: auto 0 0;
+    padding-top: 0.75rem;
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,128 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wdth.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Análisis de datos e IA aplicada: dashboards, automatización y asistentes con evaluación.' } = Astro.props;
+const fullTitle = title === 'Inicio' ? 'Ignacio · Datos e IA aplicada' : `${title} · Ignacio`;
+
+const nav = [
+  { href: '/proyectos', label: 'Proyectos' },
+  { href: '/servicios', label: 'Servicios' },
+  { href: '/laboratorio', label: 'Laboratorio' },
+  { href: '/sobre-mi', label: 'Sobre mí' },
+  { href: '/contacto', label: 'Contacto' },
+];
+const current = Astro.url.pathname.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0f1416" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href={url('/')}>Ignacio<span aria-hidden="true">.</span></a>
+        <nav aria-label="Principal">
+          <ul>
+            {nav.map((item) => {
+              const href = url(item.href);
+              const active = current.startsWith(href);
+              return (
+                <li>
+                  <a href={href} aria-current={active ? 'page' : undefined}>{item.label}</a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap bar">
+        <span class="label">Hecho con Astro · publicado en GitHub Pages</span>
+        <a class="label" href="https://github.com/NachoMuesa">github.com/NachoMuesa</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -999px;
+    top: 0.5rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 0.5em 1em;
+    z-index: 10;
+  }
+  .skip:focus {
+    left: 0.5rem;
+  }
+  .site-header {
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-block: 1rem;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    text-decoration: none;
+  }
+  .brand span {
+    color: var(--accent);
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.35em;
+  }
+  .site-footer {
+    border-top: 1px solid var(--rule);
+  }
+  .site-footer a {
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Contacto">
+  <section class="wrap pagina">
+    <h1>Contacto</h1>
+    <p class="lede">Escríbeme con el problema que tienes y los datos con los que cuentas. Respondo con una propuesta concreta.</p>
+    <ul class="canales">
+      <li><span class="label">Correo</span><span class="pendiente">pendiente</span></li>
+      <li><span class="label">LinkedIn</span><span class="pendiente">pendiente</span></li>
+      <li><span class="label">GitHub</span><a href="https://github.com/NachoMuesa">github.com/NachoMuesa</a></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .pagina {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+  }
+  .canales {
+    list-style: none;
+    padding: 0;
+    max-width: 36rem;
+  }
+  .canales li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+</style>
