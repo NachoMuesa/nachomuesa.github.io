@@ -6,15 +6,15 @@ import { url } from '../lib/url';
 const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?? null;
 ---
 <Base title="Servicios" description="Dashboards, limpieza y automatización de datos, auditoría de métricas y asistentes de IA.">
-  <section class="wrap cabeza">
+  <section class="wrap page-head">
     <h1>Servicios</h1>
     <p class="lede">Pocos servicios, bien definidos. Cada uno tiene un proyecto de demostración para ver el resultado antes de empezar.</p>
   </section>
-  <section class="wrap paquetes">
+  <section class="wrap page-body grid paquetes">
     {servicios.map((s) => {
       const demo = demoDe(s.demo);
       return (
-        <article class="paquete">
+        <article class="paquete card card--accent">
           <h2>{s.nombre}</h2>
           <p class="label">Para quién</p>
           <p>{s.paraQuien}</p>
@@ -34,7 +34,7 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
     })}
   </section>
   <section class="section">
-    <div class="wrap">
+    <div class="wrap cierre">
       <h2>¿Tu caso no encaja en un paquete?</h2>
       <p>Escríbeme qué datos tienes y qué decisión necesitas tomar.</p>
       <a class="btn btn--primary" href={url('/contacto')}>Contactarme</a>
@@ -43,23 +43,8 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
 </Base>
 
 <style>
-  .cabeza {
-    padding-block: clamp(2.5rem, 6vw, 4rem) 1.5rem;
-  }
   .paquetes {
-    display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: 1rem;
-    padding-bottom: 4rem;
-  }
-  .paquete {
-    display: flex;
-    flex-direction: column;
-    padding: 1.5rem;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-top: 3px solid var(--accent);
-    border-radius: var(--radius);
   }
   .paquete h2 {
     font-size: var(--step-1);
@@ -70,6 +55,9 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
   ul {
     padding-left: 1.2em;
     margin: 0 0 1rem;
+  }
+  ul li::marker {
+    color: var(--accent);
   }
   dl {
     display: flex;

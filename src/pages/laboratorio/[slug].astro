@@ -29,10 +29,16 @@ const fecha = new Intl.DateTimeFormat('es-AR', { dateStyle: 'long' }).format(not
 
 <style>
   .nota {
-    padding-block: clamp(2.5rem, 6vw, 4rem);
-    max-width: 48rem;
+    padding-block: var(--space-5);
+  }
+  .nota > .label {
+    margin-bottom: var(--space-1);
   }
   .nota h1 {
     font-size: var(--step-2);
+    max-width: var(--measure);
+  }
+  .nota .prose {
+    margin-top: var(--space-3);
   }
 </style>
