@@ -12,7 +12,7 @@
     "stack": ["Power BI (PBIP)", "Deneb", "Python", "SQL", "Plotly o Streamlit (respaldo)"],
     "fuenteDatos": "INDEC, Índice de precios al consumidor (base dic. 2016), series por región y división, dic. 2016 a oct. 2026. Reproducción permitida citando la fuente.",
     "demo": null,
-    "codigo": null
+    "codigo": "https://github.com/NachoMuesa/portfolio-inflacion-indec"
   },
   {
     "slug": "asistente-rag-con-evaluacion",
