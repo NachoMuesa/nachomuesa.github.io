@@ -3,18 +3,21 @@ import Base from '../layouts/Base.astro';
 import { proyectos, servicios } from '../lib/datos';
 import { url } from '../lib/url';
 
+// TODO(Ignacio): definir plazo y precio "desde" de cada servicio en src/data/servicios.json; mientras sean null, esas filas no se muestran.
+// TODO(Ignacio): "Dashboard de negocio" ofrece Power BI en servicios.json, pero ningún proyecto publicado lo usa: decide si lo ofreces.
+// TODO(Ignacio): "Limpieza y automatización" y "Auditoría" no tienen proyecto de demostración (demo: null en servicios.json).
 const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?? null;
 ---
 <Base title="Servicios" description="Dashboards, limpieza y automatización de datos, auditoría de métricas y asistentes de IA.">
   <section class="wrap page-head">
     <h1>Servicios</h1>
-    <p class="lede">Pocos servicios, bien definidos. Cada uno tiene un proyecto de demostración para ver el resultado antes de empezar.</p>
+    <p class="lede">Pocos servicios, bien definidos. Algunos tienen un proyecto de demostración publicado para ver el resultado antes de empezar.</p>
   </section>
   <section class="wrap page-body grid paquetes">
     {servicios.map((s) => {
       const demo = demoDe(s.demo);
       return (
-        <article class="paquete card card--accent">
+        <article class="paquete card card--accent" id={s.id}>
           <h2>{s.nombre}</h2>
           <p class="label">Para quién</p>
           <p>{s.paraQuien}</p>
@@ -22,13 +25,17 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
           <ul>
             {s.incluye.map((i) => <li>{i}</li>)}
           </ul>
-          <dl>
-            <div><dt class="label">Plazo</dt><dd>{s.plazo ?? <span class="pendiente">a definir</span>}</dd></div>
-            <div><dt class="label">Desde</dt><dd>{s.desde ?? <span class="pendiente">a consultar</span>}</dd></div>
-          </dl>
-          <p class="pie">
-            {demo ? <a href={url(`/proyectos/${demo.slug}`)}>Ver el proyecto de demostración</a> : <span class="pendiente">Demo pendiente</span>}
-          </p>
+          {(s.plazo || s.desde) && (
+            <dl>
+              {s.plazo && <div><dt class="label">Plazo</dt><dd>{s.plazo}</dd></div>}
+              {s.desde && <div><dt class="label">Desde</dt><dd>{s.desde}</dd></div>}
+            </dl>
+          )}
+          {demo && (
+            <p class="pie">
+              <a href={url(`/proyectos/${demo.slug}`)}>Ver el proyecto de demostración</a>
+            </p>
+          )}
         </article>
       );
     })}
@@ -45,6 +52,10 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
 <style>
   .paquetes {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+  .paquete {
+    /* Home cards link here by id; keep the title clear of the header. */
+    scroll-margin-top: var(--space-5);
   }
   .paquete h2 {
     font-size: var(--step-1);
