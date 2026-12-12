@@ -1,5 +1,7 @@
 # portfolio-site
 
+[![Publicación](https://github.com/NachoMuesa/nachomuesa.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/NachoMuesa/nachomuesa.github.io/actions/workflows/deploy.yml)
+
 Sitio personal de análisis de datos e IA aplicada. Astro (estático) publicado en GitHub Pages.
 
 ## Correr localmente
@@ -42,3 +44,7 @@ Para simular la ruta base localmente: `BASE_PATH=/portfolio-site npm run build &
 - Modo oscuro con un solo color de acento (`--accent`, ámbar). Tokens en `src/styles/global.css`.
 - Tipografías autoalojadas con Fontsource: Bricolage Grotesque (títulos), IBM Plex Sans (texto), IBM Plex Mono (etiquetas de técnica y fuente).
 - Dos efectos: la serie "ruido → señal" de la portada (`HeroSenal`) y el conteo animado de `NumeroDestacado` (solo con cifras reales). Ambos respetan `prefers-reduced-motion`.
+
+## Licencia
+
+El código está bajo licencia [MIT](LICENSE).
