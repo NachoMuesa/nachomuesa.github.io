@@ -22,7 +22,7 @@
   --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.86rem);
+  --step--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.92rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
   --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.2rem);
