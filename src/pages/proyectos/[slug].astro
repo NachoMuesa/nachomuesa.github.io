@@ -17,7 +17,7 @@ const { proyecto: p, caso } = Astro.props;
 const contenido = caso ? await render(caso) : null;
 const Content = contenido?.Content;
 ---
-<Base title={p.titulo} description={p.pregunta}>
+<Base title={p.titulo} description={p.resultado ?? p.pregunta} image={p.estado === 'publicado' && p.metrica ? `/og/${p.slug}.png` : undefined} type="article">
   <article class="wrap caso">
     <p class="label"><a href={url('/proyectos')}>Proyectos</a> / {p.tipo}</p>
     <h1>{p.titulo}</h1>

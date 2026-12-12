@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/bricolage-grotesque/wdth.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/ibm-plex-mono/400.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; background: #0f1416; color: #e9e4d8; overflow: hidden; }
+  body { box-sizing: border-box; padding: 64px 72px; display: flex; flex-direction: column; justify-content: space-between;
+         font-family: "IBM Plex Sans", sans-serif; border-top: 10px solid #f0b43c; }
+  .label { font: 400 24px "IBM Plex Mono", monospace; color: #f0b43c; letter-spacing: 0.06em; text-transform: uppercase; }
+  h1 { font-family: "Bricolage Grotesque Variable", sans-serif; font-stretch: 85%; font-size: 64px; line-height: 1.05; margin: 18px 0 0; max-width: 1050px; }
+  .metrica { display: flex; align-items: baseline; gap: 20px; }
+  .valor { font-family: "Bricolage Grotesque Variable", sans-serif; font-size: 96px; font-weight: 700; color: #f0b43c; line-height: 1; }
+  .etiqueta { font-size: 28px; color: #93a1a6; max-width: 760px; line-height: 1.3; }
+  .pie { display: flex; justify-content: space-between; font: 400 24px "IBM Plex Mono", monospace; color: #93a1a6; }
+</style>
+</head>
+<body>
+  <div><div class="label" id="label"></div><h1 id="titulo"></h1></div>
+  <div class="metrica" id="metrica"><span class="valor" id="valor"></span><span class="etiqueta" id="etiqueta"></span></div>
+  <div class="pie"><span>Ignacio · Datos e IA aplicada</span><span>nachomuesa.github.io</span></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  for (const id of ["label", "titulo", "valor", "etiqueta"]) document.getElementById(id).textContent = q.get(id) || "";
+  if (!q.get("valor")) document.getElementById("metrica").style.visibility = "hidden";
+</script>
+</body>
+</html>

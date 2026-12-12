@@ -45,6 +45,14 @@ Para simular la ruta base localmente: `BASE_PATH=/portfolio-site npm run build &
 - Tipografías autoalojadas con Fontsource: Bricolage Grotesque (títulos), IBM Plex Sans (texto), IBM Plex Mono (etiquetas de técnica y fuente).
 - Dos efectos: la serie "ruido → señal" de la portada (`HeroSenal`) y el conteo animado de `NumeroDestacado` (solo con cifras reales). Ambos respetan `prefers-reduced-motion`.
 
+## Imágenes para compartir
+
+Cada proyecto publicado con métrica tiene su imagen de vista previa (1200×630) en `public/og/`. Después de cambiar `src/data/proyectos.json`, se regeneran con:
+
+```bash
+node scripts/og/generar.mjs "<ruta a Edge o Chrome>"
+```
+
 ## Licencia
 
 El código está bajo licencia [MIT](LICENSE).

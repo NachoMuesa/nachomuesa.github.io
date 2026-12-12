@@ -12,7 +12,7 @@ const { nota } = Astro.props;
 const { Content } = await render(nota);
 const fecha = new Intl.DateTimeFormat('es-AR', { dateStyle: 'long' }).format(nota.data.fecha);
 ---
-<Base title={nota.data.titulo} description={nota.data.resumen}>
+<Base title={nota.data.titulo} description={nota.data.resumen} type="article">
   <article class="wrap nota">
     <p class="label"><a href={url('/laboratorio')}>Laboratorio</a> · {fecha}</p>
     <h1>{nota.data.titulo}</h1>
