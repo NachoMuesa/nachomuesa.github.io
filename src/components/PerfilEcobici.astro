@@ -252,6 +252,8 @@ const conclusion =
     const globo = figure.querySelector<HTMLElement>('[data-globo]')!;
     const ultimo = dias.length - 1;
     let actual = -1;
+    // The server text describes mouse and keyboard; a touch screen gets its own gesture.
+    if (window.matchMedia('(pointer: coarse)').matches) globo.textContent = 'Toca o desliza sobre el gráfico para ver cada día.';
 
     const mostrar = (indice: number) => {
       actual = Math.max(0, Math.min(ultimo, indice));
