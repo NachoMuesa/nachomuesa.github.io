@@ -1,0 +1,153 @@
+/* Concepto C, "Serie": a variable grotesque whose width axis turns figures into the picture, one signal color. */
+@import '@fontsource-variable/archivo/wdth.css';
+
+:root {
+  --font-display: 'Archivo Variable', 'Arial Narrow', sans-serif;
+  --font-body: 'Archivo Variable', 'Segoe UI', sans-serif;
+  --display-rest: normal;
+  --section-rest: normal;
+  --radius: 0;
+}
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ink: #f2f2ee;
+  --surface: #f2f2ee;
+  --surface-2: #e6e6e0;
+  --rule: #c9c9c1;
+  --rule-strong: #55554f;
+  --text: #0f0f0e;
+  --muted: #55554f;
+  --accent: #0f0f0e;
+  --accent-hover: #000;
+  --accent-ink: #f2f2ee;
+  --metric: #0f0f0e;
+  --metric-bg: transparent;
+  --senal: #e04500;
+  /* Red pen of the case-page annotations. */
+  --pluma: #c4271f;
+  --chart-1: var(--senal);
+  /* Site-only override: the shared tokens.css keeps the demos' blue neutral. */
+  --chart-neutral: #dcdcd5;
+  --barra: #1d1d1b;
+  --lluvia: #2f6fd6;
+  --shadow: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ink: #0d0d0c;
+    --surface: #0d0d0c;
+    --surface-2: #1a1a18;
+    --rule: #33332f;
+    --rule-strong: #9a9a92;
+    --text: #f1f1ec;
+    --muted: #a6a69e;
+    --accent: #f1f1ec;
+    --accent-hover: #fff;
+    --accent-ink: #0d0d0c;
+    --metric: #f1f1ec;
+    --metric-bg: transparent;
+    --senal: #ff6a1f;
+    --pluma: #ff6b5e;
+    --chart-1: var(--senal);
+    --chart-neutral: #2b2b28;
+    --barra: #d9d9d2;
+    --lluvia: #5b9bff;
+    --shadow: transparent;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #0d0d0c;
+  --surface: #0d0d0c;
+  --surface-2: #1a1a18;
+  --rule: #33332f;
+  --rule-strong: #9a9a92;
+  --text: #f1f1ec;
+  --muted: #a6a69e;
+  --accent: #f1f1ec;
+  --accent-hover: #fff;
+  --accent-ink: #0d0d0c;
+  --metric: #f1f1ec;
+  --metric-bg: transparent;
+  --senal: #ff6a1f;
+  --pluma: #ff6b5e;
+  --chart-1: var(--senal);
+  --chart-neutral: #2b2b28;
+  --barra: #d9d9d2;
+  --lluvia: #5b9bff;
+  --shadow: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+h1,
+h2 {
+  font-variation-settings: 'wdth' 70;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.92;
+}
+h3 {
+  font-variation-settings: 'wdth' 80;
+  font-weight: 700;
+}
+.page-head h1,
+.cabeza-caso h1 {
+  font-size: clamp(2.6rem, 1.4rem + 4vw, 5.4rem);
+}
+.section-head h2 {
+  font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.8rem);
+}
+.btn {
+  border-radius: 0;
+  border-width: 2px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 0.85rem;
+}
+
+/* Cards: hairline frames; the figure is the biggest thing on the card, set extra wide. */
+body .card {
+  background: transparent;
+  border: 1px solid var(--text);
+  border-radius: 0;
+  box-shadow: none;
+}
+body .card:hover,
+body .card:focus-within {
+  background: var(--surface-2);
+  transform: none;
+}
+body .cifra.cifra {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 125;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  word-spacing: 0;
+  line-height: 0.9;
+}
+body .compacto .cifra.cifra {
+  font-size: clamp(3.4rem, 2rem + 4vw, 5.2rem);
+}
+body .cifra-medida {
+  background: transparent;
+  padding: 0;
+  color: var(--text);
+}
+body .numero {
+  border-top: 6px solid var(--senal);
+}
+body .tarjeta .tira {
+  border-bottom: 1px solid var(--text);
+}
+
+@media (max-width: 40rem) {
+  .hero-c .pron { stroke-width: 1; }
+}
