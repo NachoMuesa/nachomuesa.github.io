@@ -62,7 +62,7 @@ const conclusion =
   <div class="meses label" aria-hidden="true">
     {inicios.map(({ i, mes }) => <span style={`left:${x(i)}%`}>{mes}</span>)}
   </div>
-  <p class="globo label" aria-live="polite" data-globo>Pasa el cursor por el gráfico o usa las flechas izquierda y derecha para ver cada día.</p>
+  <p class="globo label" aria-live="polite" data-globo>Toca o pasa el cursor por el gráfico para ver cada día.</p>
   <figcaption class="label">Fuente: viajes de EcoBici (Buenos Aires Data) y clima de Open-Meteo; pronóstico del modelo para los {dias.length} días de 2026.</figcaption>
   {notas.length > 0 && (
     <div class="notas">
@@ -252,8 +252,10 @@ const conclusion =
     const globo = figure.querySelector<HTMLElement>('[data-globo]')!;
     const ultimo = dias.length - 1;
     let actual = -1;
-    // The server text describes mouse and keyboard; a touch screen gets its own gesture.
-    if (window.matchMedia('(pointer: coarse)').matches) globo.textContent = 'Toca o desliza sobre el gráfico para ver cada día.';
+    // The server text works for touch and mouse; only a device with a mouse also gets the keyboard hint.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      globo.textContent = 'Pasa el cursor por el gráfico o usa las flechas izquierda y derecha para ver cada día.';
+    }
 
     const mostrar = (indice: number) => {
       actual = Math.max(0, Math.min(ultimo, indice));
