@@ -27,7 +27,7 @@ const {
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(url(image), Astro.site);
-const fullTitle = title === 'Inicio' ? 'Ignacio · Datos e IA aplicada' : `${title} · Ignacio`;
+const fullTitle = title === 'Inicio' ? 'Ignacio · Data Analyst' : `${title} · Ignacio`;
 
 const nav = [
   { href: '/proyectos', label: 'Proyectos' },
@@ -60,7 +60,7 @@ const variableFaces =
     <link rel="sitemap" href={url('/sitemap.xml')} />
     <meta property="og:type" content={type} />
     <meta property="og:locale" content="es_AR" />
-    <meta property="og:site_name" content="Ignacio · Datos e IA aplicada" />
+    <meta property="og:site_name" content="Ignacio · Data Analyst" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

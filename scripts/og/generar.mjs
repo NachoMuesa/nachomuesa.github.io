@@ -12,7 +12,7 @@ const browser = process.argv[2];
 const template = pathToFileURL(join(here, "plantilla.html")).href;
 const projects = JSON.parse(readFileSync(join(root, "src/data/proyectos.json"), "utf8"));
 
-const images = [{ file: "default.png", label: "Portfolio · Datos e IA aplicada",
+const images = [{ file: "default.png", label: "Portfolio · Data Analyst",
   titulo: "Dashboards, modelos y asistentes de IA con resultados medidos", valor: "", etiqueta: "" }];
 for (const p of projects.filter((x) => x.estado === "publicado" && x.metrica)) {
   images.push({ file: `${p.slug}.png`, label: `Proyecto · ${p.tipo}`, titulo: p.titulo,
