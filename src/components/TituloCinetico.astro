@@ -33,17 +33,13 @@ const highlighted = resaltado && text.trim().endsWith(resaltado.trim()) ? resalt
     /* The hidden copy is absolutely positioned: keep it inside the title. */
     position: relative;
   }
+  /* The margin is extra room between words: letters near the pointer grow wider (see the script)
+     and must not reach the next word. */
   .palabra {
     position: relative;
     display: inline-block;
     white-space: nowrap;
-  }
-  /* Extra room between words where the proximity effect runs (same query as the script): letters near
-     the pointer grow wider and must not reach the next word. Touch layouts keep the normal spacing. */
-  @media (hover: hover) and (pointer: fine) {
-    .visible {
-      word-spacing: 0.14em;
-    }
+    margin-inline: 0.06em;
   }
   .resaltada {
     color: var(--accent);
@@ -94,10 +90,10 @@ const highlighted = resaltado && text.trim().endsWith(resaltado.trim()) ? resalt
     if (!mouse.matches) continue;
 
     // Proximity: letters within RADIUS px of the pointer gain up to WEIGHT of weight and WIDTH of width.
-    // WIDTH stays small: with the word spacing above, neighbouring words keep at least 0.15em between them.
+    // With these gains and the word margin above, neighbouring words keep at least 0.1em between them.
     const RADIUS = 130;
-    const WEIGHT = 180;
-    const WIDTH = 4;
+    const WEIGHT = 150;
+    const WIDTH = 10;
     type Letter = { el: HTMLElement; x: number; y: number; rest: string; weight: number; width: number; lit: boolean };
     let letters: Letter[] | null = null;
     let raf = 0;
