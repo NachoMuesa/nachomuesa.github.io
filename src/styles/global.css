@@ -4,9 +4,9 @@
 
 /* Type, scale and spacing tokens of the site. */
 :root {
-  --font-display: 'Archivo Variable', 'Arial Narrow', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
   --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-mono: 'Martian Mono Variable', ui-monospace, monospace;
 
   /* Resting axes of the display face: page titles and section headings. */
   --display-rest: 'wght' 720, 'wdth' 82;
@@ -195,11 +195,13 @@ canvas {
 }
 
 /* Mono labels: what a thing is, its technique or its source. */
+/* Small labels (kickers, legends, sources, card meta): the text face, sentence case, normal tracking. */
 .label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--step--1);
+  font-weight: 500;
   color: var(--muted);
-  letter-spacing: 0.02em;
+  letter-spacing: normal;
 }
 
 .lede {
@@ -260,7 +262,8 @@ canvas {
 /* Visible placeholder for content that does not exist yet. Never filled with invented data. */
 .pendiente {
   display: inline-block;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-weight: 500;
   font-size: var(--step--1);
   color: var(--muted);
   border: 1px dashed var(--rule);
@@ -391,8 +394,9 @@ canvas {
   gap: 0.15rem 0.9rem;
   margin: 0;
   padding: 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.875rem;
   line-height: 1.4;
   color: var(--muted);
 }

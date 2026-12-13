@@ -120,7 +120,6 @@ const datosJson = JSON.stringify(dias.map((d) => [d[0], d[1], d[2], d[3], d[4]])
   }
   .hero-c__titulo {
     font-family: var(--font-display);
-    font-variation-settings: 'wdth' 72;
     font-weight: 700;
     font-size: clamp(1.7rem, 1.2rem + 1.7vw, 2.7rem);
     line-height: 1.04;
@@ -150,24 +149,23 @@ const datosJson = JSON.stringify(dias.map((d) => [d[0], d[1], d[2], d[3], d[4]])
     align-items: baseline;
     gap: 0 1.2rem;
     font-family: var(--font-display);
-    font-variation-settings: 'wdth' 125;
-    font-weight: 900;
+    font-variation-settings: 'opsz' 96;
+    font-weight: 800;
     font-size: clamp(4.2rem, 1rem + 13vw, 13rem);
     line-height: 0.86;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.035em;
     font-variant-numeric: tabular-nums;
     margin-top: 0.2rem !important;
   }
   .lectura__unidad {
-    font-family: var(--font-mono);
-    font-size: clamp(0.8rem, 0.6rem + 0.6vw, 1.1rem);
+    font-family: var(--font-body);
+    font-size: clamp(0.8125rem, 0.6rem + 0.6vw, 1.1rem);
     font-weight: 500;
     letter-spacing: 0;
     font-variation-settings: normal;
   }
   .lectura__modelo {
     font-family: var(--font-display);
-    font-variation-settings: 'wdth' 85;
     font-size: var(--step-1);
     margin-top: 0.6rem !important;
   }

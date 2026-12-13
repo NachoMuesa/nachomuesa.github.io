@@ -3,21 +3,23 @@
 <html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="../../node_modules/@fontsource-variable/archivo/wdth.css">
-<link rel="stylesheet" href="../../node_modules/@fontsource/ibm-plex-sans/400.css">
-<link rel="stylesheet" href="../../node_modules/@fontsource-variable/jetbrains-mono/wght.css">
-<!-- Colors come from the site tokens, the single source of the palette. -->
-<link rel="stylesheet" href="../../public/tokens.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/bricolage-grotesque/opsz.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/martian-mono/wght.css">
+<!-- Colors are the dark theme of the site (src/styles/concepto.css). tokens.css is not linked: it keeps
+     the older palette of the demo pages. -->
+<style>
+  :root { --ink: #0d0d0c; --text: #f1f1ec; --muted: #a6a69e; --accent: #7fb0ff; }
+</style>
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; background: var(--ink); color: var(--text); overflow: hidden; }
   body { box-sizing: border-box; padding: 64px 72px; display: flex; flex-direction: column; justify-content: space-between;
-         font-family: "IBM Plex Sans", sans-serif; border-top: 10px solid var(--accent); }
-  .label { font: 400 24px "JetBrains Mono Variable", monospace; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
-  h1 { font-family: "Archivo Variable", "Arial Narrow", sans-serif; font-stretch: 82%; font-size: 64px; line-height: 1.05; margin: 18px 0 0; max-width: 1050px; }
+         font-family: "Bricolage Grotesque Variable", sans-serif; border-top: 10px solid var(--accent); }
+  .label { font: 400 24px "Martian Mono Variable", monospace; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
+  h1 { font-family: "Bricolage Grotesque Variable", "Arial Narrow", sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 64px; line-height: 1.05; margin: 18px 0 0; max-width: 1050px; }
   .metrica { display: flex; align-items: baseline; gap: 20px; }
-  .valor { font-family: "Archivo Variable", "Arial Narrow", sans-serif; font-stretch: 82%; font-size: 96px; font-weight: 700; color: var(--accent); line-height: 1; }
+  .valor { font-family: "Bricolage Grotesque Variable", "Arial Narrow", sans-serif; font-variation-settings: "opsz" 96; font-size: 104px; font-weight: 800; letter-spacing: -0.035em; color: var(--accent); line-height: 1; }
   .etiqueta { font-size: 28px; color: var(--muted); max-width: 760px; line-height: 1.3; }
-  .pie { display: flex; justify-content: space-between; font: 400 24px "JetBrains Mono Variable", monospace; color: var(--muted); }
+  .pie { display: flex; justify-content: space-between; font: 400 24px "Martian Mono Variable", monospace; color: var(--muted); }
 </style>
 </head>
 <body>

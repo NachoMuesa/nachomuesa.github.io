@@ -40,8 +40,8 @@ Para simular la ruta base localmente: `BASE_PATH=/<nombre-del-repo> npm run buil
 
 ## Diseño
 
-- Dos temas (claro y oscuro) con una sola señal de color. La paleta del sitio está en src/styles/concepto.css; public/tokens.css queda para las demos.
-- Tipografías autoalojadas con Fontsource: Archivo variable (títulos, texto y cifras; ejes `wdth` y `wght`, el ancho de las cifras es lo que dibuja la portada) y JetBrains Mono variable (etiquetas de técnica y fuente). De ambas se carga solo el subconjunto latino. IBM Plex Sans se conserva únicamente para las páginas de demo (`/fonts/ibm-plex-sans.css`).
+- Dos temas (claro y oscuro) con una sola señal de color, azul (--senal: #1d4ed8 en claro, #7fb0ff en oscuro). La paleta del sitio está en src/styles/concepto.css; public/tokens.css queda para las demos.
+- Tipografías autoalojadas con Fontsource: Bricolage Grotesque variable (títulos, texto y cifras; ejes opsz y wght) y Martian Mono variable (etiquetas de técnica y fuente). De ambas se carga solo el subconjunto latino. IBM Plex Sans se conserva únicamente para las páginas de demo (/fonts/ibm-plex-sans.css).
 - La portada es una serie: la cifra gigante se reescribe con el día que señalas en el gráfico de EcoBici (334 días de `src/data/ecobici-2026.json`), con teclado y sin JS (promedio 8.358 y error 802). Está en `src/components/concepto/Hero.astro`. Una sola señal de color (`--senal`) y un bolígrafo rojo (`--pluma`) para las anotaciones.
 - Anotaciones del analista solo en las páginas de caso (`src/lib/anotaciones.ts`, `src/components/concepto/{Circulo,Nota,ControlNotas}.astro`, `src/styles/anotaciones.css`): círculos, flechas y subrayados que se dibujan al entrar en pantalla, con interruptor (guardado en `localStorage`, clave `notas-analista`). Cada texto sale de los datos del proyecto; sin JS o con movimiento reducido se ven ya dibujados.
 - Movimiento, sin frameworks (CSS, Web Animations, View Transitions y scripts de Astro):

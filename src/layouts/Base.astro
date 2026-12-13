@@ -1,10 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/concepto.css';
-// Archivo (wdth and wght axes) comes from Fontsource through concepto.css; its Latin file is only preloaded here.
-// JetBrains Mono (wght), Latin subset, feeds the @font-face below for figures and labels.
-import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
-import jetbrainsLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
+// Bricolage Grotesque and Martian Mono come from Fontsource through concepto.css. No font preloads.
 import { token } from '../lib/tokens';
 // Theme selection script, inlined in <head> so the first paint already has the right theme.
 import temaScript from '../../public/tema.js?raw';
@@ -37,10 +34,6 @@ const nav = [
 ];
 const current = Astro.url.pathname.replace(/\/$/, '');
 
-// Same descriptors and unicode-range as the Latin faces of the two Fontsource packages.
-const latin = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
-const variableFaces =
-  `@font-face{font-family:'JetBrains Mono Variable';font-style:normal;font-display:swap;font-weight:100 800;src:url(${jetbrainsLatin}) format('woff2-variations');unicode-range:${latin}}`;
 ---
 <!doctype html>
 <html lang="es">
@@ -52,8 +45,12 @@ const variableFaces =
     <meta name="theme-color" data-tema="light" media="(prefers-color-scheme: light)" content={token('ink', 'light')} />
     <meta name="theme-color" data-tema="dark" media="(prefers-color-scheme: dark)" content={token('ink', 'dark')} />
     <script is:inline set:html={temaScript} />
-    <link rel="preload" as="font" type="font/woff2" href={archivoLatin} crossorigin />
-    <style is:inline set:html={variableFaces} />
+    <script is:inline>
+      // Notes switch of the case pages: if the visitor turned the notes off, hide them before the first paint.
+      try {
+        if (localStorage.getItem('notas-analista') === 'no') document.documentElement.classList.add('sin-notas');
+      } catch (e) {}
+    </script>
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href={url('/sitemap.xml')} />
     <meta property="og:type" content={type} />
@@ -279,11 +276,14 @@ const variableFaces =
       padding-block: 0.5rem;
     }
   }
-  /* Phones: a tighter gap fits the five links on one line from about 387px up; narrower
-     screens wrap to a second line, so no link is ever hidden or scrolled out of view. */
-  @media (max-width: 27.49rem) {
+  /* Phones: Bricolage Grotesque is wider than Archivo, so tighter gaps and slightly smaller links
+     keep the five links on one line down to 360px. Narrower screens wrap instead of scrolling. */
+  @media (max-width: 39.99rem) {
     nav ul {
-      column-gap: 0.5rem;
+      column-gap: 0.3125rem;
+    }
+    nav a {
+      font-size: 0.78125rem;
     }
   }
   .site-footer {
