@@ -1,0 +1,269 @@
+---
+// Concepto C, "Serie": the numbers are the picture. The hero is the real EcoBici series of 2026, one
+// bar per day (334), with the model's forecast as a line. Scrubbing the bars rewrites the giant
+// figure with that day's real trips, the forecast and the error. Without JavaScript the figure shows
+// the 2026 average and the mean error, both computed here from src/data/ecobici-2026.json.
+import serie from '../../data/ecobici-2026.json';
+import { numero } from '../../lib/format';
+import { url } from '../../lib/url';
+
+type Dia = [string, number, number, number, number];
+const dias = serie as Dia[];
+const n = dias.length;
+const techo = Math.ceil(Math.max(...dias.map((d) => Math.max(d[1], d[2]))) / 1000) * 1000;
+const promedio = dias.reduce((t, d) => t + d[1], 0) / n;
+const error = dias.reduce((t, d) => t + Math.abs(d[1] - d[2]), 0) / n;
+const lluvias = dias.filter((d) => d[3] >= 10).length;
+const y = (v: number) => (100 - (v / techo) * 100).toFixed(2);
+const linea = dias.map((d, i) => (i === 0 ? 'M' : 'L') + (i + 0.5) + ' ' + y(d[2])).join('');
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const inicios = dias.flatMap((d, i) => (d[0].endsWith('-01') ? [{ i, mes: MESES[Number(d[0].slice(5, 7)) - 1].slice(0, 3) }] : []));
+const datosJson = JSON.stringify(dias.map((d) => [d[0], d[1], d[2], d[3], d[4]]));
+---
+<section class="hero-c">
+  <div class="wrap hero-c__texto">
+    <p class="label">Ignacio · Data Analyst</p>
+    <h1 class="hero-c__titulo">Analizo datos públicos argentinos y construyo modelos que muestran <em>cuánto aciertan.</em></h1>
+  </div>
+
+  <div class="wrap lectura" aria-live="polite" data-lectura>
+    <p class="lectura__fecha label" data-fecha>EcoBici · promedio de 2026</p>
+    <p class="lectura__cifra"><span data-viajes>{numero(promedio)}</span><span class="lectura__unidad">viajes por día</span></p>
+    <p class="lectura__modelo" data-modelo>El modelo erra en promedio <b>{numero(error)}</b> viajes por día.</p>
+  </div>
+
+  <figure class="serie">
+    <div class="serie__plot" data-serie-plot tabindex="0" role="slider" aria-label="Elegir un día de 2026"
+      aria-valuemin="1" aria-valuemax={n} aria-valuenow={n} aria-valuetext="Promedio de 2026">
+      <svg viewBox={'0 0 ' + n + ' 100'} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        {dias.map((d, i) => (
+          <rect class:list={['b', { ll: d[3] >= 10, fe: d[4] === 1 }]} x={i + 0.12} width="0.76" y={y(d[1])} height={(100 - Number(y(d[1]))).toFixed(2)} />
+        ))}
+        <path class="pron" d={linea} />
+        <rect class="cursor" data-cursor x="-10" width="1" y="0" height="100" />
+      </svg>
+    </div>
+    <div class="serie__meses label" aria-hidden="true">
+      {inicios.map((m) => <span style={'left:' + ((m.i / n) * 100).toFixed(2) + '%'}>{m.mes}</span>)}
+    </div>
+    <figcaption class="wrap serie__pie label">
+      <span><i class="m m--b"></i>Viajes reales, un día por barra</span>
+      <span><i class="m m--p"></i>Pronóstico del modelo</span>
+      <span><i class="m m--ll"></i>{lluvias} días con 10 mm de lluvia o más</span>
+      <span><i class="m m--fe"></i>Feriados</span>
+      <span>Fuente: EcoBici (Buenos Aires Data) y Open-Meteo.</span>
+      <span class="serie__ayuda" data-ayuda hidden></span>
+    </figcaption>
+  </figure>
+
+  <div class="wrap acciones">
+    <a class="btn btn--primary" href={url('/proyectos/modelo-predictivo')}>Ver el caso EcoBici</a>
+    <a class="btn" href={url('/proyectos')}>Todos los proyectos</a>
+    <a class="btn" href={url('/contacto')}>Contactarme</a>
+  </div>
+  <script type="application/json" is:inline data-serie-datos set:html={datosJson}></script>
+</section>
+
+<script>
+  const plot = document.querySelector<HTMLElement>('[data-serie-plot]');
+  const datos = JSON.parse(document.querySelector('[data-serie-datos]')?.textContent ?? '[]') as [string, number, number, number, number][];
+  const fecha = document.querySelector<HTMLElement>('[data-fecha]');
+  const viajes = document.querySelector<HTMLElement>('[data-viajes]');
+  const modelo = document.querySelector<HTMLElement>('[data-modelo]');
+  const cursor = document.querySelector<SVGRectElement>('[data-cursor]');
+  const ayuda = document.querySelector<HTMLElement>('[data-ayuda]');
+  if (plot && datos.length && fecha && viajes && modelo && cursor) {
+    if (ayuda) {
+      ayuda.textContent = window.matchMedia('(hover: hover)').matches
+        ? 'Pasa el cursor o usa las flechas para leer cada día.'
+        : 'Desliza el dedo por las barras para leer cada día.';
+      ayuda.hidden = false;
+    }
+    const nf = new Intl.NumberFormat('es-AR');
+    const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    let actual = -1;
+    const leer = (i: number) => {
+      i = Math.max(0, Math.min(datos.length - 1, i));
+      if (i === actual) return;
+      actual = i;
+      const [iso, real, pron, lluvia, feriado] = datos[i];
+      const d = new Date(iso + 'T12:00:00Z');
+      const extra = (feriado ? ' · feriado' : '') + (lluvia >= 10 ? ' · ' + nf.format(lluvia) + ' mm de lluvia' : '');
+      fecha.textContent = DIAS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de ' + MESES[d.getUTCMonth()] + ' de ' + d.getUTCFullYear() + extra;
+      viajes.textContent = nf.format(real);
+      const dif = real - pron;
+      modelo.innerHTML = 'El modelo dijo <b>' + nf.format(pron) + '</b>: ' + (dif === 0 ? 'acertó justo.' : 'erró por <b>' + nf.format(Math.abs(dif)) + '</b> (' + (dif > 0 ? 'hubo más' : 'hubo menos') + ').');
+      cursor.setAttribute('x', String(i));
+      plot.setAttribute('aria-valuenow', String(i + 1));
+      plot.setAttribute('aria-valuetext', fecha.textContent + ': ' + nf.format(real) + ' viajes, pronóstico ' + nf.format(pron));
+    };
+    const desde = (x: number) => {
+      const r = plot.getBoundingClientRect();
+      leer(Math.floor(((x - r.left) / r.width) * datos.length));
+    };
+    plot.addEventListener('pointermove', (e) => desde(e.clientX));
+    plot.addEventListener('pointerdown', (e) => desde(e.clientX));
+    plot.addEventListener('keydown', (e) => {
+      const paso = { ArrowRight: 1, ArrowLeft: -1, PageUp: 7, PageDown: -7, End: 999, Home: -999 }[e.key];
+      if (!paso) return;
+      e.preventDefault();
+      leer((actual < 0 ? datos.length - 1 : actual) + paso);
+    });
+  }
+</script>
+
+<style>
+  .hero-c {
+    padding-top: var(--space-4);
+    border-bottom: 1px solid var(--text);
+  }
+  .hero-c__titulo {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 72;
+    font-weight: 700;
+    font-size: clamp(1.7rem, 1.2rem + 1.7vw, 2.7rem);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    max-width: 30ch;
+    margin: 0.6rem 0 0;
+    text-transform: none;
+  }
+  .hero-c__titulo em {
+    font-style: normal;
+    color: var(--senal);
+  }
+  .lectura {
+    margin-top: var(--space-4);
+  }
+  .lectura p {
+    max-width: none;
+    margin: 0;
+  }
+  .lectura__fecha {
+    color: var(--text);
+    min-height: 1.4em;
+  }
+  .lectura__cifra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1.2rem;
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 125;
+    font-weight: 900;
+    font-size: clamp(4.2rem, 1rem + 13vw, 13rem);
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+    margin-top: 0.2rem !important;
+  }
+  .lectura__unidad {
+    font-family: var(--font-mono);
+    font-size: clamp(0.8rem, 0.6rem + 0.6vw, 1.1rem);
+    font-weight: 500;
+    letter-spacing: 0;
+    font-variation-settings: normal;
+  }
+  .lectura__modelo {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 85;
+    font-size: var(--step-1);
+    margin-top: 0.6rem !important;
+  }
+  .lectura__modelo :global(b) {
+    color: var(--senal);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .serie {
+    margin: var(--space-3) 0 0;
+  }
+  .serie__plot {
+    height: clamp(9rem, 30vh, 18rem);
+    cursor: crosshair;
+    touch-action: pan-y;
+    padding-inline: 0;
+  }
+  .serie__plot:focus-visible {
+    outline: 2px solid var(--senal);
+    outline-offset: 2px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .b {
+    fill: var(--barra);
+  }
+  .b.fe {
+    fill: var(--muted);
+  }
+  .b.ll {
+    fill: var(--lluvia);
+  }
+  .pron {
+    fill: none;
+    stroke: var(--senal);
+    stroke-width: 1.6;
+    vector-effect: non-scaling-stroke;
+  }
+  .cursor {
+    fill: var(--senal);
+    opacity: 0.9;
+  }
+  .serie__meses {
+    position: relative;
+    height: 1.6rem;
+    border-top: 1px solid var(--text);
+  }
+  .serie__meses span {
+    position: absolute;
+    top: 0.3rem;
+    padding-left: 0.25rem;
+    border-left: 1px solid var(--text);
+    line-height: 1;
+  }
+  @media (max-width: 40rem) {
+    .serie__meses span:nth-child(even) {
+      display: none;
+    }
+  }
+  .serie__pie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.4rem;
+    margin-top: 0.4rem;
+  }
+  .m {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.35rem;
+    vertical-align: -0.1rem;
+  }
+  .m--b {
+    background: var(--barra);
+  }
+  .m--p {
+    height: 2px;
+    vertical-align: 0.2rem;
+    background: var(--senal);
+  }
+  .m--ll {
+    background: var(--lluvia);
+  }
+  .m--fe {
+    background: var(--muted);
+  }
+  .serie__ayuda {
+    color: var(--text);
+  }
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-block: var(--space-4);
+  }
+</style>

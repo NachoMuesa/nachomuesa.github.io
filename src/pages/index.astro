@@ -1,10 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import EnlaceMagnetico from '../components/EnlaceMagnetico.astro';
 import IconoServicio from '../components/IconoServicio.astro';
 import TarjetaProyecto from '../components/TarjetaProyecto.astro';
-import TituloCinetico from '../components/TituloCinetico.astro';
-import TopoField from '../components/TopoField.astro';
+import HeroConcepto from '../components/concepto/Hero.astro';
 import { proyectos, servicios } from '../lib/datos';
 import { url } from '../lib/url';
 
@@ -16,22 +14,7 @@ const destacados = proyectos.slice(0, 3);
 const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?? null;
 ---
 <Base title="Inicio">
-  {/* Contour lines run full bleed behind the text; the mask fades them out under it. */}
-  <section class="hero" data-topo-area>
-    <div class="hero-fondo">
-      <TopoField />
-    </div>
-    <div class="wrap hero-texto">
-      <p class="label">Ignacio · Data Analyst</p>
-      <TituloCinetico class="hero-titulo" text="Analizo datos públicos argentinos y construyo modelos y buscadores que muestran cuánto aciertan." resaltado="cuánto aciertan." />
-      <p class="lede">Tres proyectos con datos del INDEC, InfoLEG y EcoBici.</p>
-      <div class="acciones">
-        <EnlaceMagnetico><a class="btn btn--primary" href={url('/proyectos')}>Ver proyectos</a></EnlaceMagnetico>
-        <EnlaceMagnetico><a class="btn" href={url('/contacto')}>Contactarme</a></EnlaceMagnetico>
-      </div>
-    </div>
-    <p class="wrap hero-pie"><span class="label">Ilustración: curvas de nivel generadas en tu navegador a partir de ruido, no de datos.</span></p>
-  </section>
+  <HeroConcepto />
 
   <section class="section">
     <div class="wrap">
