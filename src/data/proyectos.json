@@ -8,7 +8,18 @@
     "servicio": "Dashboard de negocio",
     "estado": "publicado",
     "resultado": "Alimentos y bebidas explica el 29 % de la inflación 2016-2026; los precios regulados llegaron a 35 % de atraso frente a la núcleo (medido contra dic. 2016) y lo recuperaron entre 2024 y 2026.",
-    "metrica": { "valor": 29, "sufijo": " %", "etiqueta": "de la inflación acumulada dic. 2016 a oct. 2026 la explica alimentos y bebidas", "detalle": "Estimado con ponderaciones recuperadas de los propios datos." },
+    "linea": "Alimentos y bebidas explica el 29 % de la inflación 2016-2026; los precios regulados recuperaron su atraso frente a la núcleo.",
+    "metrica": { "valor": 29, "sufijo": " %", "etiquetaCorta": "de la inflación 2016-2026 la explica alimentos y bebidas", "etiqueta": "de la inflación acumulada dic. 2016 a oct. 2026 la explica alimentos y bebidas", "detalle": "Estimado con ponderaciones recuperadas de los propios datos." },
+    "destacados": [
+      { "valor": 29, "sufijo": " %", "etiqueta": "de la inflación acumulada la explica alimentos y bebidas", "detalle": "Dic. 2016 a oct. 2026." },
+      { "valor": 35, "sufijo": " %", "etiqueta": "de atraso de los regulados frente a la núcleo en dic. 2023", "detalle": "Medido contra dic. 2016." },
+      { "valor": 6, "sufijo": " %", "etiqueta": "por encima del nivel de 2016 están los regulados en oct. 2026", "detalle": "Recuperaron el atraso entre 2024 y 2026." }
+    ],
+    "proceso": [
+      { "paso": "Datos", "texto": "14.994 registros del IPC del INDEC: 119 meses, 6 regiones y el total nacional." },
+      { "paso": "Método", "texto": "Las ponderaciones no vienen en el archivo: se recuperan de los propios datos y con ellas se calcula el aporte de cada rubro." },
+      { "paso": "Resultado", "texto": "En las regiones, la suma de los aportes reproduce la inflación oficial con un error máximo de 0,0001 puntos." }
+    ],
     "stack": ["Python (pandas, NumPy)", "Plotly.js", "Streamlit"],
     "fuenteDatos": "INDEC, Índice de precios al consumidor (base dic. 2016), series por región y división, dic. 2016 a oct. 2026. Reproducción permitida citando la fuente.",
     "demo": "https://nachomuesa.github.io/portfolio-inflacion-indec/",
@@ -23,7 +34,18 @@
     "servicio": "Asistente de IA con los documentos de la empresa",
     "estado": "publicado",
     "resultado": "Corre en el navegador, sin servidor: en el 74 % de 47 preguntas de prueba el artículo correcto está entre los 3 primeros, y cada falla queda publicada.",
-    "metrica": { "valor": 74, "sufijo": " %", "etiqueta": "de 47 preguntas de prueba tienen el artículo correcto entre los 3 que muestra (35 de 47)", "detalle": "En primer lugar: 53 % (25 de 47). Deja sin respuesta 10 de las 47 que sí la tenían." },
+    "linea": "En el 74 % de 47 preguntas de prueba, el artículo correcto está entre los 3 que muestra; cada falla queda publicada.",
+    "metrica": { "valor": 74, "sufijo": " %", "etiquetaCorta": "de 47 preguntas tienen el artículo correcto entre los 3 que muestra", "etiqueta": "de 47 preguntas de prueba tienen el artículo correcto entre los 3 que muestra (35 de 47)", "detalle": "En primer lugar: 53 % (25 de 47). Deja sin respuesta 10 de las 47 que sí la tenían." },
+    "destacados": [
+      { "valor": 74, "sufijo": " %", "etiqueta": "con el artículo correcto entre los 3 que muestra", "detalle": "35 de 47 preguntas de prueba." },
+      { "valor": 53, "sufijo": " %", "etiqueta": "con el artículo correcto en primer lugar", "detalle": "25 de 47." },
+      { "valor": 5, "sufijo": " de 7", "etiqueta": "preguntas fuera de alcance rechazadas", "detalle": "El costo: deja sin respuesta 10 de las 47 que sí la tenían." }
+    ],
+    "proceso": [
+      { "paso": "Datos", "texto": "403 artículos vigentes de tres leyes laborales (InfoLEG) y 54 preguntas de prueba." },
+      { "paso": "Método", "texto": "Búsqueda por embeddings en el navegador, sin servidor; la respuesta es texto literal de la ley, sin LLM." },
+      { "paso": "Resultado", "texto": "Medido en un navegador real, con el mismo motor que la demo; cada falla queda publicada." }
+    ],
     "stack": ["Python (NumPy, onnxruntime)", "Embeddings jina-v2-base-es", "transformers.js", "BM25 (comparación)", "GitHub Pages"],
     "fuenteDatos": "InfoLEG: Ley 20.744 de Contrato de Trabajo, Ley 24.013 y Ley 11.544, textos actualizados (403 artículos vigentes, descargados el 12/12/2026). Reproducción permitida citando la fuente.",
     "demo": "https://nachomuesa.github.io/portfolio-rag-laboral/",
@@ -54,7 +76,18 @@
     "servicio": "Pronóstico de demanda",
     "estado": "publicado",
     "resultado": "En 2026, un período que el modelo nunca vio, erra 802 viajes por día (9,6 % del total): 48 % menos que la mejor referencia simple. Según el modelo, un feriado baja el pronóstico 47 %; en los datos de 2026, los feriados tuvieron en promedio 44 % menos viajes que un día no feriado del mismo día de la semana.",
-    "metrica": { "valor": 48, "sufijo": " %", "etiqueta": "menos error que la mejor referencia simple en 2026 (802 contra 1.545 viajes por día)", "detalle": "En 103 de 334 días la referencia tuvo menos error. Con lluvia de 10 mm o más, el error sube a 29 % de los viajes." },
+    "linea": "Erra 802 viajes por día en 2026 (9,6 % del total): 48 % menos que la mejor referencia simple.",
+    "metrica": { "valor": 48, "sufijo": " %", "etiquetaCorta": "menos error que la mejor referencia simple en 2026", "etiqueta": "menos error que la mejor referencia simple en 2026 (802 contra 1.545 viajes por día)", "detalle": "En 103 de 334 días la referencia tuvo menos error. Con lluvia de 10 mm o más, el error sube a 29 % de los viajes." },
+    "destacados": [
+      { "valor": 802, "etiqueta": "viajes de error por día en 2026", "detalle": "Un período que el modelo nunca vio." },
+      { "valor": 48, "sufijo": " %", "etiqueta": "menos error que la mejor referencia simple", "detalle": "La referencia erra 1.545 viajes por día." },
+      { "valor": 29, "sufijo": " %", "etiqueta": "de error en los 25 días con 10 mm de lluvia o más", "detalle": "Contra 8,4 % en el resto de los días." }
+    ],
+    "proceso": [
+      { "paso": "Datos", "texto": "15.052.227 viajes de EcoBici de 2022 a 2026, con clima y feriados." },
+      { "paso": "Método", "texto": "Gradient boosting que pronostica la relación entre cada día y su nivel reciente." },
+      { "paso": "Resultado", "texto": "Se comparó contra referencias simples en 2026, que se usó una sola vez." }
+    ],
     "stack": ["Python (pandas, scikit-learn)", "Gradient boosting", "Plotly.js", "GitHub Pages"],
     "fuenteDatos": "EcoBici, Buenos Aires Data (CC-BY-2.5-AR): 15.052.227 viajes del 1/1/2022 al 30/11/2026. Clima: Open-Meteo (CC BY 4.0). Feriados: calendario de Argentina.",
     "demo": "https://nachomuesa.github.io/portfolio-demanda-ecobici/",

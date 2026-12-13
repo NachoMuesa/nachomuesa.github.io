@@ -2,6 +2,7 @@
   {
     "id": "dashboards",
     "nombre": "Dashboard de negocio",
+    "corto": "Los indicadores del negocio en un dashboard interactivo, en lugar de reportes armados a mano.",
     "paraQuien": "Pymes, equipos comerciales y e-commerce que hoy arman reportes a mano en Excel.",
     "incluye": ["Conexión a una o más fuentes de datos", "Indicadores definidos con el equipo", "Dashboard interactivo en Streamlit o web con Plotly", "Sesión de entrega y guía de uso"],
     "plazo": null,
@@ -11,6 +12,7 @@
   {
     "id": "pronostico-demanda",
     "nombre": "Pronóstico de demanda",
+    "corto": "Cuánta demanda habrá mañana, con el error medido contra una referencia simple.",
     "paraQuien": "Negocios que necesitan anticipar cuánta demanda tendrán al día siguiente para repartir stock o personal.",
     "incluye": ["Pronóstico diario comparado contra una referencia simple", "Error medido en un período que el modelo no vio", "Informe de dónde falla el modelo"],
     "plazo": null,
@@ -20,6 +22,7 @@
   {
     "id": "limpieza-automatizacion",
     "nombre": "Limpieza y automatización de datos",
+    "corto": "Fuentes unificadas y reglas de limpieza documentadas en Python.",
     "paraQuien": "Negocios con planillas desordenadas, exportaciones de varios sistemas o reportes semanales repetidos.",
     "incluye": ["Unificación de fuentes", "Reglas de limpieza documentadas en Python"],
     "plazo": null,
@@ -29,6 +32,7 @@
   {
     "id": "auditoria",
     "nombre": "Auditoría de datos y métricas",
+    "corto": "Revisión de fuentes, cálculos y definiciones de métricas, con hallazgos priorizados.",
     "paraQuien": "Equipos que no confían en sus números.",
     "incluye": ["Revisión de fuentes y cálculos", "Definiciones de métricas", "Informe con hallazgos y recomendaciones priorizadas"],
     "plazo": null,
@@ -38,6 +42,7 @@
   {
     "id": "asistente-ia",
     "nombre": "Asistente de IA con los documentos de la empresa",
+    "corto": "Un asistente que responde citando la fuente, con su informe de evaluación.",
     "paraQuien": "Empresas con documentos, catálogos o políticas que el equipo consulta todo el tiempo.",
     "incluye": ["Asistente que responde citando la fuente", "Conjunto de preguntas de prueba", "Informe de evaluación con aciertos y fallos"],
     "plazo": null,
