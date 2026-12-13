@@ -1,32 +1,36 @@
 ---
+// Project card: the chart first, then one measured figure. The long text lives in the case study.
+import Etiquetas from './Etiquetas.astro';
+import GraficoProyecto from './GraficoProyecto.astro';
+import NumeroDestacado from './NumeroDestacado.astro';
+import { conGrafico } from '../lib/datos';
 import { url } from '../lib/url';
 
 import type { Proyecto } from '../lib/tipos';
 
 interface Props {
   proyecto: Proyecto;
-  /** Show the measured figure block. Pages that already show the figures elsewhere turn it off. */
-  mostrarMetrica?: boolean;
 }
-const { proyecto: p, mostrarMetrica = true } = Astro.props;
+const { proyecto: p } = Astro.props;
 ---
 <article class="tarjeta card" data-tipo={p.tipo}>
+  {conGrafico(p.slug) && (
+    <div class="tira">
+      <GraficoProyecto slug={p.slug} />
+    </div>
+  )}
   <div class="cuerpo">
     <p class="label meta"><span class="tipo">{p.tipo}</span> · {p.estado === 'planificado' ? 'En construcción' : 'Publicado'}</p>
     <h3><a class="card-link" href={url(`/proyectos/${p.slug}`)}>{p.titulo}</a></h3>
-    {mostrarMetrica && p.metrica && (
-      <p class="metrica">
-        <span class="cifra cifra-medida">{p.metrica.valor.toLocaleString('es-AR')}{p.metrica.sufijo ?? ''}</span>
-        <span class="etiqueta">{p.metrica.etiqueta}</span>
-      </p>
+    {p.metrica ? (
+      <NumeroDestacado compacto valor={p.metrica.valor} sufijo={p.metrica.sufijo} etiqueta={p.metrica.etiquetaCorta ?? p.metrica.etiqueta} />
+    ) : (
+      <p class="resultado">{p.resultado ?? <span class="pendiente">Resultado pendiente</span>}</p>
     )}
-    <p class="resultado">
-      {p.resultado ?? <span class="pendiente">Resultado pendiente</span>}
-    </p>
-    <p class="secundaria">{p.pregunta} <span class="label stack">· {p.stack.join(' · ')}</span></p>
+    <Etiquetas items={p.stack} max={3} />
     <p class="links">
-      {p.demo ? <a href={p.demo}>Probar la demo</a> : <span class="pendiente">Demo pendiente</span>}
-      {p.codigo ? <a href={p.codigo}>Ver el código</a> : <span class="pendiente">Código pendiente</span>}
+      {p.demo ? <a href={p.demo} aria-label={`Demo: ${p.titulo}`}>Demo</a> : <span class="pendiente">Demo pendiente</span>}
+      {p.codigo ? <a href={p.codigo} aria-label={`Código: ${p.titulo}`}>Código</a> : <span class="pendiente">Código pendiente</span>}
     </p>
   </div>
 </article>
@@ -40,51 +44,32 @@ const { proyecto: p, mostrarMetrica = true } = Astro.props;
   .tarjeta[hidden] {
     display: none;
   }
+  /* Chart strip. The fixed height keeps the three cards aligned whatever chart they hold. */
+  .tira {
+    height: 10.5rem;
+    padding: var(--space-2) var(--space-3) 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
   .cuerpo {
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.75rem;
     padding: var(--space-3);
+  }
+  .meta {
+    margin: 0;
   }
   .tipo {
     color: var(--muted);
   }
   h3 {
-    margin: 0.25rem 0 0.5rem;
-  }
-  .metrica {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0 0.6rem;
-    margin: 0 0 0.5rem;
-    padding-block: 0.5rem;
-    border-block: 1px solid var(--rule);
-  }
-  .cifra {
-    font-family: var(--font-mono);
-    font-size: var(--step-2);
-    font-weight: 400;
-    letter-spacing: -0.04em;
-    word-spacing: -0.3em;
-    /* A flex item is as tall as its line: leave room for the highlighter around the digits. */
-    line-height: 1.3;
-    font-variant-numeric: tabular-nums;
-  }
-  .etiqueta {
-    font-size: var(--step--1);
-    color: var(--muted);
-    flex: 1 1 10rem;
+    margin: 0;
   }
   .resultado {
+    margin: 0;
     font-size: var(--step-0);
     line-height: 1.5;
-  }
-  /* Question and stack share one secondary block instead of two small paragraphs. */
-  .secundaria {
-    color: var(--muted);
-    font-size: var(--step--1);
   }
   .links {
     position: relative;
@@ -93,7 +78,7 @@ const { proyecto: p, mostrarMetrica = true } = Astro.props;
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
     margin: auto 0 0;
-    padding-top: 0.75rem;
+    padding-top: 0.25rem;
     font-weight: 600;
   }
 </style>

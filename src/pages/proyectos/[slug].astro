@@ -2,9 +2,14 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import DemoEmbed from '../../components/DemoEmbed.astro';
+import Etiquetas from '../../components/Etiquetas.astro';
+import GraficoProyecto from '../../components/GraficoProyecto.astro';
+import NumeroDestacado from '../../components/NumeroDestacado.astro';
 import PerfilEcobici from '../../components/PerfilEcobici.astro';
+import Proceso from '../../components/Proceso.astro';
 import TituloCinetico from '../../components/TituloCinetico.astro';
-import { proyectos } from '../../lib/datos';
+import { conGrafico, proyectos } from '../../lib/datos';
+import { numero } from '../../lib/format';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -18,34 +23,6 @@ export async function getStaticPaths() {
 const { proyecto: p, caso } = Astro.props;
 const contenido = caso ? await render(caso) : null;
 const Content = contenido?.Content;
-
-// The EcoBici case shows its daily chart with the first three points of this section of its case
-// study, taken verbatim from the Markdown so the text lives in one place.
-const SECCION_FALLAS = 'Dónde falla';
-const fallas =
-  p.slug === 'modelo-predictivo'
-    ? (caso?.body?.split(/\r?\n/) ?? [])
-        // Lines of the section: after its heading, up to the next one.
-        .reduce<{ dentro: boolean; lineas: string[] }>(
-          (estado, linea) => {
-            if (linea.startsWith('## ')) estado.dentro = linea.slice(3).trim() === SECCION_FALLAS;
-            else if (estado.dentro) estado.lineas.push(linea);
-            return estado;
-          },
-          { dentro: false, lineas: [] },
-        )
-        .lineas.filter((linea) => linea.startsWith('- '))
-        .slice(0, 3)
-        .map((linea) => linea.slice(2).trim())
-    : [];
-
-// Frame height per demo, in px: measured on each demo at the full content width (about 1056 px) so that
-// the first chart is complete and the cut falls between two blocks. Measure again if a demo changes its layout.
-const altoDemo: Record<string, number> = {
-  'inflacion-indec': 1144,
-  'modelo-predictivo': 1096,
-  'asistente-rag-con-evaluacion': 1004,
-};
 ---
 <Base title={p.titulo} description={p.resultado ?? p.pregunta} image={p.estado === 'publicado' && p.metrica ? `/og/${p.slug}.png` : undefined} type="article">
   <article class="caso">
@@ -53,45 +30,53 @@ const altoDemo: Record<string, number> = {
       <div class="wrap">
         <p class="label"><a href={url('/proyectos')}>Proyectos</a> / {p.tipo}</p>
         <TituloCinetico class="titulo-caso" text={p.titulo} />
-        <div class="hero-caso">
-          <div class="frase">
-            <p class="label">Resultado en una frase</p>
-            <p class="resultado">{p.resultado ?? <span class="pendiente">pendiente</span>}</p>
-          </div>
-          {p.metrica && (
-            <p class="metrica">
-              <span class="cifra"><span class="cifra-medida">{p.metrica.valor.toLocaleString('es-AR')}{p.metrica.sufijo ?? ''}</span></span>
-              <span class="etiqueta">{p.metrica.etiqueta}</span>
-              {p.metrica.detalle && <span class="detalle">{p.metrica.detalle}</span>}
-            </p>
-          )}
-        </div>
+        <p class="linea">{p.linea ?? p.resultado ?? <span class="pendiente">Resultado pendiente</span>}</p>
       </div>
     </header>
 
     <div class="wrap cuerpo-caso">
-      {p.slug === 'modelo-predictivo' && <PerfilEcobici notas={fallas} tituloNotas={SECCION_FALLAS} />}
+      {/* The picture first: the large chart, three figures and the three steps. The long text is in "Ver cómo lo hice". */}
+      {p.slug === 'modelo-predictivo' ? <PerfilEcobici /> : conGrafico(p.slug) && <GraficoProyecto slug={p.slug} grande />}
 
-      {/* One column in source order: the demo takes the full content width and the fact sheet follows it. */}
-      <DemoEmbed src={p.demo} titulo={`Demo: ${p.titulo}`} fuente={p.fuenteDatos} aviso={p.avisoDemo} alto={altoDemo[p.slug]} />
+      {p.destacados && (
+        <div class="destacados">
+          {p.destacados.slice(0, 3).map((d) => <NumeroDestacado valor={d.valor} sufijo={d.sufijo} etiqueta={d.etiqueta} detalle={d.detalle} />)}
+        </div>
+      )}
 
-      <aside class="ficha-caso" aria-label="Ficha del proyecto">
-        <dl class="ficha">
-          <div><dt class="label">Pregunta</dt><dd>{p.pregunta}</dd></div>
-          <div><dt class="label">Servicio que demuestra</dt><dd>{p.servicio}</dd></div>
-          <div><dt class="label">Stack</dt><dd>{p.stack.join(' · ')}</dd></div>
-          <div><dt class="label">Datos</dt><dd>{p.fuenteDatos ?? <span class="pendiente">pendiente</span>}</dd></div>
-        </dl>
-      </aside>
+      {p.proceso && <Proceso pasos={p.proceso} />}
 
-      <div class="prose">
-        {Content ? <Content /> : <p><span class="pendiente">Caso de estudio pendiente</span></p>}
+      <div class="acciones">
+        <Etiquetas items={p.stack} />
+        <p class="links">
+          {p.demo ? <a class="btn btn--primary" href={p.demo}>Probar la demo</a> : <span class="pendiente">Demo pendiente</span>}
+          {p.codigo ? <a class="btn" href={p.codigo}>Ver el código</a> : <span class="pendiente">Código pendiente</span>}
+        </p>
       </div>
 
-      <p class="links">
-        {p.demo ? <a class="btn btn--primary" href={p.demo}>Probar la demo</a> : <span class="pendiente">Demo pendiente</span>}
-        {p.codigo ? <a class="btn" href={p.codigo}>Ver el código</a> : <span class="pendiente">Código pendiente</span>}
-      </p>
+      <details class="como" id="como">
+        <summary>Ver cómo lo hice</summary>
+        <div class="como-cuerpo">
+          <aside class="ficha-caso" aria-label="Ficha del proyecto">
+            <dl class="ficha">
+              <div><dt class="label">Pregunta</dt><dd>{p.pregunta}</dd></div>
+              <div><dt class="label">Servicio que demuestra</dt><dd>{p.servicio}</dd></div>
+              <div><dt class="label">Datos</dt><dd>{p.fuenteDatos ?? <span class="pendiente">pendiente</span>}</dd></div>
+              <div>
+                <dt class="label">Resultado en una frase</dt>
+                <dd>{p.resultado ?? <span class="pendiente">pendiente</span>}</dd>
+                {p.metrica && <dd>{numero(p.metrica.valor)}{p.metrica.sufijo ?? ''} {p.metrica.etiqueta}. {p.metrica.detalle}</dd>}
+              </div>
+            </dl>
+          </aside>
+
+          <DemoEmbed src={p.demo} slug={p.slug} titulo={p.titulo} fuente={p.fuenteDatos} aviso={p.avisoDemo} />
+
+          <div class="prose">
+            {Content ? <Content /> : <p><span class="pendiente">Caso de estudio pendiente</span></p>}
+          </div>
+        </div>
+      </details>
     </div>
   </article>
 </Base>
@@ -105,62 +90,61 @@ const altoDemo: Record<string, number> = {
   .titulo-caso {
     font-size: var(--step-3);
     max-width: 22ch;
-    margin: 0.5rem 0 var(--space-4);
+    margin: 0.5rem 0 var(--space-3);
   }
-  .hero-caso {
-    display: grid;
-    gap: var(--space-3) var(--space-5);
-    align-items: end;
-  }
-  @media (min-width: 56rem) {
-    .hero-caso {
-      grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
-    }
-  }
-  .frase .label {
-    margin: 0 0 0.5rem;
-  }
-  .resultado {
-    /* Body face and size: the title and the figure are the only large elements in the header. */
+  .linea {
+    /* Body face: the title and the figures below are the only large elements. */
     font-size: var(--step-1);
     line-height: 1.45;
-    font-weight: 400;
     max-width: 60ch;
     margin: 0;
     text-wrap: pretty;
   }
-  .metrica {
-    margin: 0;
-    padding-top: var(--space-2);
-    border-top: 2px solid var(--metric);
-  }
-  .cifra {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: clamp(3rem, 2rem + 4vw, 5rem);
-    line-height: 1;
-    font-weight: 400;
-    letter-spacing: -0.04em;
-    word-spacing: -0.3em;
-    font-variant-numeric: tabular-nums;
-  }
-  .etiqueta {
-    display: block;
-    margin-top: 0.5rem;
-    font-size: var(--step--1);
-  }
-  .detalle {
-    display: block;
-    margin-top: 0.35rem;
-    color: var(--muted);
-    font-size: var(--step--1);
-  }
   .cuerpo-caso {
+    display: grid;
+    /* minmax(0, 1fr): the column never grows with its content, so nothing overflows the page. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
     padding-block: var(--space-4) var(--space-5);
   }
-  .ficha-caso,
-  .cuerpo-caso > :global(.prose) {
-    margin-top: var(--space-4);
+  .cuerpo-caso > :global(*) {
+    margin-block: 0;
+  }
+  .destacados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-3);
+  }
+  .acciones {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 0;
+  }
+  .como {
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-3);
+  }
+  summary {
+    width: fit-content;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-variation-settings: var(--section-rest);
+    font-size: var(--step-1);
+    font-weight: 650;
+  }
+  summary:hover {
+    color: var(--accent);
+  }
+  .como-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-top: var(--space-3);
   }
   .ficha {
     display: grid;
@@ -176,11 +160,5 @@ const altoDemo: Record<string, number> = {
   dd {
     margin: 0.25rem 0 0;
     font-size: var(--step--1);
-  }
-  .links {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-top: var(--space-4);
   }
 </style>

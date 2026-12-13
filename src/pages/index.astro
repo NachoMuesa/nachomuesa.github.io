@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import EnlaceMagnetico from '../components/EnlaceMagnetico.astro';
-import NumeroDestacado from '../components/NumeroDestacado.astro';
+import IconoServicio from '../components/IconoServicio.astro';
 import TarjetaProyecto from '../components/TarjetaProyecto.astro';
 import TituloCinetico from '../components/TituloCinetico.astro';
 import TopoField from '../components/TopoField.astro';
@@ -10,9 +10,7 @@ import { url } from '../lib/url';
 
 // TODO(Ignacio): apellido y ciudad para la etiqueta de la portada ("Ignacio <apellido> · Data Analyst · <ciudad>").
 
-// Up to three measured results, taken from published projects only. Empty slots stay visibly pending.
-const medidos = proyectos.filter((p) => p.metrica);
-const resultados = medidos.slice(0, 3);
+// Each card carries its chart and its measured figure, so the page needs no separate band of results.
 const destacados = proyectos.slice(0, 3);
 // Published demo project of a service, if it has one.
 const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?? null;
@@ -26,7 +24,7 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
     <div class="wrap hero-texto">
       <p class="label">Ignacio · Data Analyst</p>
       <TituloCinetico class="hero-titulo" text="Analizo datos públicos argentinos y construyo modelos y buscadores que muestran cuánto aciertan." resaltado="cuánto aciertan." />
-      <p class="lede">Tres proyectos con datos del INDEC, InfoLEG y EcoBici: la pregunta, el método, la métrica y dónde falla cada uno.</p>
+      <p class="lede">Tres proyectos con datos del INDEC, InfoLEG y EcoBici.</p>
       <div class="acciones">
         <EnlaceMagnetico><a class="btn btn--primary" href={url('/proyectos')}>Ver proyectos</a></EnlaceMagnetico>
         <EnlaceMagnetico><a class="btn" href={url('/contacto')}>Contactarme</a></EnlaceMagnetico>
@@ -35,30 +33,14 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
     <p class="wrap hero-pie"><span class="label">Ilustración: curvas de nivel generadas en tu navegador a partir de ruido, no de datos.</span></p>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <h2 class="visually-hidden">Resultados</h2>
-      {resultados.length === 0 ? (
-        <p class="label"><span class="pendiente">Resultados pendientes</span> Las cifras medidas aparecen aquí cuando se publique el primer proyecto.</p>
-      ) : (
-        <div class="resultados">
-          {resultados.map((p) => (
-            <NumeroDestacado valor={p.metrica!.valor} sufijo={p.metrica!.sufijo} etiqueta={p.metrica!.etiqueta} detalle={p.metrica!.detalle} fuente={p.titulo} />
-          ))}
-        </div>
-      )}
-    </div>
-  </section>
-
   <section class="section">
     <div class="wrap">
       <div class="section-head">
         <h2>Proyectos</h2>
-        <a href={url('/proyectos')}>Ver todos los proyectos</a>
+        <a href={url('/proyectos')} aria-label="Ver todos los proyectos">Ver todos</a>
       </div>
       <div class="grid">
-        {/* The band above already shows the figures, so the cards skip them here. */}
-        {destacados.map((p) => <TarjetaProyecto proyecto={p} mostrarMetrica={false} />)}
+        {destacados.map((p) => <TarjetaProyecto proyecto={p} />)}
       </div>
     </div>
   </section>
@@ -67,18 +49,19 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
     <div class="wrap">
       <div class="section-head">
         <h2>Servicios</h2>
-        <a href={url('/servicios')}>Ver los servicios</a>
+        <a href={url('/servicios')} aria-label="Ver todos los servicios">Ver todos</a>
       </div>
       <ul class="servicios">
         {servicios.map((s) => {
           const demo = demoDe(s.demo);
           return (
             <li class="card card--accent">
+              <IconoServicio id={s.id} />
               <h3>{s.nombre}</h3>
-              <p>{s.paraQuien}</p>
+              <p>{s.corto}</p>
               <p class="links">
-                <a href={url(`/servicios#${s.id}`)} aria-label={`Ver qué incluye: ${s.nombre}`}>Ver qué incluye</a>
-                {demo && <a href={url(`/proyectos/${demo.slug}`)} aria-label={`Ver el proyecto de demostración: ${demo.titulo}`}>Ver el proyecto de demostración</a>}
+                <a href={url(`/servicios#${s.id}`)} aria-label={`Qué incluye: ${s.nombre}`}>Qué incluye</a>
+                {demo && <a href={url(`/proyectos/${demo.slug}`)} aria-label={`Ver el proyecto de demostración: ${demo.titulo}`}>Ver proyecto</a>}
               </p>
             </li>
           );
@@ -144,16 +127,6 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
     gap: 0.75rem;
     margin-top: var(--space-3);
   }
-  .band {
-    background: var(--surface);
-    border-block: 1px solid var(--rule);
-    padding-block: var(--space-4);
-  }
-  .resultados {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: var(--space-3);
-  }
   .servicios {
     list-style: none;
     margin: 0;
@@ -167,7 +140,7 @@ const demoDe = (slug: string | null) => proyectos.find((p) => p.slug === slug) ?
   }
   .servicios h3 {
     font-size: var(--step-1);
-    margin-bottom: 0.5rem;
+    margin: 0.75rem 0 0.5rem;
   }
   .servicios p {
     color: var(--muted);
