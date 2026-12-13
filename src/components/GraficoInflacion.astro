@@ -68,7 +68,7 @@ const etiquetaRelativo =
         <span class="punto" style={`left:${x(iMinimo)}%;top:${y(minimo[1])}%`}></span>
         {anotar && <Circulo class="circulo--punto" style={`left:${x(iMinimo)}%;top:${y(minimo[1])}%`} />}
         <span class="punto" style={`left:100%;top:${y(final[1])}%`}></span>
-        <span class="rotulo abajo" style={`left:${x(iMinimo)}%;top:${y(minimo[1])}%`}><b>{numero(minimo[1], 1)}</b> {mes(minimo[0])}</span>
+        <span class:list={['rotulo', anotar ? 'al-lado' : 'abajo']} style={`left:${x(iMinimo)}%;top:${y(minimo[1])}%`}><b>{numero(minimo[1], 1)}</b> {mes(minimo[0])}</span>
         <span class="rotulo fin" style={`top:${y(final[1])}%`}><b>{numero(final[1], 1)}</b> {mes(final[0])}</span>
       </div>
       <div class="anios" aria-hidden="true">
@@ -175,6 +175,10 @@ const etiquetaRelativo =
   }
   .rotulo.abajo {
     transform: translate(-50%, 0.6rem);
+  }
+  /* With the pen ring on the point, the label moves to the left of the ring instead of under it. */
+  .rotulo.al-lado {
+    transform: translate(calc(-100% - 2rem), -50%);
   }
   .rotulo.fin {
     right: 0;
