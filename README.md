@@ -40,19 +40,19 @@ Para simular la ruta base localmente: `BASE_PATH=/<nombre-del-repo> npm run buil
 
 ## Diseño
 
-- Dos temas (claro 'Azul tinta' y oscuro 'Azul noche') con un solo color de acento. Los tokens de color están en `public/tokens.css` y los comparten las demos.
-- Tipografías autoalojadas con Fontsource: Anybody variable (títulos; ejes `wdth` y `wght`, precargada), IBM Plex Sans (texto) y JetBrains Mono variable (cifras y etiquetas de técnica y fuente). De las dos variables se carga solo el subconjunto latino. Los valores de reposo de los títulos están en `--display-rest` y `--section-rest` (`src/styles/global.css`).
-- Curvas de nivel en la portada (`TopoField`): marching squares sobre ruido con semilla (`src/lib/noise.ts`, `src/lib/contours.ts`), dibujadas en un canvas en el navegador. Son decorativas y la página lo dice: no representan datos. Solo van en la portada, con una máscara que las apaga bajo el texto. El canvas se pausa fuera de pantalla y con la pestaña oculta, dibuja a 30 fps como máximo y usa los colores `--contour*` de `tokens.css`.
+- Dos temas (claro y oscuro) con una sola señal de color. La paleta del sitio está en src/styles/concepto.css; public/tokens.css queda para las demos.
+- Tipografías autoalojadas con Fontsource: Archivo variable (títulos, texto y cifras; ejes `wdth` y `wght`, el ancho de las cifras es lo que dibuja la portada) y JetBrains Mono variable (etiquetas de técnica y fuente). De ambas se carga solo el subconjunto latino. IBM Plex Sans se conserva únicamente para las páginas de demo (`/fonts/ibm-plex-sans.css`).
+- La portada es una serie: la cifra gigante se reescribe con el día que señalas en el gráfico de EcoBici (334 días de `src/data/ecobici-2026.json`), con teclado y sin JS (promedio 8.358 y error 802). Está en `src/components/concepto/Hero.astro`. Una sola señal de color (`--senal`) y un bolígrafo rojo (`--pluma`) para las anotaciones.
+- Anotaciones del analista solo en las páginas de caso (`src/lib/anotaciones.ts`, `src/components/concepto/{Circulo,Nota,ControlNotas}.astro`, `src/styles/anotaciones.css`): círculos, flechas y subrayados que se dibujan al entrar en pantalla, con interruptor (guardado en `localStorage`, clave `notas-analista`). Cada texto sale de los datos del proyecto; sin JS o con movimiento reducido se ven ya dibujados.
 - Movimiento, sin frameworks (CSS, Web Animations, View Transitions y scripts de Astro):
   - `TituloCinetico`: el título entra de condensado y liviano a sus valores de reposo y, con mouse, las letras cercanas al cursor se ensanchan y ganan peso. Cada palabra reserva su ancho final, así que las líneas no se mueven.
-  - `EnlaceMagnetico`: los botones de la portada se inclinan unos píxeles hacia el cursor (solo con mouse).
   - `NumeroDestacado`: la cifra sube desde una máscara al entrar en pantalla, siempre con su valor final. Nunca se cuenta ni se muestra un valor intermedio.
   - `FiltroProyectos`: las tarjetas se reacomodan con View Transitions al filtrar.
   - `PerfilEcobici`: el gráfico de 2026 del caso de EcoBici es un SVG generado en el servidor y sus líneas se dibujan al entrar en pantalla.
   - Barra de progreso de lectura en CSS puro (`animation-timeline: scroll()`); donde no hay soporte, no aparece.
 - Reglas de movimiento:
   - El HTML muestra siempre el estado final: sin JavaScript no falta ningún texto ni cifra. Las entradas se arman solo para lo que todavía está debajo del pliegue cuando corre el script.
-  - Con `prefers-reduced-motion: reduce` las curvas se dibujan en un solo cuadro y no hay entradas, proximidad, efecto magnético ni View Transitions.
+  - Con `prefers-reduced-motion: reduce` los gráficos y las anotaciones aparecen ya dibujados y no hay entradas, proximidad ni View Transitions.
   - Las entradas duran menos de 0,9 s y no se repiten. No hay scroll suave ni se reemplaza el cursor.
 
 ## Datos del gráfico de EcoBici
