@@ -1,0 +1,16 @@
+---
+// Picks the chart of a project by its slug. Projects without a chart render nothing.
+import GraficoEcobici from './GraficoEcobici.astro';
+import GraficoInflacion from './GraficoInflacion.astro';
+import GraficoRag from './GraficoRag.astro';
+
+interface Props {
+  slug: string;
+  /** Full chart of the case study instead of the miniature of the card. */
+  grande?: boolean;
+}
+const { slug, grande = false } = Astro.props;
+---
+{slug === 'modelo-predictivo' && <GraficoEcobici />}
+{slug === 'inflacion-indec' && <GraficoInflacion grande={grande} />}
+{slug === 'asistente-rag-con-evaluacion' && <GraficoRag grande={grande} />}

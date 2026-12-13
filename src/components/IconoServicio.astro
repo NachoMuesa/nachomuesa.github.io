@@ -1,0 +1,42 @@
+---
+// Line icons of the five services, drawn for this site. Decorative: the service name is next to them.
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+
+// Paths on a 24 x 24 grid, stroked with the current color.
+const iconos: Record<string, string> = {
+  // Bars on a baseline.
+  dashboards: 'M3 20h18M6 20v-6M11 20V6M16 20v-9M21 20v-4',
+  // A series that continues as a forecast.
+  'pronostico-demanda': 'M3 17l4-5 4 3 4-7M17 6l1-1M20 3l1-1M3 21h18',
+  // A funnel: many rows in, clean rows out.
+  'limpieza-automatizacion': 'M3 4h18l-7 8v7l-4 2v-9z',
+  // A magnifier over a check mark.
+  auditoria: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L21 21M7.8 10.6l2 2 3.4-3.8',
+  // A speech bubble with lines of text.
+  'asistente-ia': 'M4 4h16v12H10l-5 4v-4H4zM8 8.5h8M8 11.5h5',
+};
+const d = iconos[id];
+---
+{d && (
+  <svg class="icono" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+    <path d={d} />
+  </svg>
+)}
+
+<style>
+  .icono {
+    display: block;
+    flex: none;
+    color: var(--accent);
+  }
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+// Miniature of the EcoBici case: real trips per day in 2026 (area), the model's forecast (line) and
+// the days of heavy rain (marks). Built on the server from src/data/ecobici-2026.json, the same
+// series as the large chart (PerfilEcobici), so every figure in the text alternative is computed.
+import serie from '../data/ecobici-2026.json';
+import { numero } from '../lib/format';
+
+// [fecha, viajes, pronóstico, lluvia_mm, feriado]
+type Dia = [string, number, number, number, number];
+const dias = serie as Dia[];
+const LLUVIA_FUERTE = 10;
+
+const ultimo = dias.length - 1;
+const techo = Math.max(...dias.map((d) => Math.max(d[1], d[2])));
+// The plot is a 0-100 box stretched to the container; strokes keep their width (non-scaling).
+const x = (i: number) => ((i / ultimo) * 100).toFixed(2);
+const y = (viajes: number) => (100 - (viajes / techo) * 100).toFixed(2);
+const trazo = (columna: 1 | 2) => dias.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)} ${y(d[columna])}`).join('');
+const lluvias = dias.flatMap((d, i) => (d[3] >= LLUVIA_FUERTE ? [i] : []));
+
+const error = dias.reduce((total, d) => total + Math.abs(d[1] - d[2]), 0) / dias.length;
+const etiqueta =
+  `Viajes por día de EcoBici en 2026 y pronóstico del modelo: en promedio, ${numero(error)} viajes de error por día. ` +
+  `Las marcas señalan los ${lluvias.length} días con ${LLUVIA_FUERTE} mm de lluvia o más.`;
+---
+<div class="grafico" role="img" aria-label={etiqueta}>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    {lluvias.map((i) => <line class="marca" x1={x(i)} x2={x(i)} y1="0" y2="100" />)}
+    <path class="area" d={`${trazo(1)}L100 100L0 100Z`} />
+    <path class="real" d={trazo(1)} />
+    <path class="pronostico" d={trazo(2)} />
+  </svg>
+  <ul class="g-leyenda" aria-hidden="true">
+    <li><span class="g-muestra real"></span>Viajes reales</li>
+    <li><span class="g-muestra pronostico"></span>Pronóstico</li>
+    <li><span class="g-muestra lluvia"></span>Lluvia fuerte</li>
+  </ul>
+</div>
+
+<style>
+  .grafico {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+  }
+  svg {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+  }
+  line,
+  path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+  .marca {
+    stroke: var(--muted);
+    opacity: 0.45;
+  }
+  .area {
+    fill: var(--chart-neutral);
+  }
+  .real {
+    stroke: var(--text);
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+  .pronostico {
+    stroke: var(--chart-2);
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+  }
+  .g-muestra.real {
+    background: var(--text);
+  }
+  .g-muestra.pronostico {
+    background: var(--chart-2);
+  }
+  .g-muestra.lluvia {
+    width: 1px;
+    background: var(--muted);
+  }
+</style>

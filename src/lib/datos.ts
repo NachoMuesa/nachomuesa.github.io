@@ -7,3 +7,5 @@ export const todosLosProyectos = (proyectosJson as Proyecto[]).toSorted((a, b) =
 // What the site shows: only published projects. Planned ones appear by switching their estado to "publicado".
 export const proyectos = todosLosProyectos.filter((p) => p.estado === 'publicado');
 export const servicios = serviciosJson as Servicio[];
+// Projects that have a chart (see src/components/GraficoProyecto.astro).
+export const conGrafico = (slug: string) => ['modelo-predictivo', 'inflacion-indec', 'asistente-rag-con-evaluacion'].includes(slug);

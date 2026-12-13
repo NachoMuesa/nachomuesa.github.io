@@ -1,0 +1,131 @@
+---
+// RAG case: one square per test question. Small: the 47 questions that have an answer, by where the
+// right article landed. Large: also the 7 out-of-scope questions and recall@3 of every retrieval
+// configuration that was compared. Built on the server from src/data/graficos.json (see
+// scripts/datos-graficos.mjs); every count shown is read from that file.
+import graficos from '../data/graficos.json';
+import { numero } from '../lib/format';
+
+interface Props {
+  grande?: boolean;
+}
+const { grande = false } = Astro.props;
+
+const rag = graficos.rag;
+const respondibles = [
+  { clase: 'primero', cantidad: rag.primero, leyenda: 'en 1.er lugar' },
+  { clase: 'top3', cantidad: rag.segundoOTercero, leyenda: 'en 2.º o 3.º' },
+  { clase: 'fuera', cantidad: rag.fueraDeLosTres, leyenda: 'fuera de los 3' },
+];
+const fueraDeAlcance = [
+  { clase: 'rechazada', cantidad: rag.rechazadas, leyenda: 'rechazadas' },
+  { clase: 'respondida', cantidad: rag.respondidasIgual, leyenda: 'respondidas igual' },
+];
+const casillas = (grupos: typeof respondibles) => grupos.flatMap((g) => Array.from({ length: g.cantidad }, () => g.clase));
+
+const etiquetaRespondibles =
+  `Las ${rag.respondibles} preguntas de prueba con respuesta, una casilla por pregunta: ` +
+  `en ${rag.primero} el artículo correcto quedó en primer lugar, en ${rag.segundoOTercero} en segundo o tercer lugar y en ${rag.fueraDeLosTres} fuera de los 3 que se muestran.`;
+const etiquetaFuera =
+  `Las ${rag.fueraDeAlcance} preguntas fuera de alcance: ${rag.rechazadas} rechazadas y ${rag.respondidasIgual} respondidas igual.`;
+---
+<div class:list={['rag', { grande }]}>
+  <div class="bloque">
+    {grande && <p class="label titulo">{rag.respondibles} preguntas con respuesta: dónde quedó el artículo correcto</p>}
+    <div class="casillas" role="img" aria-label={etiquetaRespondibles}>
+      {casillas(respondibles).map((clase) => <span class={clase}></span>)}
+    </div>
+    <ul class="g-leyenda" aria-hidden={grande ? undefined : 'true'}>
+      {respondibles.map((g) => <li><span class:list={['g-muestra', g.clase]}></span>{g.cantidad} {g.leyenda}</li>)}
+    </ul>
+  </div>
+  {grande && (
+    <div class="bloque">
+      <p class="label titulo">{rag.fueraDeAlcance} preguntas fuera de alcance</p>
+      <div class="casillas" role="img" aria-label={etiquetaFuera}>
+        {casillas(fueraDeAlcance).map((clase) => <span class={clase}></span>)}
+      </div>
+      <ul class="g-leyenda">
+        {fueraDeAlcance.map((g) => <li><span class:list={['g-muestra', g.clase]}></span>{g.cantidad} {g.leyenda}</li>)}
+      </ul>
+    </div>
+  )}
+  {grande && (
+    <div class="bloque ancho">
+      <p class="label titulo">Recall@3 de cada forma de buscar</p>
+      <ol class="g-barras">
+        {rag.recall3.map((r) => (
+          <li class:list={{ resaltada: r.configuracion === rag.demo }}>
+            <span class="nombre">{r.configuracion}</span>
+            <span class="pista" aria-hidden="true"><span class="barra" style={`width:${(r.valor * 100).toFixed(1)}%`}></span></span>
+            <span class="valor">{numero(r.valor, 2)}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+</div>
+
+<style>
+  .rag {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+    height: 100%;
+  }
+  .bloque {
+    display: grid;
+    gap: 0.5rem;
+  }
+  /* 12 squares per row. The width cap keeps the grid inside the strip of a project card. */
+  .casillas {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3px;
+    max-width: 16.5rem;
+  }
+  .casillas span {
+    aspect-ratio: 1;
+    border-radius: 2px;
+  }
+  .primero {
+    background: var(--chart-1);
+  }
+  .top3 {
+    background: var(--chart-3);
+  }
+  .fuera,
+  .respondida {
+    box-shadow: inset 0 0 0 1.5px var(--rule-strong);
+  }
+  .rechazada {
+    background: var(--good);
+  }
+  .respondida {
+    box-shadow: inset 0 0 0 1.5px var(--bad);
+  }
+
+  .rag.grande {
+    display: grid;
+    gap: var(--space-4);
+    height: auto;
+  }
+  .grande .casillas {
+    gap: 4px;
+    max-width: 26rem;
+  }
+  .titulo {
+    margin: 0 0 0.25rem;
+    max-width: none;
+  }
+  @media (min-width: 48rem) {
+    .rag.grande {
+      grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+      align-items: start;
+    }
+    .ancho {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
