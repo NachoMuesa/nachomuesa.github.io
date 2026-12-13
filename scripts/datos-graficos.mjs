@@ -120,6 +120,7 @@ check(rag.respondibles === 47 && rag.fuera_de_alcance === 7, `respondibles/fuera
 
 const recall3 = rag.recuperacion.map((r) => ({ configuracion: r.configuracion, valor: r.metricas['recall@3'] }));
 check(recall3.length > 0 && recall3.every((r) => r.valor > 0 && r.valor <= 1), 'recall@3 fuera de rango');
+check(recall3.some((r) => r.configuracion === rag.demo), `la configuración de la demo ("${rag.demo}") no está en la tabla de recuperación`);
 
 const output = {
   inflacion: {
@@ -135,6 +136,8 @@ const output = {
     respondibles: rag.respondibles,
     fueraDeAlcance: rag.fuera_de_alcance,
     ...conteos,
+    // Name of the configuration the published demo runs, one of recall3.
+    demo: rag.demo,
     recall3,
   },
 };

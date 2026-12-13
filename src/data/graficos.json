@@ -147,6 +147,7 @@
     "fueraDeLosTres": 12,
     "rechazadas": 5,
     "respondidasIgual": 2,
+    "demo": "Demo medida en el navegador (WebAssembly)",
     "recall3": [
       {"configuracion":"BM25","valor":0.4681},
       {"configuracion":"BM25 + stemming","valor":0.4468},
