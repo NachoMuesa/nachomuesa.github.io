@@ -1,0 +1,24 @@
+---
+// Analyst's margin note: red mono text with a pen arrow. The strokes are decorative (aria-hidden);
+// the text is real content and stays in the reading order. It sits in the flow, under what it points at.
+interface Props {
+  /** 'arriba': the arrow points at the element above; 'izquierda': at the element to the left. */
+  flecha?: 'arriba' | 'izquierda';
+  class?: string;
+}
+const { flecha = 'arriba', class: clase } = Astro.props;
+---
+<p class:list={['nota', 'nota--' + flecha, clase]} data-anota>
+  {flecha === 'arriba' ? (
+    <svg class="nota__flecha" viewBox="0 0 40 46" aria-hidden="true" focusable="false">
+      <path d="M5 42 C 6 24, 16 12, 32 6" />
+      <path d="M25 14.5 L32 6 L21.2 4.2" />
+    </svg>
+  ) : (
+    <svg class="nota__flecha" viewBox="0 0 120 40" aria-hidden="true" focusable="false">
+      <path d="M114 30 C 86 6, 44 4, 10 18" />
+      <path d="M22 8 L 9 18 L 24 26" />
+    </svg>
+  )}
+  <span class="nota__texto"><slot /></span>
+</p>

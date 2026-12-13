@@ -5,11 +5,14 @@
 // (see scripts/datos-graficos.mjs); every figure shown is read from that file.
 import graficos from '../data/graficos.json';
 import { numero } from '../lib/format';
+import Circulo from './concepto/Circulo.astro';
 
 interface Props {
   grande?: boolean;
+  /** Pen ring on the lowest point of the regulated-price line (case page only). */
+  anotar?: boolean;
 }
-const { grande = false } = Astro.props;
+const { grande = false, anotar = false } = Astro.props;
 
 const { rubros, desde, hasta } = graficos.inflacion;
 const relativo = graficos.inflacion.relativo as [string, number][];
@@ -63,6 +66,7 @@ const etiquetaRelativo =
           <path class="serie" d={trazo} />
         </svg>
         <span class="punto" style={`left:${x(iMinimo)}%;top:${y(minimo[1])}%`}></span>
+        {anotar && <Circulo class="circulo--punto" style={`left:${x(iMinimo)}%;top:${y(minimo[1])}%`} />}
         <span class="punto" style={`left:100%;top:${y(final[1])}%`}></span>
         <span class="rotulo abajo" style={`left:${x(iMinimo)}%;top:${y(minimo[1])}%`}><b>{numero(minimo[1], 1)}</b> {mes(minimo[0])}</span>
         <span class="rotulo fin" style={`top:${y(final[1])}%`}><b>{numero(final[1], 1)}</b> {mes(final[0])}</span>

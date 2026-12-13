@@ -58,6 +58,7 @@ const conclusion =
     </svg>
     {escalas.map((valor) => <span class="rotulo label" style={`top:${y(valor)}%`} aria-hidden="true">{numero(valor)}</span>)}
     <span class="cursor" data-cursor hidden></span>
+    <slot name="lienzo" />
   </div>
   <div class="meses label" aria-hidden="true">
     {inicios.map(({ i, mes }) => <span style={`left:${x(i)}%`}>{mes}</span>)}

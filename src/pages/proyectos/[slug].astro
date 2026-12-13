@@ -8,6 +8,11 @@ import NumeroDestacado from '../../components/NumeroDestacado.astro';
 import PerfilEcobici from '../../components/PerfilEcobici.astro';
 import Proceso from '../../components/Proceso.astro';
 import TituloCinetico from '../../components/TituloCinetico.astro';
+import Circulo from '../../components/concepto/Circulo.astro';
+import ControlNotas from '../../components/concepto/ControlNotas.astro';
+import Nota from '../../components/concepto/Nota.astro';
+import { anotacionesDe } from '../../lib/anotaciones';
+import '../../styles/anotaciones.css';
 import { conGrafico, proyectos } from '../../lib/datos';
 import { numero } from '../../lib/format';
 import { url } from '../../lib/url';
@@ -23,24 +28,55 @@ export async function getStaticPaths() {
 const { proyecto: p, caso } = Astro.props;
 const contenido = caso ? await render(caso) : null;
 const Content = contenido?.Content;
+const notas = anotacionesDe(p);
+// The summary with its key phrase wrapped, so the pen underline lands on real text.
+const partes = notas?.subrayar && p.linea ? p.linea.split(notas.subrayar) : null;
 ---
 <Base title={p.titulo} description={p.resultado ?? p.pregunta} image={p.estado === 'publicado' && p.metrica ? `/og/${p.slug}.png` : undefined} type="article">
   <article class="caso">
     <header class="cabeza-caso">
       <div class="wrap">
-        <p class="label"><a href={url('/proyectos')}>Proyectos</a> / {p.tipo}</p>
+        <div class="fila-caso">
+          <p class="label"><a href={url('/proyectos')}>Proyectos</a> / {p.tipo}</p>
+          {notas && <ControlNotas />}
+        </div>
         <TituloCinetico class="titulo-caso" text={p.titulo} />
-        <p class="linea">{p.linea ?? p.resultado ?? <span class="pendiente">Resultado pendiente</span>}</p>
+        <p class="linea">
+          {partes ? (
+            <>{partes[0]}<span class="subrayado" data-anota>{notas!.subrayar}</span>{partes.slice(1).join(notas!.subrayar!)}</>
+          ) : (
+            p.linea ?? p.resultado ?? <span class="pendiente">Resultado pendiente</span>
+          )}
+        </p>
       </div>
     </header>
 
     <div class="wrap cuerpo-caso">
       {/* The picture first: the large chart, three figures and the three steps. The long text is in "Ver cómo lo hice". */}
-      {p.slug === 'modelo-predictivo' ? <PerfilEcobici /> : conGrafico(p.slug) && <GraficoProyecto slug={p.slug} grande />}
+      {p.slug === 'modelo-predictivo' ? (
+        <PerfilEcobici>
+          {notas?.punto && <Circulo slot="lienzo" class="circulo--punto" style={'left:' + notas.punto.izquierda.toFixed(2) + '%;top:' + notas.punto.arriba.toFixed(2) + '%'} />}
+        </PerfilEcobici>
+      ) : (
+        conGrafico(p.slug) && <GraficoProyecto slug={p.slug} grande anotar={Boolean(notas)} />
+      )}
+
+      {notas && notas.deGrafico.length > 0 && (
+        <div class="notas-grafico">
+          {notas.deGrafico.map((n) => (
+            <Nota>{n.texto}{n.enlace && <> <a href={n.enlace.href}>{n.enlace.texto}</a>.</>}</Nota>
+          ))}
+        </div>
+      )}
 
       {p.destacados && (
         <div class="destacados">
-          {p.destacados.slice(0, 3).map((d) => <NumeroDestacado valor={d.valor} sufijo={d.sufijo} etiqueta={d.etiqueta} detalle={d.detalle} />)}
+          {p.destacados.slice(0, 3).map((d, i) => (
+            <div class="destacado">
+              <NumeroDestacado valor={d.valor} sufijo={d.sufijo} etiqueta={d.etiqueta} detalle={d.detalle} anillo={notas?.anillo === i} />
+              {notas?.deDestacado[i] && <Nota>{notas.deDestacado[i]}</Nota>}
+            </div>
+          ))}
         </div>
       )}
 

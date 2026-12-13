@@ -1,0 +1,11 @@
+---
+// Pen ring drawn around a figure or a point of a chart. Decorative: the note text carries the meaning.
+interface Props {
+  class?: string;
+  style?: string;
+}
+const { class: clase, style } = Astro.props;
+---
+<svg class:list={['circulo', clase]} style={style} viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-anota>
+  <path d="M28 62 C 18 30, 82 10, 132 12 C 186 14, 198 52, 168 76 C 136 98, 52 98, 24 74 C 12 62, 26 40, 64 26" />
+</svg>

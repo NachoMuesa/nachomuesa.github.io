@@ -4,6 +4,7 @@
 // Motion: a figure that is still below the fold when the script runs rises from behind a mask the
 // first time it scrolls into view. Without JavaScript, or with prefers-reduced-motion, nothing is hidden.
 import { numero } from '../lib/format';
+import Circulo from './concepto/Circulo.astro';
 
 interface Props {
   valor: number | null;
@@ -17,12 +18,19 @@ interface Props {
   fuente?: string;
   /** Smaller figure, for the project cards. */
   compacto?: boolean;
+  /** Pen ring around the figure (case pages only; see styles/anotaciones.css). */
+  anillo?: boolean;
 }
-const { valor, decimales = 0, prefijo = '', sufijo = '', etiqueta, detalle, fuente, compacto = false } = Astro.props;
+const { valor, decimales = 0, prefijo = '', sufijo = '', etiqueta, detalle, fuente, compacto = false, anillo = false } = Astro.props;
 ---
 <div class:list={['numero', { compacto }]}>
   {valor === null ? (
     <p class="cifra"><span class="pendiente">Resultado pendiente</span></p>
+  ) : anillo ? (
+    <div class="ancla-cifra">
+      <p class="cifra" data-cifra><span class="sube"><span class="cifra-medida">{prefijo}{numero(valor, decimales)}{sufijo}</span></span></p>
+      <Circulo />
+    </div>
   ) : (
     <p class="cifra" data-cifra><span class="sube"><span class="cifra-medida">{prefijo}{numero(valor, decimales)}{sufijo}</span></span></p>
   )}

@@ -8,9 +8,11 @@ interface Props {
   slug: string;
   /** Full chart of the case study instead of the miniature of the card. */
   grande?: boolean;
+  /** Pen annotations drawn on the chart (case pages only). */
+  anotar?: boolean;
 }
-const { slug, grande = false } = Astro.props;
+const { slug, grande = false, anotar = false } = Astro.props;
 ---
 {slug === 'modelo-predictivo' && <GraficoEcobici />}
-{slug === 'inflacion-indec' && <GraficoInflacion grande={grande} />}
+{slug === 'inflacion-indec' && <GraficoInflacion grande={grande} anotar={anotar} />}
 {slug === 'asistente-rag-con-evaluacion' && <GraficoRag grande={grande} />}

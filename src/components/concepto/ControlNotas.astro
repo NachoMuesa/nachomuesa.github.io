@@ -1,0 +1,80 @@
+---
+// "Notas del analista: sí / no". The button is hidden until JavaScript runs, because without it the
+// notes are always visible and there is nothing to toggle. The script also draws the pen strokes the
+// first time they enter the viewport (not with prefers-reduced-motion) and remembers the choice.
+---
+<button type="button" class="control-notas label" data-control-notas aria-pressed="true" hidden>Notas del analista: sí</button>
+
+<script>
+  const CLAVE = 'notas-analista';
+  const raiz = document.documentElement;
+  const boton = document.querySelector<HTMLButtonElement>('[data-control-notas]');
+  let ocultas = false;
+  try {
+    ocultas = localStorage.getItem(CLAVE) === 'no';
+  } catch {
+    /* private mode: the choice just is not remembered */
+  }
+  const aplicar = () => {
+    raiz.classList.toggle('sin-notas', ocultas);
+    if (!boton) return;
+    boton.setAttribute('aria-pressed', String(!ocultas));
+    boton.textContent = 'Notas del analista: ' + (ocultas ? 'no' : 'sí');
+  };
+  if (boton) {
+    boton.hidden = false;
+    aplicar();
+    boton.addEventListener('click', () => {
+      ocultas = !ocultas;
+      try {
+        localStorage.setItem(CLAVE, ocultas ? 'no' : 'si');
+      } catch {
+        /* ignore */
+      }
+      aplicar();
+    });
+  }
+
+  // Draw-on: the CSS hides each stroke only while this script is running and motion is allowed
+  // (@media (scripting: enabled) and (prefers-reduced-motion: no-preference)); adding .dibuja reveals it.
+  const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const marcas = [...document.querySelectorAll<HTMLElement | SVGElement>('[data-anota]')];
+  if (sinMovimiento || !('IntersectionObserver' in window)) {
+    marcas.forEach((m) => m.classList.add('dibuja'));
+  } else {
+    const io = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('dibuja');
+          io.unobserve(e.target);
+        }
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -8% 0px' },
+    );
+    marcas.forEach((m, i) => {
+      m.style.setProperty('--demora', 0.15 + (i % 3) * 0.2 + 's');
+      io.observe(m);
+    });
+  }
+</script>
+
+<style>
+  .control-notas {
+    font: inherit;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--pluma);
+    background: none;
+    border: 1px solid var(--pluma);
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+    cursor: pointer;
+  }
+  .control-notas:hover {
+    background: color-mix(in srgb, var(--pluma) 12%, transparent);
+  }
+  .control-notas[hidden] {
+    display: none;
+  }
+</style>
