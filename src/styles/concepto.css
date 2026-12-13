@@ -142,6 +142,8 @@ body .compacto .cifra.cifra {
 body .cifra-medida {
   background: transparent;
   padding: 0;
+  /* No highlighter band here, so no negative margin either: the digits start on the text column. */
+  margin-inline: 0;
   color: var(--text);
 }
 body .numero {
