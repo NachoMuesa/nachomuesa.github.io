@@ -17,13 +17,13 @@ interface Props {
 
 const {
   title,
-  description = 'Portfolio de Ignacio, Data Analyst: inflación por región con datos del INDEC, un buscador de ley laboral con evaluación pública y un pronóstico de demanda de EcoBici.',
+  description = 'Portfolio de Ignacio Muesa, analista de datos y BI: inflación por región con datos del INDEC, un buscador de ley laboral con evaluación pública y un pronóstico de demanda de EcoBici.',
   image = '/og/default.png',
   type = 'website',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(url(image), Astro.site);
-const fullTitle = title === 'Inicio' ? 'Ignacio · Data Analyst' : `${title} · Ignacio`;
+const fullTitle = title === 'Inicio' ? 'Ignacio Muesa · Analista de datos y BI' : `${title} · Ignacio Muesa`;
 
 const nav = [
   { href: '/proyectos', label: 'Proyectos' },
@@ -55,7 +55,7 @@ const current = Astro.url.pathname.replace(/\/$/, '');
     <link rel="sitemap" href={url('/sitemap.xml')} />
     <meta property="og:type" content={type} />
     <meta property="og:locale" content="es_AR" />
-    <meta property="og:site_name" content="Ignacio · Data Analyst" />
+    <meta property="og:site_name" content="Ignacio Muesa · Analista de datos y BI" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

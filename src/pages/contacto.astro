@@ -1,16 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
 
-// TODO(Ignacio): correo y URL de LinkedIn. Mientras sean null, esos canales no se muestran.
-const correo = null as string | null;
-const linkedin = null as string | null;
+// El teléfono no se publica.
+const correo = 'muesa.aguirre.i.e@gmail.com' as string | null;
+const linkedin = 'https://www.linkedin.com/in/ignacio-muesa/' as string | null;
+const cv = '/cv.pdf' as string | null;
 ---
 <Base title="Contacto">
   <section class="wrap pagina">
     <h1>Contacto</h1>
     {/* GitHub is the only channel without an email, so the copy must not promise an email reply. */}
     {correo ? (
-      <p class="lede">Escríbeme con el problema que tienes y los datos con los que cuentas. Respondo con una propuesta concreta.</p>
+      <p class="lede">Escríbeme por correo o LinkedIn con el problema que tienes y los datos con los que cuentas.</p>
     ) : (
       <p class="lede">Contacta conmigo por GitHub. Cuéntame qué problema tienes y con qué datos cuentas.</p>
     )}
@@ -18,6 +20,7 @@ const linkedin = null as string | null;
       {correo && <li><span class="label">Correo</span><a href={`mailto:${correo}`}>{correo}</a></li>}
       {linkedin && <li><span class="label">LinkedIn</span><a href={linkedin}>{linkedin.replace(/^https?:\/\/(www\.)?/, '')}</a></li>}
       <li><span class="label">GitHub</span><a href="https://github.com/NachoMuesa">github.com/NachoMuesa</a></li>
+      {cv && <li><span class="label">CV</span><a href={url(cv)}>Descargar el CV en PDF</a></li>}
     </ul>
   </section>
 </Base>

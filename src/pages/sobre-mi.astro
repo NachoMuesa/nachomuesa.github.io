@@ -5,37 +5,68 @@ import { url } from '../lib/url';
 // Only tools used in a published project.
 const herramientas = ['Python', 'pandas', 'scikit-learn', 'Plotly', 'Streamlit', 'Embeddings y búsqueda semántica (transformers.js)', 'Astro', 'GitHub Actions'];
 
-// TODO(Ignacio): nombre y apellido, sector o empresa (o "independiente") y ciudad, para la primera frase:
-// "Soy <nombre y apellido>, Data Analyst en <sector, empresa o independiente>, en <ciudad>."
-// TODO(Ignacio): "Qué hago hoy": 2 o 3 líneas con tareas y un resultado real de tu trabajo, solo si lo puedes contar (una por línea).
-const queHagoHoy: string[] = [];
-// TODO(Ignacio): herramientas que estás aprendiendo y quieres mencionar (por ejemplo Power BI o SQL, solo si lo confirmas); se muestran en una lista aparte.
-const aprendiendo: string[] = [];
+// Current job, as Ignacio described it.
+const hoy = [
+  'BI Developer en Banco de Córdoba: Power BI, SQL, Python y agentes de IA para inteligencia de negocios.',
+  'Con un compañero desarrollé un protocolo que automatiza la toma de requerimientos.',
+];
+
+// Previous experience, from the CV. No measured results were given, so outcomes stay qualitative.
+// TODO(Ignacio): año de inicio en Banco de Córdoba (no se muestra mientras no se conozca).
+const recorrido = [
+  { periodo: 'Actualidad', puesto: 'BI Developer', lugar: 'Banco de Córdoba', detalle: 'Agentes e IA aplicados a inteligencia de negocios.' },
+  { periodo: '2025–2026', puesto: 'AI/BI Analyst', lugar: 'SmartFran · Córdoba', detalle: 'Rediseño de dashboards de Power BI. Agentes de IA que analizan código y generan documentación técnica en Confluence. Chatbot de ventas con información contextual en tiempo real. Pipeline de ingesta de logs de Azure a Microsoft Fabric, con métricas de carga en Power BI.' },
+  { periodo: '2023–2025', puesto: 'Data Analyst Ssr.', lugar: 'Consejo Profesional de Ciencias Económicas', detalle: 'Ingesta, control y visualización de campañas publicitarias con Google Analytics, BigQuery y Looker Studio, con apoyo de Gemini. Tablero global de control que integró todas las áreas y pasó a ser la herramienta central de planificación y seguimiento.' },
+  { periodo: '2022–2023', puesto: 'Analista de Control de Gestión', lugar: 'Grupo Conectar', detalle: 'Dashboards dinámicos en Google Sheets para el desempeño financiero, adoptados para el reporte mensual. Detección de ineficiencias en los flujos de ingresos y egresos, con recomendaciones de optimización que implementó la gerencia.' },
+];
+
+const experiencia = [
+  { grupo: 'Lenguajes y datos', items: ['Python', 'SQL avanzado', 'DAX', 'PySpark', 'Spark SQL', 'R'] },
+  { grupo: 'BI y analítica', items: ['Power BI', 'Microsoft Fabric', 'Azure', 'Google Analytics', 'Looker Studio', 'BigQuery'] },
+  { grupo: 'IA y automatización', items: ['IA generativa', 'Gemini', 'n8n', 'Chatbots y agentes'] },
+  { grupo: 'Bases de datos', items: ['SQL Server', 'MySQL'] },
+];
+
+const formacion = [
+  { periodo: '2018 – actualidad', titulo: 'Licenciatura en Economía, orientación Métodos Cuantitativos', lugar: 'Universidad Nacional de Córdoba' },
+];
+const certificados = ['Python para Data Science & Machine Learning (Udemy)', 'Data Analytics (Coderhouse)', 'Excel Avanzado (FCE-UNC)'];
+const idiomas = [
+  { idioma: 'Español', nivel: 'Nativo' },
+  { idioma: 'Inglés', nivel: 'B2' },
+  { idioma: 'Portugués', nivel: 'A2' },
+];
+
 // TODO(Ignacio): sección "Cómo construí este portfolio" (uso de IA). No se publica hasta que confirmes: qué hizo el asistente de código,
 // qué decidiste y escribiste tú, qué verificaste a mano y en qué período se construyeron los proyectos. Una línea por párrafo.
 const comoLoConstrui: string[] = [];
-// TODO(Ignacio): experiencia como Data Analyst, sector y logros con resultados medibles (uno por línea).
-const recorrido: string[] = [];
-// TODO(Ignacio): modalidad de trabajo y zona horaria.
-const modalidad = null as string | null;
-const zonaHoraria = null as string | null;
-// TODO(Ignacio): subir el CV a public/cv.pdf y poner aquí '/cv.pdf'.
-const cv = null as string | null;
+
+const modalidad = 'Híbrido, abierto a remoto';
+const zonaHoraria = 'Argentina (UTC-3)';
+const cv = '/cv.pdf' as string | null;
 ---
 <Base title="Sobre mí">
   <section class="wrap page-head">
     <h1>Sobre mí</h1>
-    <p class="lede">Soy Ignacio, Data Analyst. Trabajo con Python y estoy sumando IA aplicada a mi trabajo con datos.</p>
+    <p class="lede">Soy Ignacio Muesa, BI Developer en Banco de Córdoba, en Córdoba, Argentina. Trabajo con datos, BI y agentes de IA.</p>
   </section>
   <section class="wrap page-body pagina">
 
-    {/* Sections without real data stay hidden until the constants above are filled. */}
-    {queHagoHoy.length > 0 && (
-      <Fragment>
-        <h2>Qué hago hoy</h2>
-        {queHagoHoy.map((q) => <p>{q}</p>)}
-      </Fragment>
-    )}
+    <h2>Qué hago hoy</h2>
+    {hoy.map((q) => <p>{q}</p>)}
+
+    <h2>Recorrido</h2>
+    <ol class="linea-tiempo">
+      {recorrido.map((r) => (
+        <li>
+          <p class="label periodo">{r.periodo}</p>
+          <div>
+            <p class="puesto">{r.puesto} <span>· {r.lugar}</span></p>
+            <p class="detalle">{r.detalle}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
 
     <h2>Por qué estos proyectos</h2>
     <p>Armé tres proyectos con datos públicos argentinos para mostrar cómo trabajo: con la pregunta primero, la fuente declarada, una métrica medida y los fallos a la vista. En el asistente de ley laboral, por ejemplo, encontré artículos derogados que habrían hecho responder con una ley que ya no rige; lo cuento en la nota <a href={url('/laboratorio/ley-derogada')}>Cómo casi publico un asistente que responde con una ley derogada</a>.</p>
@@ -47,36 +78,42 @@ const cv = null as string | null;
       </Fragment>
     )}
 
-    {recorrido.length > 0 && (
-      <Fragment>
-        <h2>Recorrido</h2>
-        {recorrido.map((r) => <p>{r}</p>)}
-      </Fragment>
-    )}
-
     <h2>Herramientas</h2>
-    <ul class="chips">
-      {herramientas.map((h) => <li class="label">{h}</li>)}
+    <dl class="grupos">
+      {experiencia.map((g) => (
+        <div>
+          <dt class="label">{g.grupo}</dt>
+          <dd><ul class="chips">{g.items.map((h) => <li class="label">{h}</li>)}</ul></dd>
+        </div>
+      ))}
+      <div>
+        <dt class="label">En los proyectos de este sitio</dt>
+        <dd><ul class="chips">{herramientas.map((h) => <li class="label">{h}</li>)}</ul></dd>
+      </div>
+    </dl>
+
+    <h2>Formación</h2>
+    <ol class="linea-tiempo">
+      {formacion.map((f) => (
+        <li>
+          <p class="label periodo">{f.periodo}</p>
+          <div><p class="puesto">{f.titulo} <span>· {f.lugar}</span></p></div>
+        </li>
+      ))}
+    </ol>
+    <ul class="chips certificados">
+      {certificados.map((c) => <li class="label">{c}</li>)}
     </ul>
+    <dl class="idiomas">
+      {idiomas.map((i) => <div><dt class="label">{i.idioma}</dt><dd>{i.nivel}</dd></div>)}
+    </dl>
 
-    {aprendiendo.length > 0 && (
-      <Fragment>
-        <h2>Aprendiendo</h2>
-        <ul class="chips">
-          {aprendiendo.map((h) => <li class="label">{h}</li>)}
-        </ul>
-      </Fragment>
-    )}
-
-    {(modalidad || zonaHoraria) && (
-      <Fragment>
-        <h2>Disponibilidad</h2>
-        <dl>
-          {modalidad && <div><dt class="label">Modalidad</dt><dd>{modalidad}</dd></div>}
-          {zonaHoraria && <div><dt class="label">Zona horaria</dt><dd>{zonaHoraria}</dd></div>}
-        </dl>
-      </Fragment>
-    )}
+    <h2>Disponibilidad</h2>
+    <dl class="idiomas">
+      <div><dt class="label">Modalidad</dt><dd>{modalidad}</dd></div>
+      <div><dt class="label">Zona horaria</dt><dd>{zonaHoraria}</dd></div>
+      <div><dt class="label">Ciudad</dt><dd>Córdoba, Argentina</dd></div>
+    </dl>
 
     <p class="acciones">
       <a class="btn btn--primary" href={url('/contacto')}>Contactarme</a>
@@ -110,13 +147,65 @@ const cv = null as string | null;
     padding: 0.25em 0.8em;
     color: var(--text);
   }
-  dl {
+  /* Timeline: period on the left, role and place on the right; stacked on phones. */
+  .linea-tiempo {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .linea-tiempo li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 0.25rem 1.25rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .linea-tiempo li:first-child {
+    border-top: 0;
+    padding-top: 0.2rem;
+  }
+  .linea-tiempo p {
+    margin: 0;
+  }
+  .periodo {
+    color: var(--senal);
+    padding-top: 0.2em;
+  }
+  .puesto {
+    font-weight: 700;
+  }
+  .puesto span {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .detalle {
+    margin-top: 0.3rem !important;
+    max-width: 62ch;
+  }
+  @media (max-width: 34rem) {
+    .linea-tiempo li {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+  .grupos {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+  }
+  .grupos dd {
+    margin: 0.4rem 0 0;
+  }
+  .certificados {
+    margin-top: 1rem;
+  }
+  .idiomas {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem 2rem;
-    margin: 0 0 var(--space-2);
+    margin: 1rem 0 var(--space-2);
   }
-  dd {
+  .idiomas dd {
     margin: 0.25rem 0 0;
   }
   .acciones {
