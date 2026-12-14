@@ -21,7 +21,7 @@ const tipos = ['BI', 'IA', 'Automatización', 'ML'].filter((t) => proyectos.some
   </div>
   <p class="label estado" aria-live="polite" data-estado></p>
   <div class="grid">
-    {proyectos.map((p) => <TarjetaProyecto proyecto={p} />)}
+    {proyectos.map((p) => <TarjetaProyecto proyecto={p} nivel={2} />)}
   </div>
 </div>
 

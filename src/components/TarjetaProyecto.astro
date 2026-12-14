@@ -10,8 +10,11 @@ import type { Proyecto } from '../lib/tipos';
 
 interface Props {
   proyecto: Proyecto;
+  /** Heading level of the card title: 3 under a section h2 (home), 2 directly under the page h1 (/proyectos). */
+  nivel?: 2 | 3;
 }
-const { proyecto: p } = Astro.props;
+const { proyecto: p, nivel = 3 } = Astro.props;
+const Titulo = nivel === 2 ? 'h2' : 'h3';
 ---
 <article class="tarjeta card" data-tipo={p.tipo}>
   {conGrafico(p.slug) && (
@@ -21,7 +24,7 @@ const { proyecto: p } = Astro.props;
   )}
   <div class="cuerpo">
     <p class="label meta"><span class="tipo">{p.tipo}</span> · {p.estado === 'planificado' ? 'En construcción' : 'Publicado'}</p>
-    <h3><a class="card-link" href={url(`/proyectos/${p.slug}`)}>{p.titulo}</a></h3>
+    <Titulo class="titulo-tarjeta"><a class="card-link" href={url(`/proyectos/${p.slug}`)}>{p.titulo}</a></Titulo>
     {p.metrica ? (
       <NumeroDestacado compacto valor={p.metrica.valor} sufijo={p.metrica.sufijo} etiqueta={p.metrica.etiquetaCorta ?? p.metrica.etiqueta} />
     ) : (
@@ -63,8 +66,13 @@ const { proyecto: p } = Astro.props;
   .tipo {
     color: var(--muted);
   }
-  h3 {
+  /* Same look for h2 and h3, so the level can change without changing the design. */
+  .titulo-tarjeta {
     margin: 0;
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: none;
   }
   .resultado {
     margin: 0;

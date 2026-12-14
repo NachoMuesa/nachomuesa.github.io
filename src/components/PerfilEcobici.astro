@@ -63,7 +63,7 @@ const conclusion =
   <div class="meses label" aria-hidden="true">
     {inicios.map(({ i, mes }) => <span style={`left:${x(i)}%`}>{mes}</span>)}
   </div>
-  <p class="globo label" aria-live="polite" data-globo>Toca o pasa el cursor por el gráfico para ver cada día.</p>
+  <p class="globo label" aria-live="polite" data-globo hidden>Toca o pasa el cursor por el gráfico para ver cada día.</p>
   <figcaption class="label">Fuente: viajes de EcoBici (Buenos Aires Data) y clima de Open-Meteo; pronóstico del modelo para los {dias.length} días de 2026.</figcaption>
   {notas.length > 0 && (
     <div class="notas">
@@ -223,6 +223,9 @@ const conclusion =
       color: transparent;
     }
   }
+  .globo[hidden] {
+    display: none;
+  }
   .globo {
     max-width: none;
     margin: var(--space-1) 0 0;
@@ -264,6 +267,8 @@ const conclusion =
     const lienzo = figure.querySelector<HTMLElement>('[data-lienzo]')!;
     const cursor = figure.querySelector<HTMLElement>('[data-cursor]')!;
     const globo = figure.querySelector<HTMLElement>('[data-globo]')!;
+    // Hidden in the HTML: the day-by-day readout only works with JavaScript.
+    globo.hidden = false;
     const ultimo = dias.length - 1;
     let actual = -1;
     // The server text works for touch and mouse; only a device with a mouse also gets the keyboard hint.
