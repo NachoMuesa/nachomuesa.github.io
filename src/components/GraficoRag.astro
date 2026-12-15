@@ -53,6 +53,9 @@ const etiquetaFuera =
   {grande && (
     <div class="bloque ancho">
       <p class="label titulo">Recall@3 de cada forma de buscar</p>
+      {/* Recall@3 averages the share of expected articles found; the 74 % headline counts questions
+          with at least one expected article in the top 3 (rag/README.md and eval.js in the RAG repo). */}
+      <p class="aclaracion">Promedia la parte de artículos esperados encontrada; el 74 % cuenta preguntas con al menos uno entre los 3 primeros.</p>
       <ol class="g-barras">
         {rag.recall3.map((r) => (
           <li class:list={{ resaltada: r.configuracion === rag.demo }}>
@@ -118,6 +121,13 @@ const etiquetaFuera =
   .titulo {
     margin: 0 0 0.25rem;
     max-width: none;
+  }
+  .aclaracion {
+    margin: -0.25rem 0 0.25rem;
+    max-width: none;
+    font-size: var(--step--1);
+    line-height: 1.4;
+    color: var(--muted);
   }
   @media (min-width: 48rem) {
     .rag.grande {
